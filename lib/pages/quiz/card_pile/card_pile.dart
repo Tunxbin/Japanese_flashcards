@@ -434,7 +434,7 @@ class _CardPileState extends State<CardPile> {
                                   ),
                                   SizedBox(height: 10.0),
                                   Text(
-                                    "(remove from the deck)",
+                                    "(remove from the deck)".tr(context),
                                     style: TextStyle(
                                       fontSize: FontSizes.small,
                                       color: LightTheme.base,
@@ -455,7 +455,7 @@ class _CardPileState extends State<CardPile> {
                                   ),
                                   SizedBox(height: 15.0),
                                   Text(
-                                    "(keep in the deck)",
+                                    "(keep in the deck)".tr(context),
                                     style: TextStyle(
                                       fontSize: FontSizes.small,
                                       color: LightTheme.base,
@@ -532,7 +532,7 @@ class _CardPileState extends State<CardPile> {
                       widget.st.clearDeck(_endlessDeck);
                       Navigator.of(context).pop();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackToast.bar(text: "Deck ${_endlessDeck.display} cleared successfully", confused: false),
+                        SnackToast.bar(text: "Deck ${_endlessDeck.display} cleared successfully".tr(context), confused: false),
                       );
                     }
                   : _reset,

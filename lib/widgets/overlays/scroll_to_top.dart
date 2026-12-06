@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:hifumi/abstractions/ui/themes.dart";
 import "package:hifumi/widgets/seasoning/click_me.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// Remember to be lazy, why scroll when you can have a button for this ?
 class _ScrollToTopButton extends StatelessWidget {
@@ -30,7 +31,7 @@ class _ScrollToTopButton extends StatelessWidget {
                   color: LightTheme.baseAccent,
                 ),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
@@ -39,7 +40,7 @@ class _ScrollToTopButton extends StatelessWidget {
                   ),
                   SizedBox(width: 8.0),
                   Text(
-                    'Top',
+                    'Top'.tr(context),
                     style: TextStyle(
                       color: LightTheme.blue,
                       fontWeight: FontWeight.bold,

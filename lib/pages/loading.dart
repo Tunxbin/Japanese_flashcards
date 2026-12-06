@@ -1,6 +1,8 @@
 import "dart:async";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
+import "package:hifumi/abstractions/abstractions_barrel.dart"
+    show appDarkMode, applyAppSystemUiStyle;
 import "package:hifumi/abstractions/dataset/@edition.dart";
 import "package:hifumi/services/services_barrel.dart";
 import "package:hifumi/pages/loading/funky_text.dart";
@@ -21,12 +23,15 @@ class Loading extends StatefulWidget {
 
 class _LoadingState extends State<Loading> {
   final Completer<void> _completer = Completer<void>();
+  late final Future<Map<String, dynamic>> _initialization;
 
-  final GlobalKey<ConsoleWidgetState> _consoleKey = GlobalKey<ConsoleWidgetState>();
+  final GlobalKey<ConsoleWidgetState> _consoleKey =
+      GlobalKey<ConsoleWidgetState>();
 
   @override
   void initState() {
     super.initState();
+    _initialization = _initialize();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _completer.complete();
     });
@@ -34,17 +39,7 @@ class _LoadingState extends State<Loading> {
 
   /// Groundwork, load the DS and user data.
   Future<Map<String, dynamic>> _initialize() async {
-    // Set the status bar theme to dark, otherwise icons won't be visible
-    // Set the navigation bar color to white
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle.dark.copyWith(
-        // These will apparently be ignored when in edge-to-edge
-        // Still, they are applied on older Android versions, so I'm keeping them
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: Colors.transparent,
-        systemNavigationBarIconBrightness: Brightness.dark,
-      ),
-    );
+    applyAppSystemUiStyle(appDarkMode.value);
 
     // This is the new default, also enforce it for older Android versions
     // * See : https://docs.flutter.dev/release/breaking-changes/default-systemuimode-edge-to-edge
@@ -66,6 +61,9 @@ class _LoadingState extends State<Loading> {
     final SPInterface st = SPInterface();
     await st.init();
     st.writeDefaults();
+    appLocale.value = Locale(st.readAppLanguage().code);
+    appDarkMode.value = st.readDarkMode();
+    applyAppSystemUiStyle(appDarkMode.value);
 
     /* ------------------------------ Word dataset ----------------------------- */
     _consoleKey.currentState?.printMessage("Loading dataset");
@@ -95,16 +93,16 @@ class _LoadingState extends State<Loading> {
   Widget build(BuildContext context) {
     // Display the loading screen while the app is initializing
     return FutureBuilder(
-      future: _initialize(),
+      future: _initialization,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
-          (snapshot.data!["st"] as SPInterface).readOnboarding()
-              ? WidgetsBinding.instance.addPostFrameCallback((_) {
-                  Navigator.pushReplacementNamed(context, "/onboarding", arguments: snapshot.data);
-                })
-              : WidgetsBinding.instance.addPostFrameCallback((_) {
-                  Navigator.pushReplacementNamed(context, "/home", arguments: snapshot.data);
-                });
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Navigator.pushReplacementNamed(
+              context,
+              "/home",
+              arguments: snapshot.data,
+            );
+          });
         }
         return SafeArea(
           top: false,
@@ -118,7 +116,9 @@ class _LoadingState extends State<Loading> {
                   return FittedBox(
                     fit: BoxFit.scaleDown,
                     child: SizedBox(
-                      height: getLoadingShrink(context) ? 400.0 : constraints.maxHeight,
+                      height: getLoadingShrink(context)
+                          ? 400.0
+                          : constraints.maxHeight,
                       width: constraints.maxWidth,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,

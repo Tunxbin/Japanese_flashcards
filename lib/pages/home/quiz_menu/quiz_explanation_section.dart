@@ -31,7 +31,7 @@ class _QuizWhatIsThisState extends State<QuizWhatIsThis> {
             Row(
               children: <Widget>[
                 Text(
-                  "What is this ?",
+                  "What is this ?".tr(context),
                   style: TextStyle(
                     color: LightTheme.textColor,
                     fontSize: FontSizes.medium,
@@ -70,11 +70,11 @@ class _QuizWhatIsThisState extends State<QuizWhatIsThis> {
                     fontFamily: "Varela Round",
                   ),
                   children: <InlineSpan>[
-                    const TextSpan(
-                      text: "Your standard flashcards quiz",
+                    TextSpan(
+                      text: "Your standard flashcards quiz".tr(context),
                     ),
-                    const TextSpan(
-                      text: ". Swipe ",
+                    TextSpan(
+                      text: ". Swipe ".tr(context),
                     ),
                     TextSpan(
                       text: widget.st.readCorrectSide().display.toLowerCase(),
@@ -83,8 +83,8 @@ class _QuizWhatIsThisState extends State<QuizWhatIsThis> {
                         color: LightTheme.textColor,
                       ),
                     ),
-                    const TextSpan(
-                      text: " when you know the word, ",
+                    TextSpan(
+                      text: " when you know the word, ".tr(context),
                     ),
                     TextSpan(
                       text: ((widget.st.readCorrectSide() == CorrectSide.l) ? CorrectSide.r : CorrectSide.l).display.toLowerCase(),
@@ -93,46 +93,46 @@ class _QuizWhatIsThisState extends State<QuizWhatIsThis> {
                         color: LightTheme.textColor,
                       ),
                     ),
-                    const TextSpan(
-                      text: " when you don't. Change this behaviour in the settings and edit what appears on each side of the card.\n",
+                    TextSpan(
+                      text: " when you don't. Change this behaviour in the settings and edit what appears on each side of the card.\n".tr(context),
                     ),
                     const WidgetSpan(
                       child: SizedBox(
                         height: 2 * FontSizes.base,
                       ),
                     ),
-                    const TextSpan(
-                      text: "Hint —",
+                    TextSpan(
+                      text: "Hint —".tr(context),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: LightTheme.blue,
                       ),
                     ),
-                    const TextSpan(
-                      text: " Try using the ",
+                    TextSpan(
+                      text: " Try using the ".tr(context),
                       style: TextStyle(
                         color: LightTheme.textColorDim,
                       ),
                     ),
-                    const TextSpan(
-                      text: "arrow keys",
+                    TextSpan(
+                      text: "arrow keys".tr(context),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: LightTheme.textColor,
                       ),
                     ),
-                    const TextSpan(
-                      text: " and the ",
+                    TextSpan(
+                      text: " and the ".tr(context),
                     ),
-                    const TextSpan(
-                      text: "spacebar",
+                    TextSpan(
+                      text: "spacebar".tr(context),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: LightTheme.textColor,
                       ),
                     ),
-                    const TextSpan(
-                      text: " to control the cards.",
+                    TextSpan(
+                      text: " to control the cards.".tr(context),
                     ),
                   ],
                 ),

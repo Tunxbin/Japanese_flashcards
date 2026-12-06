@@ -3,6 +3,7 @@ import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/pages/home/review_menu/deck_section/deck_tile.dart";
 import "package:hifumi/services/sp_interface.dart";
 import "package:hifumi/widgets/seasoning/snack_toast.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// Used in the review quick settings and during quizzes.
 class IslandDeckSelector extends StatefulWidget {
@@ -39,7 +40,7 @@ class _IslandDeckSelectorState extends State<IslandDeckSelector> {
     widget.st.clearDeck.call(deck);
     Navigator.of(context).pop();
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackToast.bar(text: "Deck ${deck.display} cleared successfully", confused: false),
+      SnackToast.bar(text: "Deck ${deck.display} cleared successfully".tr(context), confused: false),
     );
   }
 

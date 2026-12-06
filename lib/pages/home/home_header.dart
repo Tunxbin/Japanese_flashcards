@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/abstractions/ui/@screen_orientation.dart";
 import "package:hifumi/services/responsive_breakpoints.dart";
+import "package:hifumi/services/app_localizations.dart";
 import "package:hifumi/widgets/overlays/scroll_to_top.dart";
 import "package:hifumi/widgets/seasoning/app_logo.dart";
 import "package:hifumi/widgets/seasoning/click_me.dart";
@@ -103,14 +104,14 @@ class _SettingsButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => this.openSettings.call(),
-      child: const ClickMePrettyPlease(
+      child: ClickMePrettyPlease(
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 2.0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: <Widget>[
               Text(
-                "Settings",
+                "Settings".tr(context),
                 style: TextStyle(
                   fontSize: FontSizes.base,
                   color: LightTheme.textColorDim,

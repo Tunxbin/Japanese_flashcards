@@ -39,8 +39,8 @@ class _DeckOrderSectionState extends State<DeckOrderSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
-              "Order",
+            Text(
+              "Order".tr(context),
               style: TextStyle(
                 color: LightTheme.textColor,
                 fontSize: FontSizes.medium,
@@ -50,8 +50,8 @@ class _DeckOrderSectionState extends State<DeckOrderSection> {
             const SizedBox(
               height: 10.0,
             ),
-            const Text(
-              "Order in which words will be drawn from the deck.\nDoes not apply to endless mode.",
+            Text(
+              "Order in which words will be drawn from the deck.\nDoes not apply to endless mode.".tr(context),
               style: TextStyle(
                 color: LightTheme.textColor,
                 fontSize: FontSizes.base,
@@ -85,7 +85,7 @@ class _DeckOrderSectionState extends State<DeckOrderSection> {
                   child: Column(
                     children: <Widget>[
                       Text(
-                        "Insertion",
+                        "Insertion".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedOrder == ReviewOrder.insertion ? LightTheme.blue : LightTheme.textColorDim,
@@ -97,7 +97,7 @@ class _DeckOrderSectionState extends State<DeckOrderSection> {
                         height: 10.0,
                       ),
                       Text(
-                        "Draw words in insertion order",
+                        "Draw words in insertion order".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedOrder == ReviewOrder.insertion ? LightTheme.blue : LightTheme.textColorDimmer,
@@ -115,7 +115,7 @@ class _DeckOrderSectionState extends State<DeckOrderSection> {
                   child: Column(
                     children: <Widget>[
                       Text(
-                        "Random",
+                        "Random".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedOrder == ReviewOrder.random ? LightTheme.blue : LightTheme.textColorDim,
@@ -127,7 +127,7 @@ class _DeckOrderSectionState extends State<DeckOrderSection> {
                         height: 10.0,
                       ),
                       Text(
-                        "Draw words in random order",
+                        "Draw words in random order".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedOrder == ReviewOrder.random ? LightTheme.blue : LightTheme.textColorDimmer,

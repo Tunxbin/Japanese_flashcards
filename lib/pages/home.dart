@@ -130,7 +130,7 @@ class _HomeState extends State<Home> {
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackToast.bar(text: "Select a lesson first"),
+        SnackToast.bar(text: "Select a lesson first".tr(context)),
       );
     }
   }
@@ -166,7 +166,7 @@ class _HomeState extends State<Home> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackToast.bar(
-          text: "Deck ${targetDeck.display} is empty",
+          text: "Deck ${targetDeck.display} is empty".tr(context),
         ),
       );
     }
@@ -192,8 +192,8 @@ class _HomeState extends State<Home> {
 
     Row selectionFeedback = Row(
       children: <Widget>[
-        const Text(
-          "Current selection",
+        Text(
+          "Current selection".tr(context),
           style: TextStyle(
             color: LightTheme.blue,
             fontWeight: FontWeight.bold,
@@ -216,19 +216,19 @@ class _HomeState extends State<Home> {
     );
 
     Text explanation = Text.rich(
-      const TextSpan(
-        text: "Select the lessons you want to be quizzed on.",
+      TextSpan(
+        text: "Select the lessons you want to be quizzed on.".tr(context),
         style: TextStyle(
           color: LightTheme.textColorDim,
         ),
         children: <InlineSpan>[
           TextSpan(
-            text: " Long press",
+            text: " Long press".tr(context),
             style: TextStyle(
               fontWeight: FontWeight.bold,
             ),
           ),
-          TextSpan(text: " on a lesson to reveal its contents."),
+          TextSpan(text: " on a lesson to reveal its contents.".tr(context)),
         ],
       ),
       style: TextStyle(
@@ -267,7 +267,7 @@ class _HomeState extends State<Home> {
               SizedBox(
                 height: (landscape ? 2 / 5 : 3 / 5) * delayHeight,
               ),
-              const TextSeparator(text: "Lessons"),
+              TextSeparator(text: "Lessons".tr(context)),
               SizedBox(
                 height: (landscape ? 1 / 5 : 2 / 5) * delayHeight,
               ),

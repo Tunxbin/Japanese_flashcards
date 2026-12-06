@@ -16,6 +16,7 @@ class SPKeyring {
   static const String   CARD_FRONT_ELEMENTS         = "cardFrontElements";
   static const String   CARD_BACK_ELEMENTS          = "cardBackElements";
   static const String   LANGUAGE                    = "language";
+  static const String   APP_LANGUAGE                = "appLanguage";
   static const String   BOOK_ONE_EDITION            = "bookOneEdition";
   static const String   BOOK_TWO_EDITION            = "bookTwoEdition";
   static const String   SELECTED_LESSONS            = "selectedLessons";
@@ -30,6 +31,7 @@ class SPKeyring {
   static const String   AUTOREMOVE                  = "endlessAutoremove";
   static const String   PERFORMANCE_MODE            = "performanceMode";
   static const String   HIGH_CONTRAST_MODE          = "highContrastMode";
+  static const String   DARK_MODE                   = "darkMode";
 
   // dart format on
 }

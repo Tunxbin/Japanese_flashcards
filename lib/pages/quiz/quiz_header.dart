@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/widgets/archipelago/island_container.dart";
 import "package:hifumi/widgets/seasoning/shiny_progressbar.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// Looks pretty sleek–
 /// ̶l̶i̶k̶e̶ ̶t̶h̶i̶s̶ ̶s̶e̶g̶u̶e̶,̶ ̶t̶o̶ ̶o̶u̶r̶ ̶s̶p̶o̶n̶s̶o̶r̶.
@@ -45,7 +46,7 @@ class QuizHeader extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12.0, 3.0, 12.0, 3.0),
               child: Text(
-                this.source,
+                this.source.tr(context),
                 style: const TextStyle(
                   fontSize: FontSizes.base,
                   fontWeight: FontWeight.bold,

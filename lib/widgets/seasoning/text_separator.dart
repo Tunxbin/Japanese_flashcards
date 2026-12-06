@@ -15,7 +15,7 @@ class TextSeparator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        const Expanded(
+        Expanded(
           flex: 1,
           child: Divider(color: LightTheme.baseAccent, thickness: 2.5),
         ),
@@ -33,7 +33,7 @@ class TextSeparator extends StatelessWidget {
         const SizedBox(
           width: 17.0,
         ),
-        const Expanded(
+        Expanded(
           flex: 1,
           child: Divider(
             color: LightTheme.baseAccent,

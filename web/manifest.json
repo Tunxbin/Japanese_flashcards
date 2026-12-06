@@ -1,11 +1,11 @@
 {
-    "name": "hifumi",
-    "short_name": "hifumi",
+    "name": "Minna no Nihongo",
+    "short_name": "Minna Nihongo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#dfe8fa",
-    "description": "A flashcards companion app tailored for Minna no Nihongo Shokyū I & II textbooks.",
+    "description": "Vietnamese vocabulary flashcards for Minna no Nihongo.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "screenshots": [

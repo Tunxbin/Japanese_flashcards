@@ -27,7 +27,10 @@ class LessonContents extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final LessonScore lessonScore = st.singleLessonScore(ds, lesson);
-    final List<Word> wordList = ds.getLessonAllWords(lesson, pruneEditions: true);
+    final List<Word> wordList = ds.getLessonAllWords(
+      lesson,
+      pruneEditions: true,
+    );
     List<WordTile> wordTileList = [];
 
     /// Build all the [WordTile] we need.
@@ -51,8 +54,8 @@ class LessonContents extends StatelessWidget {
               SizedBox(
                 height: 1.0 * delayHeight,
               ),
-              const Text(
-                "Statistics",
+              Text(
+                "Statistics".tr(context),
                 style: TextStyle(
                   color: LightTheme.blue,
                   fontWeight: FontWeight.bold,
@@ -65,33 +68,37 @@ class LessonContents extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   text: "",
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: LightTheme.textColorDim,
                   ),
                   children: <InlineSpan>[
-                    const TextSpan(
-                      text: "You have mastered ",
+                    TextSpan(
+                      text: "You have mastered ".tr(context),
                     ),
                     TextSpan(
-                      text: (lessonScore[0].floor().toString().length == 2) ? lessonScore[0].floor().toString() : "0${lessonScore[0].floor()}",
+                      text: (lessonScore[0].floor().toString().length == 2)
+                          ? lessonScore[0].floor().toString()
+                          : "0${lessonScore[0].floor()}",
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    const TextSpan(
-                      text: " words out of ",
+                    TextSpan(
+                      text: " words out of ".tr(context),
                     ),
                     TextSpan(
                       text: "${lessonScore[1].floor()}",
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    const TextSpan(
-                      text: " in this lesson.\nTaking scores into account, this equates to ",
+                    TextSpan(
+                      text:
+                          " in this lesson.\nTaking scores into account, this equates to "
+                              .tr(context),
                     ),
                     TextSpan(
                       text: "${(lessonScore[2] * 100).floor()}%",
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    const TextSpan(
-                      text: " completion.",
+                    TextSpan(
+                      text: " completion.".tr(context),
                     ),
                   ],
                 ),
@@ -121,13 +128,18 @@ class LessonContents extends StatelessWidget {
                         // Once reset, because I'm too lazy to write a callback that updates all the [WordTile] accordingly, just pop the whole page
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackToast.bar(text: "Lesson $lesson reset successfully", confused: false),
+                          SnackToast.bar(
+                            text: "Lesson $lesson reset successfully".tr(
+                              context,
+                            ),
+                            confused: false,
+                          ),
                         );
                       },
-                      firstChild: const Padding(
-                        padding: EdgeInsets.fromLTRB(12.0, 3.0, 12.0, .0),
+                      firstChild: Padding(
+                        padding: const EdgeInsets.fromLTRB(12.0, 3.0, 12.0, .0),
                         child: Text(
-                          "RESET",
+                          "RESET".tr(context),
                           style: TextStyle(
                             color: LightTheme.red,
                             fontWeight: FontWeight.bold,
@@ -155,7 +167,9 @@ class LessonContents extends StatelessWidget {
                                 ),
                               ),
                               TextSpan(
-                                text: "Reset progress for lesson ${this.lesson} ?",
+                                text:
+                                    "Reset progress for lesson ${this.lesson} ?"
+                                        .tr(context),
                                 style: const TextStyle(
                                   fontSize: FontSizes.nitpick,
                                   fontWeight: FontWeight.bold,
@@ -174,28 +188,30 @@ class LessonContents extends StatelessWidget {
               SizedBox(
                 height: .3 * delayHeight,
               ),
-              const TextSeparator(text: "Words"),
+              TextSeparator(text: "Words".tr(context)),
               SizedBox(height: .8 * delayHeight),
-              const Text.rich(
+              Text.rich(
                 TextSpan(
-                  text: "Use the buttons to the side of each word to ",
+                  text: "Use the buttons to the side of each word to ".tr(
+                    context,
+                  ),
                   style: TextStyle(
                     color: LightTheme.textColorDim,
                   ),
                   children: <InlineSpan>[
                     TextSpan(
-                      text: "add",
+                      text: "add".tr(context),
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     TextSpan(
-                      text: " or ",
+                      text: " or ".tr(context),
                     ),
                     TextSpan(
-                      text: "remove",
+                      text: "remove".tr(context),
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     TextSpan(
-                      text: " it from a deck.",
+                      text: " it from a deck.".tr(context),
                     ),
                   ],
                 ),

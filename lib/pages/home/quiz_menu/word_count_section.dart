@@ -93,10 +93,10 @@ class _Scaffold extends StatelessWidget {
         !compact
             ? Row(
                 children: <Widget>[
-                  const Padding(
-                    padding: EdgeInsets.only(left: 10.0),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10.0),
                     child: Text(
-                      "Words",
+                      "Words".tr(context),
                       style: TextStyle(
                         color: LightTheme.textColor,
                         fontSize: FontSizes.medium,
@@ -111,10 +111,10 @@ class _Scaffold extends StatelessWidget {
                   ),
                 ],
               )
-            : const Padding(
-                padding: EdgeInsets.only(left: 10.0),
+            : Padding(
+                padding: const EdgeInsets.only(left: 10.0),
                 child: Text(
-                  "Words",
+                  "Words".tr(context),
                   style: TextStyle(
                     color: LightTheme.textColor,
                     fontSize: FontSizes.medium,
@@ -125,18 +125,18 @@ class _Scaffold extends StatelessWidget {
         const SizedBox(
           height: 10.0,
         ),
-        const Padding(
-          padding: EdgeInsets.only(left: 10.0),
+        Padding(
+          padding: const EdgeInsets.only(left: 10.0),
           child: Text.rich(
             TextSpan(
-              text: "Number of words to draw for each quiz. The",
+              text: "Number of words to draw for each quiz. The".tr(context),
               style: TextStyle(color: LightTheme.textColor),
               children: <TextSpan>[
                 TextSpan(
-                  text: " whole selection ",
+                  text: " whole selection ".tr(context),
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                TextSpan(text: "button will have all words from every selected lessons drawn."),
+                TextSpan(text: "button will have all words from every selected lessons drawn.".tr(context)),
               ],
             ),
           ),

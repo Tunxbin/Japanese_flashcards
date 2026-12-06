@@ -8,16 +8,26 @@ import "package:hifumi/pages/quiz/card_pile/card_element.dart";
 ///
 /// Turns a word and its data into a collection of [CardElement].
 /// Two [List]s actually, one for the front of the flashcard, the second for the back.
-List<List<CardElement>> _cardElementBuilder(DSInterface ds, UserPrefs userPreferences, Word word) {
+List<List<CardElement>> _cardElementBuilder(
+  DSInterface ds,
+  UserPrefs userPreferences,
+  Word word,
+) {
   List<List<CardElement>> output = [[], []];
 
   /// (Safety check, we know that the DS contains meanings for all supported languages)
-  DSLanguage language = (ds.getSupportedLanguages.contains(userPreferences.language)) ? userPreferences.language : DSLanguage.en;
+  DSLanguage language =
+      (ds.getSupportedLanguages.contains(userPreferences.language))
+      ? userPreferences.language
+      : DSLanguage.vi;
 
   /* ------------------------------- CARD FRONT ------------------------------- */
 
   if (userPreferences.cardFrontKanji) {
-    final bool displayKanji = word.hasKanji || !(userPreferences.cardFrontKana || userPreferences.cardFrontRomaji);
+    final bool displayKanji =
+        word.hasKanji ||
+        !(userPreferences.cardFrontKana ||
+            (userPreferences.cardFrontRomaji && ds.hasRomaji));
     output[0].add(
       CardElement(
         title: "Kanji",
@@ -38,7 +48,7 @@ List<List<CardElement>> _cardElementBuilder(DSInterface ds, UserPrefs userPrefer
       ),
     );
   }
-  if (userPreferences.cardFrontRomaji) {
+  if (userPreferences.cardFrontRomaji && ds.hasRomaji) {
     output[0].add(
       CardElement(
         title: "Rōmaji",
@@ -47,8 +57,20 @@ List<List<CardElement>> _cardElementBuilder(DSInterface ds, UserPrefs userPrefer
       ),
     );
   }
+  if (userPreferences.cardFrontHanViet &&
+      ds.hasHanViet &&
+      word.hanViet.isNotEmpty) {
+    output[0].add(
+      CardElement(
+        title: "Hán Việt",
+        text: word.hanViet,
+        fontSize: fontSizeHandler(Symbols.latin, word.hanViet.length),
+      ),
+    );
+  }
   if (userPreferences.cardFrontMeaning) {
-    final String meaning = (word.meaning)[language]!; // Shouldn't cause problems, thanks to the check we did earlier on `language`
+    final String meaning = (word
+        .meaning)[language]!; // Shouldn't cause problems, thanks to the check we did earlier on `language`
     output[0].add(
       CardElement(
         title: "Meaning",
@@ -61,7 +83,10 @@ List<List<CardElement>> _cardElementBuilder(DSInterface ds, UserPrefs userPrefer
   /* -------------------------------- CARD BACK ------------------------------- */
 
   if (userPreferences.cardBackKanji) {
-    final bool displayKanji = word.hasKanji || !(userPreferences.cardBackKana || userPreferences.cardBackRomaji);
+    final bool displayKanji =
+        word.hasKanji ||
+        !(userPreferences.cardBackKana ||
+            (userPreferences.cardBackRomaji && ds.hasRomaji));
     output[1].add(
       CardElement(
         title: "Kanji",
@@ -82,12 +107,23 @@ List<List<CardElement>> _cardElementBuilder(DSInterface ds, UserPrefs userPrefer
       ),
     );
   }
-  if (userPreferences.cardBackRomaji) {
+  if (userPreferences.cardBackRomaji && ds.hasRomaji) {
     output[1].add(
       CardElement(
         title: "Rōmaji",
         text: word.romaji,
         fontSize: fontSizeHandler(Symbols.latin, word.romaji.length) + 2,
+      ),
+    );
+  }
+  if (userPreferences.cardBackHanViet &&
+      ds.hasHanViet &&
+      word.hanViet.isNotEmpty) {
+    output[1].add(
+      CardElement(
+        title: "Hán Việt",
+        text: word.hanViet,
+        fontSize: fontSizeHandler(Symbols.latin, word.hanViet.length),
       ),
     );
   }
@@ -108,13 +144,26 @@ List<List<CardElement>> _cardElementBuilder(DSInterface ds, UserPrefs userPrefer
 /// Will be shuffled as well, see [DSInterface.stirGentlyThenDice].
 ///
 /// (it's mildly annoying how I can't figure out a way to arrange the function's code in a way that doesn't look bad haha)
-List<Flashcard> dealCardsFromLessons(SPInterface st, DSInterface ds, List<LessonNumber> lessons, int cardCount) {
+List<Flashcard> dealCardsFromLessons(
+  SPInterface st,
+  DSInterface ds,
+  List<LessonNumber> lessons,
+  int cardCount,
+) {
   final UserPrefs userPreferences = st.readUserPrefs();
-  final List<Word> wordPool = ds.bakeWordPoolFromLessons(lessons, wordCount: cardCount, pruneEditions: true);
+  final List<Word> wordPool = ds.bakeWordPoolFromLessons(
+    lessons,
+    wordCount: cardCount,
+    pruneEditions: true,
+  );
   List<Flashcard> output = [];
 
   for (Word word in wordPool) {
-    final List<List<CardElement>> elements = _cardElementBuilder(ds, userPreferences, word);
+    final List<List<CardElement>> elements = _cardElementBuilder(
+      ds,
+      userPreferences,
+      word,
+    );
     output.add(
       Flashcard(
         id: word.id,
@@ -141,14 +190,23 @@ List<WordID> _pruneIDListToMistakes(SPInterface st, List<WordID> idList) {
 }
 
 /// Build a set of [Flashcard] from a list of [WordID].
-List<Flashcard> _dealCardsFromIDs(SPInterface st, DSInterface ds, List<WordID> idList, {bool shuffle = false}) {
+List<Flashcard> _dealCardsFromIDs(
+  SPInterface st,
+  DSInterface ds,
+  List<WordID> idList, {
+  bool shuffle = false,
+}) {
   final random = Random();
   final UserPrefs userPreferences = st.readUserPrefs();
   final List<Word> wordPool = ds.bakeWordPoolFromID(idList);
   List<Flashcard> output = [];
 
   for (var word in wordPool) {
-    final List<List<CardElement>> elements = _cardElementBuilder(ds, userPreferences, word);
+    final List<List<CardElement>> elements = _cardElementBuilder(
+      ds,
+      userPreferences,
+      word,
+    );
     output.add(
       Flashcard(
         id: word.id,
@@ -167,21 +225,37 @@ List<Flashcard> _dealCardsFromIDs(SPInterface st, DSInterface ds, List<WordID> i
 
 /// Build a set of [Flashcard] from selected [lessons], but remove mastered words, and if applicable trim down to [cardCount].
 /// Will be shuffled.
-List<Flashcard> dealCardsFromMistakes(SPInterface st, DSInterface ds, List<LessonNumber> lessons, int cardCount) {
+List<Flashcard> dealCardsFromMistakes(
+  SPInterface st,
+  DSInterface ds,
+  List<LessonNumber> lessons,
+  int cardCount,
+) {
   // When doing a quiz, we don't want words from other editions showing up, hence `pruneEdition: true`
-  List<WordID> idList = ds.bakeWordIDListFromLessons(lessons, pruneEditions: true);
+  List<WordID> idList = ds.bakeWordIDListFromLessons(
+    lessons,
+    pruneEditions: true,
+  );
 
   List<WordID> idListPruned = _pruneIDListToMistakes(st, idList);
 
   // [DSInterface.stirGentlyThenDice] is supposed to be used with a word pool, but since it's designed independently of the list type, it'll work just fine here.
   // Shuffles `idListPruned` and slices it if it contains more than `cardCount` IDs.
-  List<WordID> idListPrunedSliced = DSInterface.stirGentlyThenDice(idListPruned, cardCount);
+  List<WordID> idListPrunedSliced = DSInterface.stirGentlyThenDice(
+    idListPruned,
+    cardCount,
+  );
 
   return _dealCardsFromIDs(st, ds, idListPrunedSliced);
 }
 
 /// Build a set of [Flashcard] from selected [deck].
-List<Flashcard> dealCardsFromDeck(SPInterface st, DSInterface ds, Deck deck, {bool shuffle = false}) {
+List<Flashcard> dealCardsFromDeck(
+  SPInterface st,
+  DSInterface ds,
+  Deck deck, {
+  bool shuffle = false,
+}) {
   List<WordID> idList = st.readDeck(deck);
 
   // When doing a review, it's fine for words from other editions to show up if they're in a deck.

@@ -1,8 +1,4 @@
-<div align="center">
-  <picture>
-    <img alt="hifumi" src="./assets/logo.svg?raw=true" width="350px" height="auto">
-  </picture>
-</div>
+<h1 align="center">Minna no Nihongo</h1>
 
 <p align="center">
   <a href="https://flutter.dev/">
@@ -51,7 +47,7 @@ Should you simply wish to give the app a whirl, your journey awaits beneath –
 <br>
 
 
-**hifumi** was meant to be a replacement for [*Minna no Flashcards*](https://play.google.com/store/apps/details?id=com.factory201.minnanoflashcards "now pulled from the Play Store"), reworked with the whole **fifty lessons** of the [`Minna no Nihongo Shokyū`](https://www.3anet.co.jp/np/en/list.html?af=1&g=7-12-33&s=1 "みんなの日本語 初級 Ⅰ & Ⅱ") books. <br>
+**Minna no Nihongo** is a personal flashcards app for studying the **fifty lessons** of the [`Minna no Nihongo Shokyū`](https://www.3anet.co.jp/np/en/list.html?af=1&g=7-12-33&s=1 "みんなの日本語 初級 Ⅰ & Ⅱ") books. <br>
 And well, that is what it ended up being, but an overengineered one for sure !
 
 It also packs additional quality of life features, such as being able to create custom lists of words to study (called _decks_), opening [Jisho.org](https://jisho.org) with the click of a button, and more !
@@ -149,7 +145,7 @@ The result should resemble a somewhat frankensteined [folder by feature](https:/
   > Thankies :3
 
   (fancy reaching out ? claim your [Free OSINT Technique™](https://web.archive.org/web/20250528231613if_/https://cheatsheet.haax.fr/open-source-intelligence-osint/platforms-hunting/github/#finding-user-e-mail))
-- The *dataset* from which all words are sourced lives on GitHub as a separate project : [`MinnaNoDS`](https://github.com/vitto4/MinnaNoDS).
+- The bundled vocabulary and grammar datasets are converted from the Anki decks in this project with `python tools/convert_anki_apkg.py --grammar-input im_Ng_Php_50_bi_Mina_N4_N5.apkg`. Grammar entries appear in a separate, non-quiz lesson 00. Keep the decks and generated data private unless you have permission to redistribute their contents.
 - Some of the files are prefixed with `@`.
   I wanted them grouped together. It may not be pretty, but it works c: <br>
   Looking back, I believe these could have been categorised as *models* or *data classes*.

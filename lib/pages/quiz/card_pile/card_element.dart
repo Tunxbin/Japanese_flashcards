@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:hifumi/abstractions/ui/font_sizes.dart";
 import "package:hifumi/abstractions/@symbols.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// Things one might want to sprinkle on a flashcard.
 /// (i.e. {title + text} complex, as in `Kanji` : `新聞` for example)
@@ -31,7 +32,7 @@ class CardElement extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          title,
+          title.tr(context),
           style: TextStyle(fontSize: FontSizes.nitpick, color: textColor.withValues(alpha: .5)),
           textAlign: TextAlign.center,
         ),

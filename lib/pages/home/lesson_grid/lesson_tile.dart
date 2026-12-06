@@ -77,7 +77,10 @@ class LessonTileState extends State<LessonTile> {
   /// This is called when the higher-ups decide so. To not waste resources, do not comply if we're already up-to-date.
   /// No worries, they won't get mad.
   void updateScore() {
-    LessonScore perhapsNewScore = widget.st.singleLessonScore(widget.ds, widget.lesson);
+    LessonScore perhapsNewScore = widget.st.singleLessonScore(
+      widget.ds,
+      widget.lesson,
+    );
     !(perhapsNewScore[2] == _lessonScore[2])
         ? setState(
             () {
@@ -93,7 +96,8 @@ class LessonTileState extends State<LessonTile> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => LessonContents(lesson: widget.lesson, ds: widget.ds, st: widget.st),
+        builder: (context) =>
+            LessonContents(lesson: widget.lesson, ds: widget.ds, st: widget.st),
         barrierDismissible: true,
       ),
     ).then((_) {
@@ -118,7 +122,9 @@ class LessonTileState extends State<LessonTile> {
             alignment: _LESSON_TILE_PROGRESS_BAR_ALIGNMENT,
             // https://stackoverflow.com/questions/59499901/why-doesnt-container-respect-the-size-it-was-given <-- vestige of me learning flutter on the job
             child: ShinyProgressBar(
-              color: (isSelected) ? LightTheme.orange.grayScale : LightTheme.orange,
+              color: (isSelected)
+                  ? LightTheme.orange.grayScale
+                  : LightTheme.orange,
               completionPercentage: _completion,
             ),
           ),
@@ -131,8 +137,10 @@ class LessonTileState extends State<LessonTile> {
                 child: Align(
                   alignment: const Alignment(.0, -.15),
                   child: Text(
-                    (widget.lesson.toString().length == 2) ? widget.lesson.toString() : "0${widget.lesson}",
-                    style: const TextStyle(
+                    (widget.lesson.toString().length == 2)
+                        ? widget.lesson.toString()
+                        : "0${widget.lesson}",
+                    style: TextStyle(
                       fontSize: 30.0,
                       color: LightTheme.textColorDimmer,
                       fontWeight: FontWeight.w500,
@@ -150,18 +158,26 @@ class LessonTileState extends State<LessonTile> {
                     children: (compact)
                         ? <Widget>[
                             ColorfulBadge(
-                              backgroundColorLeft: (isSelected) ? LightTheme.greenLighter.grayScale : LightTheme.greenLighter,
-                              backgroundColorRight: (isSelected) ? LightTheme.green.grayScale : LightTheme.green,
+                              backgroundColorLeft: (isSelected)
+                                  ? LightTheme.greenLighter.grayScale
+                                  : LightTheme.greenLighter,
+                              backgroundColorRight: (isSelected)
+                                  ? LightTheme.green.grayScale
+                                  : LightTheme.green,
                               childLeft: Text(
-                                (_lessonScore[0].floor().toString().length == 2) ? _lessonScore[0].floor().toString() : "0${_lessonScore[0].floor()}",
+                                (_lessonScore[0].floor().toString().length == 2)
+                                    ? _lessonScore[0].floor().toString()
+                                    : "0${_lessonScore[0].floor()}",
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: (isSelected) ? LightTheme.green.grayScale : LightTheme.green,
+                                  color: (isSelected)
+                                      ? LightTheme.green.grayScale
+                                      : LightTheme.green,
                                 ),
                               ),
                               childRight: Text(
                                 "${_lessonScore[1].floor()}",
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: LightTheme.base,
                                 ),
@@ -170,18 +186,26 @@ class LessonTileState extends State<LessonTile> {
                           ]
                         : <Widget>[
                             ColorfulBadge(
-                              backgroundColorLeft: (isSelected) ? LightTheme.blueLighter.grayScale : LightTheme.blueLighter,
-                              backgroundColorRight: (isSelected) ? LightTheme.blue.grayScale : LightTheme.blue,
+                              backgroundColorLeft: (isSelected)
+                                  ? LightTheme.blueLighter.grayScale
+                                  : LightTheme.blueLighter,
+                              backgroundColorRight: (isSelected)
+                                  ? LightTheme.blue.grayScale
+                                  : LightTheme.blue,
                               childLeft: Text(
-                                "Mastered",
+                                "Mastered".tr(context),
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: (isSelected) ? LightTheme.blue.grayScale : LightTheme.blue,
+                                  color: (isSelected)
+                                      ? LightTheme.blue.grayScale
+                                      : LightTheme.blue,
                                 ),
                               ),
                               childRight: Text(
-                                (_lessonScore[0].floor().toString().length == 2) ? _lessonScore[0].floor().toString() : "0${_lessonScore[0].floor()}",
-                                style: const TextStyle(
+                                (_lessonScore[0].floor().toString().length == 2)
+                                    ? _lessonScore[0].floor().toString()
+                                    : "0${_lessonScore[0].floor()}",
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: LightTheme.base,
                                 ),
@@ -191,18 +215,24 @@ class LessonTileState extends State<LessonTile> {
                               width: 25.0,
                             ),
                             ColorfulBadge(
-                              backgroundColorLeft: (isSelected) ? LightTheme.greenLighter.grayScale : LightTheme.greenLighter,
-                              backgroundColorRight: (isSelected) ? LightTheme.green.grayScale : LightTheme.green,
+                              backgroundColorLeft: (isSelected)
+                                  ? LightTheme.greenLighter.grayScale
+                                  : LightTheme.greenLighter,
+                              backgroundColorRight: (isSelected)
+                                  ? LightTheme.green.grayScale
+                                  : LightTheme.green,
                               childLeft: Text(
-                                "Total",
+                                "Total".tr(context),
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: (isSelected) ? LightTheme.green.grayScale : LightTheme.green,
+                                  color: (isSelected)
+                                      ? LightTheme.green.grayScale
+                                      : LightTheme.green,
                                 ),
                               ),
                               childRight: Text(
                                 "${_lessonScore[1].floor()}",
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: LightTheme.base,
                                 ),

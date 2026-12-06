@@ -1,0 +1,1462 @@
+{
+  "entries": [
+    {
+      "id": 1,
+      "pattern": "Khẳng định: N1 は N2 です",
+      "category": "",
+      "examples": "1. わたしは学生です。\n→ Tôi là sinh viên.\n2. これは日本の本です。\n→ Đây là quyển sách của Nhật.\n3. あの人は医者です。\n→ Người kia là bác sĩ.\n4. 山田さんは会社員です。\n→ Ông/Bà Yamada là nhân viên công ty.\n5. それはコンピュータです。\n→ Đó là máy tính."
+    },
+    {
+      "id": 2,
+      "pattern": "Phủ định: N1 は N2 ではありません/じゃありません",
+      "category": "",
+      "examples": "1. わたしは医者ではありません。\n→ Tôi không phải là bác sĩ.\n2. これは私の本じゃありません。\n→ Đây không phải là quyển sách của tôi.\n3. 彼は先生ではありません。\n→ Anh ấy không phải là giáo viên.\n4. あの車は日本の車じゃありません。\n→ Chiếc xe kia không phải là xe của Nhật.\n5. 田中さんは学生ではありません。\n→ Ông/Bà Tanaka không phải là sinh viên."
+    },
+    {
+      "id": 3,
+      "pattern": "Câu hỏi: S + か",
+      "category": "",
+      "examples": "1. あなたは先生ですか。\n→ Bạn có phải là giáo viên không?\n2. これはあなたの携帯ですか。\n→ Đây có phải là điện thoại của bạn không?\n3. 山田さんは日本人ですか。\n→ Ông/Bà Yamada có phải là người Nhật không?\n4. この人は医者ですか。\n→ Người này có phải là bác sĩ không?\n5. それはパソコンですか。\n→ Đó có phải là máy tính không?"
+    },
+    {
+      "id": 4,
+      "pattern": "Câu hỏi có từ để hỏi",
+      "category": "",
+      "examples": "1. これは何ですか。\n→ Đây là cái gì?\n2. あの人はだれですか。\n→ Người kia là ai?\n3. トイレはどこですか。\n→ Nhà vệ sinh ở đâu?\n4. これはいくらですか。\n→ Cái này giá bao nhiêu?\n5. あなたの傘はどれですか。\n→ Cái ô của bạn là cái nào?"
+    },
+    {
+      "id": 5,
+      "pattern": "Cũng: N も",
+      "category": "",
+      "examples": "1. わたしも学生です。\n→ Tôi cũng là sinh viên.\n2. 山田さんも日本人です。\n→ Ông/Bà Yamada cũng là người Nhật.\n3. これもわたしの本です。\n→ Cái này cũng là quyển sách của tôi.\n4. 田中さんも医者です。\n→ Ông/Bà Tanaka cũng là bác sĩ.\n5. それもコンピュータです。\n→ Đó cũng là máy tính."
+    },
+    {
+      "id": 6,
+      "pattern": "Sở hữu: N1 の N2",
+      "category": "",
+      "examples": "1. わたしの本です。\n→ Đây là quyển sách của tôi.\n2. 山田さんの車です。\n→ Đây là chiếc xe của ông/bà Yamada.\n3. 日本の大学です。\n→ Đây là trường đại học của Nhật.\n4. 田中さんの会社です。\n→ Đây là công ty của ông/bà Tanaka.\n5. わたしのパソコンです。\n→ Đây là máy tính của tôi."
+    },
+    {
+      "id": 7,
+      "pattern": "Chỉ định vật: これ／それ／あれ は N です",
+      "category": "",
+      "examples": "1. これは本です。\n→ Cái này là quyển sách.\n2. それはペンです。\n→ Cái đó là cây bút.\n3. あれは学校です。\n→ Cái kia là trường học.\n4. これは私の携帯です。\n→ Cái này là điện thoại của tôi.\n5. それは時計ですか。\n→ Cái đó có phải là đồng hồ không?"
+    },
+    {
+      "id": 8,
+      "pattern": "Chỉ định vật gần danh từ: この N／その N／あの N",
+      "category": "",
+      "examples": "1. この本は面白いです。\n→ Quyển sách này thú vị.\n2. その鞄は誰のですか。\n→ Cái túi đó của ai?\n3. あの建物は学校です。\n→ Cái tòa nhà kia là trường học.\n4. このリンゴは甘いです。\n→ Quả táo này ngọt.\n5. その車は新しいですか。\n→ Chiếc xe đó có mới không?"
+    },
+    {
+      "id": 9,
+      "pattern": "Xác nhận: そうです／そうではありません",
+      "category": "",
+      "examples": "1. A: これはあなたの本ですか。\nB: はい、そうです。\n→ A: Đây có phải là quyển sách của bạn không?\nB: Vâng, đúng vậy.\n2. A: あの人は田中さんですか。\nB: いいえ、そうではありません。\n→ A: Người kia có phải là ông/bà Tanaka không?\nB: Không, không phải vậy.\n3. A: それは日本の車ですか。\nB: はい、そうです。\n→ A: Chiếc xe đó có phải là xe của Nhật không?\nB: Vâng, đúng vậy.\n4. A: これは雑誌ですか。\nB: いいえ、本です。\n→ A: Đây có phải là tạp chí không?\nB: Không, là quyển sách.\n5. A: この時計は高いですか。\nB: はい、そうです。\n→ A: Chiếc đồng hồ này có đắt không?\nB: Vâng, đúng vậy."
+    },
+    {
+      "id": 10,
+      "pattern": "Câu hỏi lựa chọn: N1 ですか、N2 ですか",
+      "category": "",
+      "examples": "1. これは本ですか、雑誌ですか。\n→ Đây là quyển sách hay là tạp chí?\n2. あの人は先生ですか、学生ですか。\n→ Người kia là giáo viên hay là sinh viên?\n3. その車は日本の車ですか、アメリカの車ですか。\n→ Chiếc xe đó là xe của Nhật hay xe của Mỹ?\n4. これはあなたの傘ですか、山田さんの傘ですか。\n→ Đây có phải là cái ô của bạn hay của ông/bà Yamada?\n5. あれは図書館ですか、学校ですか。\n→ Cái kia là thư viện hay là trường học?"
+    },
+    {
+      "id": 11,
+      "pattern": "Sở hữu/Loại hình: N1 の N2",
+      "category": "",
+      "examples": "1. これは日本語の本です。\n→ Đây là quyển sách tiếng Nhật.\n2. あれは会社の建物です。\n→ Cái kia là tòa nhà của công ty.\n3. この鞄は田中さんのです。\n→ Cái túi này là của ông/bà Tanaka.\n4. それは私のペンです。\n→ Đó là cây bút của tôi.\n5. これは英語の辞書です。\n→ Đây là từ điển tiếng Anh."
+    },
+    {
+      "id": 12,
+      "pattern": "Bày tỏ sự thấu hiểu: そうですか",
+      "category": "",
+      "examples": "1. A: 山田さんは会社員です。\nB: そうですか。\n→ A: Ông/Bà Yamada là nhân viên công ty.\nB: Ồ, là vậy à.\n2. A: あの人は医者です。\nB: そうですか。\n→ A: Người kia là bác sĩ.\nB: Ồ, là vậy à.\n3. A: この本は面白いです。\nB: そうですか。\n→ A: Quyển sách này thú vị.\nB: Ồ, là vậy à.\n4. A: それは日本語の辞書です。\nB: そうですか。\n→ A: Đó là từ điển tiếng Nhật.\nB: Ồ, là vậy à.\n5. A: この時計は高いです。\nB: そうですか。\n→ A: Chiếc đồng hồ này đắt.\nB: Ồ, là vậy à."
+    },
+    {
+      "id": 13,
+      "pattern": "Chỉ địa điểm: ここ・そこ・あそこ は N です",
+      "category": "",
+      "examples": "1. ここは図書館です。\n→ Ở đây là thư viện.\n2. そこは食堂です。\n→ Ở đó là căng tin (nhà ăn).\n3. あそこは学校です。\n→ Ở kia là trường học.\n4. ここは私の部屋です。\n→ Ở đây là phòng của tôi.\n5. そこは田中さんの会社です。\n→ Ở đó là công ty của ông/bà Tanaka."
+    },
+    {
+      "id": 14,
+      "pattern": "Hỏi địa điểm: N (địa điểm) は ここ・そこ・あそこ です",
+      "category": "",
+      "examples": "1. トイレはどこですか。\n→ Nhà vệ sinh ở đâu?\n2. 図書館はあそこです。\n→ Thư viện ở kia.\n3. エレベーターはここですか。\n→ Thang máy ở đây phải không?\n4. 山田さんの部屋はそこですか。\n→ Phòng của ông/Bà Yamada ở đó phải không?\n5. 学校はあの建物ですか。\n→ Trường học có phải là tòa nhà kia không?"
+    },
+    {
+      "id": 15,
+      "pattern": "Dạng lịch sự của 1 & 2: こちら・そちら・あちら・どちら",
+      "category": "",
+      "examples": "1. 受付はこちらです。\n→ Quầy lễ tân ở bên này.\n2. 会議室はそちらですか。\n→ Phòng họp ở bên đó phải không?\n3. トイレはあちらです。\n→ Nhà vệ sinh ở bên kia.\n4. 田中さんの会社はどちらですか。\n→ Công ty của ông/Bà Tanaka ở đâu?\n5. 食堂はこちらですか。\n→ Nhà ăn ở bên này phải không?"
+    },
+    {
+      "id": 16,
+      "pattern": "Xuất xứ: これ・それ・あれ は N1 の N2 です",
+      "category": "",
+      "examples": "1. これは日本の車です。\n→ Đây là chiếc xe của Nhật.\n2. それはイギリスの紅茶です。\n→ Đó là trà Anh.\n3. あれはドイツのパンです。\n→ Đó là bánh mì của Đức.\n4. これは私の母の鞄です。\n→ Đây là cái túi của mẹ tôi.\n5. あれは日本語の辞書です。\n→ Đó là từ điển tiếng Nhật."
+    },
+    {
+      "id": 17,
+      "pattern": "Thể loại: これ・それ・あれ は N1（Loại hình, thể loại）の N2 です",
+      "category": "",
+      "examples": "1. これは歴史の本です。\n→ Đây là quyển sách về lịch sử.\n2. それは科学の雑誌です。\n→ Đó là tạp chí về khoa học.\n3. あれは美術の教科書です。\n→ Đó là sách giáo khoa mỹ thuật.\n4. このノートは英語の練習帳です。\n→ Quyển vở này là sách bài tập tiếng Anh.\n5. それは音楽の CD ですか。\n→ Đó có phải là đĩa CD về âm nhạc không?"
+    },
+    {
+      "id": 18,
+      "pattern": "Hỏi giá tiền: N は いくらですか",
+      "category": "",
+      "examples": "1. この本はいくらですか。\n→ Quyển sách này giá bao nhiêu?\n2. あの鞄はいくらですか。\n→ Cái túi kia giá bao nhiêu?\n3. この時計はいくらですか。\n→ Chiếc đồng hồ này giá bao nhiêu?\n4. それは 2000 円ですか。\n→ Đó có phải là 2000 yên không?\n5. あの靴はいくらですか。\n→ Đôi giày kia giá bao nhiêu?"
+    },
+    {
+      "id": 19,
+      "pattern": "Thời gian: 今 ～時 ～分 です",
+      "category": "",
+      "examples": "1. 今 1 時です。\n→ Bây giờ là 1 giờ.\n2. 今 3 時 30 分です。\n→ Bây giờ là 3 giờ 30 phút.\n3. 今 6 時 45 分です。\n→ Bây giờ là 6 giờ 45 phút.\n4. 今夜 9 時です。\n→ Tối nay là 9 giờ.\n5. 明日は朝 7 時半です。\n→ Ngày mai là 7 giờ rưỡi sáng."
+    },
+    {
+      "id": 20,
+      "pattern": "Thứ trong tuần: N (danh từ chỉ ngày) は ～曜日 です",
+      "category": "",
+      "examples": "1. 今日は月曜日です。\n→ Hôm nay là thứ Hai.\n2. 明日は水曜日です。\n→ Ngày mai là thứ Tư.\n3. 昨日は金曜日でした。\n→ Hôm qua là thứ Sáu.\n4. 来週の土曜日は暇です。\n→ Thứ Bảy tuần sau (tôi) rảnh.\n5. 火曜日にテストがあります。\n→ Vào thứ Ba có bài kiểm tra."
+    },
+    {
+      "id": 21,
+      "pattern": "Động từ dạng ます: V ます",
+      "category": "",
+      "examples": "1. 毎日学校へ行きます。\n→ Mỗi ngày đi đến trường.\n2. 朝ごはんを食べます。\n→ Ăn sáng.\n3. 本を読みます。\n→ Đọc sách.\n4. 映画を見ます。\n→ Xem phim.\n5. 毎晩 10 時に寝ます。\n→ Mỗi tối đi ngủ lúc 10 giờ."
+    },
+    {
+      "id": 22,
+      "pattern": "Cách chia động từ: V ます／V ません／V ました／V ませんでした",
+      "category": "",
+      "examples": "1. 日本語を勉強します。\n→ Học tiếng Nhật.\n2. 昨日晩ごはんを食べませんでした。\n→ Tối qua tôi đã không ăn cơm.\n3. 今日友達と映画を見ました。\n→ Hôm nay đã xem phim với bạn.\n4. 来週の月曜日に学校へ行きません。\n→ Thứ Hai tuần sau tôi không đi đến trường.\n5. 昨日 7 時に起きました。\n→ Hôm qua dậy lúc 7 giờ."
+    },
+    {
+      "id": 23,
+      "pattern": "Thời điểm: N (chỉ thời gian) に＋V ます",
+      "category": "",
+      "examples": "1. 毎朝 6 時に起きます。\n→ Mỗi sáng dậy lúc 6 giờ.\n2. 昨日 9 時に寝ました。\n→ Hôm qua ngủ lúc 9 giờ.\n3. 来週の火曜日にテストがあります。\n→ Vào thứ Ba tuần sau có bài kiểm tra.\n4. 午後 5 時に帰ります。\n→ Về nhà lúc 5 giờ chiều.\n5. 8 時にごはんを食べます。\n→ Ăn cơm lúc 8 giờ."
+    },
+    {
+      "id": 24,
+      "pattern": "Từ...đến...: ～から～まで",
+      "category": "",
+      "examples": "1. 9 時から 5 時まで働きます。\n→ Làm việc từ 9 giờ đến 5 giờ.\n2. 朝 7 時から学校があります。\n→ Từ 7 giờ sáng có lớp học.\n3. 駅から家まで歩きます。\n→ Đi bộ từ ga đến nhà.\n4. 東京から大阪まで新幹線で行きます。\n→ Đi từ Tokyo đến Osaka bằng tàu cao tốc.\n5. 昨日 6 時から 10 時まで勉強しました。\n→ Hôm qua học từ 6 giờ đến 10 giờ."
+    },
+    {
+      "id": 25,
+      "pattern": "Và: N1 と N2",
+      "category": "",
+      "examples": "1. パンと牛乳を買いました。\n→ Mua bánh mì và sữa.\n2. 父と母は家にいます。\n→ Bố và mẹ có ở nhà.\n3. 映画と音楽が好きです。\n→ Thích phim và âm nhạc.\n4. 犬と散歩します。\n→ Đi dạo cùng chó.\n5. 本とペンを持っています。\n→ Mang theo sách và bút."
+    },
+    {
+      "id": 26,
+      "pattern": "Nhấn mạnh/Đồng tình: (câu văn) ～ね",
+      "category": "",
+      "examples": "1. いい天気ですね。\n→ Thời tiết đẹp nhỉ.\n2. このケーキはおいしいですね。\n→ Bánh này ngon nhỉ.\n3. 昨日は寒かったですね。\n→ Hôm qua lạnh nhỉ.\n4. 東京は人が多いですね。\n→ Tokyo đông người nhỉ.\n5. この本は面白いですね。\n→ Quyển sách này thú vị nhỉ."
+    },
+    {
+      "id": 27,
+      "pattern": "Ngày tháng: N は ～月 ～日 です",
+      "category": "",
+      "examples": "1. 今日は 4 月 1 日です。\n→ Hôm nay là ngày 1 tháng 4.\n2. 明日は 5 月 20 日です。\n→ Ngày mai là ngày 20 tháng 5.\n3. 昨日は 3 月 15 日でした。\n→ Hôm qua là ngày 15 tháng 3.\n4. 私の誕生日は 10 月 10 日です。\n→ Sinh nhật của tôi là ngày 10 tháng 10.\n5. 会議は 6 月 2 日です。\n→ Cuộc họp là ngày 2 tháng 6."
+    },
+    {
+      "id": 28,
+      "pattern": "Đi/Đến/Về: N (địa điểm) へ いきます/きます/かえります",
+      "category": "",
+      "examples": "1. 明日日本へ行きます。\n→ Ngày mai sẽ đi đến Nhật Bản.\n2. 毎日学校へ行きます。\n→ Mỗi ngày đi đến trường.\n3. 昨日家へ帰りました。\n→ Hôm qua đã về nhà.\n4. 日曜日に友達の家へ行きます。\n→ Vào Chủ nhật sẽ đi đến nhà bạn.\n5. 父は今会社へ来ます。\n→ Bố đang đến công ty ngay bây giờ."
+    },
+    {
+      "id": 29,
+      "pattern": "Phương tiện: ～で いきます/きます/かえります",
+      "category": "",
+      "examples": "1. 電車で学校へ行きます。\n→ Đi đến trường bằng tàu điện.\n2. バスで会社へ行きます。\n→ Đi đến công ty bằng xe buýt.\n3. 飛行機で日本へ行きます。\n→ Đi đến Nhật Bản bằng máy bay.\n4. 自転車で友達の家へ行きます。\n→ Đi đến nhà bạn bằng xe đạp.\n5. タクシーで駅へ行きました。\n→ Đã đi đến ga bằng taxi."
+    },
+    {
+      "id": 30,
+      "pattern": "Cùng với ai: N (người) と V ます",
+      "category": "",
+      "examples": "1. 友達と映画を見ます。\n→ Xem phim cùng bạn.\n2. 母と買い物へ行きます。\n→ Đi mua sắm cùng mẹ.\n3. 妹と宿題をします。\n→ Làm bài tập cùng em gái.\n4. 先生と話しました。\n→ Đã nói chuyện với giáo viên.\n5. 兄とサッカーをします。\n→ Chơi bóng đá cùng anh trai."
+    },
+    {
+      "id": 31,
+      "pattern": "Nhấn mạnh: Sentence + よ",
+      "category": "",
+      "examples": "1. このケーキはおいしいですよ。\n→ Bánh này ngon đấy.\n2. この店は安いですよ。\n→ Cửa hàng này rẻ đấy.\n3. 明日は休みですよ。\n→ Ngày mai nghỉ đấy.\n4. この映画は面白いですよ。\n→ Bộ phim này thú vị đấy.\n5. 東京は今とても寒いですよ。\n→ Tokyo bây giờ rất lạnh đấy."
+    },
+    {
+      "id": 32,
+      "pattern": "Làm (có tân ngữ): N を V ます",
+      "category": "",
+      "examples": "1. 本を読みます。\n→ Đọc sách.\n2. 映画を見ます。\n→ Xem phim.\n3. 手紙を書きます。\n→ Viết thư.\n4. ごはんを食べます。\n→ Ăn cơm.\n5. 音楽を聞きます。\n→ Nghe nhạc."
+    },
+    {
+      "id": 33,
+      "pattern": "Không làm gì cả: なにも V ません",
+      "category": "",
+      "examples": "1. 今日何もしません。\n→ Hôm nay không làm gì cả.\n2. 昨日は何も食べませんでした。\n→ Hôm qua không ăn gì cả.\n3. 今朝何も飲みませんでした。\n→ Sáng nay không uống gì cả.\n4. 日曜日は何もしませんでした。\n→ Vào Chủ nhật không làm gì cả.\n5. 今週何も予定がありません。\n→ Tuần này không có kế hoạch gì cả."
+    },
+    {
+      "id": 34,
+      "pattern": "Làm ở đâu: N1 で N2 を V ます",
+      "category": "",
+      "examples": "1. 図書館で本を読みます。\n→ Đọc sách ở thư viện.\n2. レストランでごはんを食べます。\n→ Ăn cơm ở nhà hàng.\n3. 部屋で音楽を聞きます。\n→ Nghe nhạc trong phòng.\n4. 公園で散歩します。\n→ Đi dạo trong công viên.\n5. 学校で勉強します。\n→ Học ở trường."
+    },
+    {
+      "id": 35,
+      "pattern": "Lời mời: いっしょに V ませんか",
+      "category": "",
+      "examples": "1. 一緒に映画を見ませんか。\n→ Cùng xem phim nhé?\n2. 一緒にお茶を飲みませんか。\n→ Cùng uống trà nhé?\n3. 一緒に散歩しませんか。\n→ Cùng đi dạo nhé?\n4. 一緒に昼ごはんを食べませんか。\n→ Cùng ăn trưa nhé?\n5. 一緒に日本語を勉強しませんか。\n→ Cùng học tiếng Nhật nhé?"
+    },
+    {
+      "id": 36,
+      "pattern": "Lời đề nghị/hô hào: V ましょう",
+      "category": "",
+      "examples": "1. ごはんを食べましょう！\n→ Hãy ăn cơm thôi!\n2. 映画を見ましょう！\n→ Hãy xem phim thôi!\n3. 勉強しましょう！\n→ Hãy học đi!\n4. 外で遊びましょう！\n→ Hãy chơi ngoài trời đi!\n5. 公園で散歩しましょう！\n→ Hãy đi dạo trong công viên!"
+    },
+    {
+      "id": 37,
+      "pattern": "Cái gì: なん／なに",
+      "category": "",
+      "examples": "1. これは何ですか。\n→ Đây là cái gì?\n2. 何を食べますか。\n→ Ăn gì?\n3. 何を飲みますか。\n→ Uống gì?\n4. あそこに何がありますか。\n→ Ở kia có cái gì?\n5. 昨日何をしましたか。\n→ Hôm qua đã làm gì?"
+    },
+    {
+      "id": 38,
+      "pattern": "Phương tiện, công cụ: N で V ます",
+      "category": "",
+      "examples": "1. 箸でご飯を食べます。\n→ Ăn cơm bằng đũa.\n2. パソコンでメールを書きます。\n→ Viết email bằng máy tính.\n3. 電話で話します。\n→ Nói chuyện qua điện thoại.\n4. ナイフでパンを切ります。\n→ Cắt bánh mì bằng dao.\n5. バスで学校へ行きます。\n→ Đi đến trường bằng xe buýt."
+    },
+    {
+      "id": 39,
+      "pattern": "Hỏi cách dùng từ: ～は～語で何ですか",
+      "category": "",
+      "examples": "1. 「ありがとう」は英語で何ですか。\n→ “Arigatou” trong tiếng Anh là gì?\n2. 「図書館」は日本語で何ですか。\n→ “Thư viện” trong tiếng Nhật là gì?\n3. 「apple」は日本語で何ですか。\n→ “Apple” trong tiếng Nhật là gì?\n4. 「school」は日本語で何ですか。\n→ “School” trong tiếng Nhật là gì?\n5. 「ありがとう」はベトナム語で何ですか。\n→ “Arigatou” trong tiếng Việt là gì?"
+    },
+    {
+      "id": 40,
+      "pattern": "Cho: N1 に N2 を あげます",
+      "category": "",
+      "examples": "1. 友達にプレゼントをあげます。\n→ Tặng bạn một món quà.\n2. 弟に本を貸してあげます。\n→ Cho em trai mượn sách.\n3. 母に花をあげました。\n→ Đã tặng mẹ hoa.\n4. 妹にお菓子をあげます。\n→ Tặng em gái bánh kẹo.\n5. 先生にお土産をあげました。\n→ Đã tặng giáo viên một món quà lưu niệm."
+    },
+    {
+      "id": 41,
+      "pattern": "Nhận: N1 に N2 を もらいます",
+      "category": "",
+      "examples": "1. 友達にプレゼントをもらいました。\n→ Đã nhận được món quà từ bạn.\n2. 先生に辞書をもらいました。\n→ Đã nhận được từ điển từ giáo viên.\n3. 妹に花をもらいました。\n→ Đã nhận hoa từ em gái.\n4. 父に時計をもらいました。\n→ Đã nhận đồng hồ từ bố.\n5. 友達にお菓子をもらいました。\n→ Đã nhận bánh kẹo từ bạn."
+    },
+    {
+      "id": 42,
+      "pattern": "Đã/Chưa: もう ＆ まだ",
+      "category": "",
+      "examples": "1. もう宿題をしました。\n→ Đã làm bài tập về nhà rồi.\n2. まだ朝ごはんを食べていません。\n→ Chưa ăn sáng.\n3. もう手紙を書きましたか。\n→ Đã viết thư chưa?\n4. まだ映画を見ていません。\n→ Chưa xem phim.\n5. もうご飯を食べましたか。\n→ Đã ăn cơm chưa?"
+    },
+    {
+      "id": 43,
+      "pattern": "Giới thiệu tính từ: な-Adj, い-Adj",
+      "category": "",
+      "examples": "1. この町は静かです。\n→ Thị trấn này yên tĩnh.\n2. 日本の食べ物はおいしいです。\n→ Thức ăn của Nhật ngon.\n3. あの部屋はきれいです。\n→ Căn phòng kia đẹp, gọn gàng.\n4. この車は高いです。\n→ Chiếc xe này đắt.\n5. その公園は有名です。\n→ Công viên đó nổi tiếng."
+    },
+    {
+      "id": 44,
+      "pattern": "Câu phủ định với tính từ",
+      "category": "",
+      "examples": "1. この町は静かじゃありません。\n→ Thị trấn này không yên tĩnh.\n2. 日本の食べ物はおいしくないです。\n→ Thức ăn của Nhật không ngon.\n3. この部屋はきれいではありません。\n→ Căn phòng này không đẹp.\n4. この車は高くないです。\n→ Chiếc xe này không đắt.\n5. その公園は有名じゃありません。\n→ Công viên đó không nổi tiếng."
+    },
+    {
+      "id": 45,
+      "pattern": "Tính từ bổ nghĩa cho danh từ",
+      "category": "",
+      "examples": "1. これは大きい車です。\n→ Đây là chiếc xe lớn.\n2. あれは有名な公園です。\n→ Đó là công viên nổi tiếng.\n3. これはきれいな写真です。\n→ Đây là bức ảnh đẹp.\n4. それは高い時計です。\n→ Đó là chiếc đồng hồ đắt.\n5. あの静かな町が好きです。\n→ Tôi thích thị trấn yên tĩnh đó."
+    },
+    {
+      "id": 46,
+      "pattern": "Không ~ lắm: あまり～ない",
+      "category": "",
+      "examples": "1. この町はあまり静かじゃありません。\n→ Thị trấn này không quá yên tĩnh.\n2. この車はあまり高くないです。\n→ Chiếc xe này không quá đắt.\n3. この本はあまり面白くないです。\n→ Quyển sách này không quá thú vị.\n4. 日本の冬はあまり寒くないです。\n→ Mùa đông ở Nhật không quá lạnh.\n5. このカメラはあまり新しくないです。\n→ Cái máy ảnh này không quá mới."
+    },
+    {
+      "id": 47,
+      "pattern": "Hỏi cảm tưởng, tính chất: どう／どんな",
+      "category": "",
+      "examples": "1. 日本の生活はどうですか。\n→ Cuộc sống ở Nhật như thế nào?\n2. どんなスポーツが好きですか。\n→ Bạn thích môn thể thao nào?\n3. この町はどうですか。\n→ Thị trấn này như thế nào?\n4. どんな食べ物が好きですか。\n→ Bạn thích món ăn nào?\n5. 日本の天気はどうですか。\n→ Thời tiết ở Nhật như thế nào?"
+    },
+    {
+      "id": 48,
+      "pattern": "Nhưng: Sentence1 が、Sentence2",
+      "category": "",
+      "examples": "1. この部屋は狭いですが、きれいです。\n→ Căn phòng này nhỏ nhưng đẹp.\n2. 日本語は難しいですが、面白いです。\n→ Tiếng Nhật khó nhưng thú vị.\n3. この車は高いですが、便利です。\n→ Chiếc xe này đắt nhưng tiện lợi.\n4. この店は有名ですが、安くないです。\n→ Cửa hàng này nổi tiếng nhưng không rẻ.\n5. 天気はいいですが、少し寒いです。\n→ Thời tiết đẹp nhưng hơi lạnh."
+    },
+    {
+      "id": 49,
+      "pattern": "Và: Sentence1。そして Sentence2",
+      "category": "",
+      "examples": "1. 昨日は映画を見ました。そして、本を読みました。\n→ Hôm qua đã xem phim. Và đã đọc sách.\n2. 朝ごはんを食べました。そして、学校へ行きました。\n→ Đã ăn sáng. Và đã đi đến trường.\n3. 日本語を勉強しました。そして、友達と話しました。\n→ Đã học tiếng Nhật. Và đã nói chuyện với bạn.\n4. 昼ごはんを食べました。そして、仕事をしました。\n→ Đã ăn trưa. Và đã làm việc.\n5. 本を買いました。そして、カフェで読みました。\n→ Đã mua sách. Và đã đọc sách\ntại quán cà phê."
+    },
+    {
+      "id": 50,
+      "pattern": "Là cái nào: N はどれですか",
+      "category": "",
+      "examples": "1. あなたの傘はどれですか。\n→ Cái ô của bạn là cái nào?\n2. この中でどれが好きですか。\n→ Trong số này, bạn thích cái nào?\n3. あなたのカバンはどれですか。\n→ Cái túi của bạn là cái nào?\n4. どれが一番安いですか。\n→ Cái nào rẻ nhất?\n5. どれが田中さんの本ですか。\n→ Cái nào là quyển sách của ông/Bà Tanaka?"
+    },
+    {
+      "id": 51,
+      "pattern": "Có, hiểu / Thích, ghét, giỏi, kém: N が あります／わかります／すきです／\nきらいです／じょうずです／へたです",
+      "category": "",
+      "examples": "1. お金があります。\n→ Có tiền.\n2. 日本語がわかります。\n→ Hiểu tiếng Nhật.\n3. 私は犬が好きです。\n→ Tôi thích chó.\n4. 勉強が嫌いです。\n→ Tôi không thích học.\n5. サッカーが上手です。\n→ Tôi (hoặc người đó) giỏi chơi bóng đá."
+    },
+    {
+      "id": 52,
+      "pattern": "Như thế nào (lựa chọn): どんな N",
+      "category": "",
+      "examples": "1. どんなスポーツが好きですか。\n→ Bạn thích môn thể thao nào?\n2. どんな食べ物が好きですか。\n→ Bạn thích món ăn nào?\n3. どんな音楽が好きですか。\n→ Bạn thích loại âm nhạc nào?\n4. どんな本が面白いですか。\n→ Quyển sách nào thú vị?\n5. どんな映画が好きですか。\n→ Bạn thích bộ phim nào?"
+    },
+    {
+      "id": 53,
+      "pattern": "Các phó từ chỉ mức độ: よく／だいたい／たくさん／すこし／あまり／ぜ\nんぜん",
+      "category": "",
+      "examples": "1. 日本語がよくわかります。\n→ Hiểu tiếng Nhật rất rõ.\n2. 英語がだいたい話せます。\n→ Tôi có thể nói tiếng Anh được khoảng chừng.\n3. ご飯をたくさん食べました。\n→ Tôi đã ăn rất nhiều cơm.\n4. お酒を少し飲みます。\n→ Tôi uống rượu một chút.\n5. この映画はあまり面白くないです。\n→ Bộ phim này không quá thú vị.\n6. 日本語が全然わかりません。\n→ Tôi hoàn toàn không hiểu tiếng Nhật."
+    },
+    {
+      "id": 54,
+      "pattern": "Vì...nên: S1 から、S2",
+      "category": "",
+      "examples": "1. 時間がないから、急ぎます。\n→ Vì không có thời gian nên tôi vội vã.\n2. お腹がすいたから、ご飯を食べましょう。\n→ Vì đói nên hãy ăn cơm.\n3. 寒いから、コートを着ます。\n→ Vì lạnh nên tôi mặc áo khoác.\n4. 疲れたから、少し休みます。\n→ Vì mệt nên tôi nghỉ một chút.\n5. 雨だから、外に出ません。\n→ Vì mưa nên tôi không ra ngoài."
+    },
+    {
+      "id": 55,
+      "pattern": "Tại sao: どうして～か",
+      "category": "",
+      "examples": "1. どうして学校へ行きませんか。\n→ Tại sao bạn không đi đến trường?\n2. どうして日本語を勉強していますか。\n→ Tại sao bạn học tiếng Nhật?\n3. どうして昨日来なかったですか。\n→ Tại sao hôm qua bạn không đến?\n4. どうして遅れましたか。\n→ Tại sao bạn đến muộn?\n5. どうしてここが好きですか。\n→ Tại sao bạn thích nơi này?"
+    },
+    {
+      "id": 56,
+      "pattern": "Có (sở hữu): N が あります",
+      "category": "",
+      "examples": "1. 私は車があります。\n→ Tôi có xe hơi.\n2. この家には庭があります。\n→ Nhà này có sân vườn.\n3. 部屋に机があります。\n→ Phòng có bàn.\n4. 公園にベンチがあります。\n→ Công viên có ghế (băng ghế).\n5. 机の上に本があります。\n→ Trên bàn có sách."
+    },
+    {
+      "id": 57,
+      "pattern": "Có (tồn tại): N1(địa điểm) に N2 が あります／います",
+      "category": "",
+      "examples": "1. 庭に花があります。\n→ Trong sân có hoa.\n2. 公園に犬がいます。\n→ Trong công viên có chó.\n3. 学校の中に図書館があります。\n→ Trong trường có thư viện.\n4. 部屋にテレビがあります。\n→ Phòng có tivi.\n5. 店の前に人がたくさんいます。\n→ Trước cửa hàng có nhiều người."
+    },
+    {
+      "id": 58,
+      "pattern": "Vị trí: N1 は N2 (địa điểm) に あります／います",
+      "category": "",
+      "examples": "1. 花は庭にあります。\n→ Hoa có ở trong sân.\n2. 先生は教室にいます。\n→ Giáo viên có ở trong lớp.\n3. 本は机の上にあります。\n→ Quyển sách có trên bàn.\n4. 猫はベッドの下にいます。\n→ Con mèo có ở dưới giường.\n5. 駅はこの道をまっすぐ行ったところにあります。\n→ Ga nằm ở cuối con đường đi thẳng này."
+    },
+    {
+      "id": 59,
+      "pattern": "Vị trí tương quan: N1 の N2 (vị trí)",
+      "category": "",
+      "examples": "1. 本は机の上にあります。\n→ Quyển sách ở trên bàn.\n2. 鞄は椅子の下にあります。\n→ Cái túi ở dưới ghế.\n3. 彼女は部屋の中にいます。\n→ Cô ấy có ở trong phòng.\n4. 犬は家の前にいます。\n→ Con chó có ở trước nhà.\n5. 木は公園の隣にあります。\n→ Cây nằm bên cạnh công viên."
+    },
+    {
+      "id": 60,
+      "pattern": "Liệt kê không đầy đủ: N1 や N2",
+      "category": "",
+      "examples": "1. 机の上に本やペンがあります。\n→ Trên bàn có sách, bút, v.v.\n2. 公園に犬や猫がいます。\n→ Trong công viên có chó, mèo, v.v.\n3. 図書館には雑誌や辞書があります。\n→ Trong thư viện có tạp chí, từ điển, v.v.\n4. 冷蔵庫に牛乳や卵があります。\n→ Trong tủ lạnh có sữa, trứng, v.v.\n5. このスーパーでパンや果物を買います。\n→ Ở siêu thị này mua bánh mì, trái cây, v.v."
+    },
+    {
+      "id": 61,
+      "pattern": "Số đếm và các trợ từ số đếm (tiếp)",
+      "category": "",
+      "examples": "1. 学生が 3 人います。\n→ Có 3 học sinh.\n2. りんごを 2 つ食べました。\n→ (Tôi) đã ăn 2 quả táo.\n3. 切符を 1 枚買いました。\n→ (Tôi) đã mua 1 tấm vé.\n4. 車が 5 台あります。\n→ Có 5 chiếc xe (ô tô).\n5. 本を 3 冊読みました。\n→ (Tôi) đã đọc 3 quyển sách."
+    },
+    {
+      "id": 62,
+      "pattern": "Các từ để hỏi cho số đếm",
+      "category": "",
+      "examples": "1. 学生が何人いますか。\n→ Có bao nhiêu học sinh?\n2. りんごをいくつ買いましたか。\n→ (Bạn) đã mua mấy quả táo?\n3. 本を何冊読みましたか。\n→ (Bạn) đã đọc mấy quyển sách?\n4. 魚を何匹釣りましたか。\n→ (Bạn) đã câu được mấy con cá?\n5. 切符を何枚買いましたか。\n→ (Bạn) đã mua mấy tấm vé?"
+    },
+    {
+      "id": 63,
+      "pattern": "Bao lâu: どのぐらい V ますか／N (lượng thời gian) ぐらい",
+      "category": "",
+      "examples": "1. どのぐらい日本語を勉強しましたか。\n→ Bạn đã học tiếng Nhật được bao lâu?\n2. 3 年ぐらい日本語を勉強しました。\n→ (Tôi) đã học tiếng Nhật khoảng 3 năm.\n3. 会社までどのぐらいかかりますか。\n→ Đến công ty mất bao lâu?\n4. 1 時間ぐらいかかります。\n→ Mất khoảng 1 giờ.\n5. 毎日 2 時間ぐらい本を読みます。\n→ (Tôi) mỗi ngày đọc sách khoảng 2 giờ."
+    },
+    {
+      "id": 64,
+      "pattern": "Chỉ: N だけ",
+      "category": "",
+      "examples": "1. ひらがなだけ分かります。\n→ (Tôi) chỉ hiểu hiragana thôi.\n2. 水だけ飲みました。\n→ (Tôi) chỉ uống nước.\n3. 田中さんだけ学校に来ました。\n→ Chỉ có anh/chị Tanaka đến trường.\n4. この部屋には机だけがあります。\n→ Trong phòng này chỉ có bàn.\n5. 私だけが知っています。\n→ Chỉ có tôi biết."
+    },
+    {
+      "id": 65,
+      "pattern": "Các thì của câu kết thúc bởi danh từ và tính từ đuôi な",
+      "category": "",
+      "examples": "1. この部屋は静かです。\n→ Phòng này yên tĩnh.\n2. この部屋は静かではありません。\n→ Phòng này không yên tĩnh.\n3. 昨日は静かでした。\n→ Hôm qua đã yên tĩnh.\n4. 昨日は静かではありませんでした。\n→ Hôm qua không yên tĩnh."
+    },
+    {
+      "id": 66,
+      "pattern": "Các thì của câu kết thúc bằng tính từ đuôi い",
+      "category": "",
+      "examples": "1. この本は面白いです。\n→ Cuốn sách này hay (thú vị).\n2. この本は面白くないです。\n→ Cuốn sách này không hay.\n3. この本は面白かったです。\n→ Cuốn sách này đã hay.\n4. この本は面白くなかったです。\n→ Cuốn sách này đã không hay."
+    },
+    {
+      "id": 67,
+      "pattern": "So sánh hơn: N1 は N2 より Adj です",
+      "category": "",
+      "examples": "1. この車はあの車より高いです。\n→ Chiếc xe này đắt hơn chiếc xe kia.\n2. 日本はベトナムより寒いです。\n→ Nhật Bản lạnh hơn Việt Nam.\n3. この本はその本より面白いです。\n→ Cuốn sách này hay hơn cuốn sách kia.\n4. 東京は大阪より人が多いです。\n→ Ở Tokyo có nhiều người hơn Osaka.\n5. 私の学校は彼の学校より新しいです。\n→ Trường của tôi mới hơn trường của anh ấy."
+    },
+    {
+      "id": 68,
+      "pattern": "So sánh hơn kém: N1 と N2 と どちらが Adj ですか",
+      "category": "",
+      "examples": "1. 日本と中国とどちらが広いですか。\n→ Trong số Nhật Bản và Trung Quốc, nước nào rộng hơn?\n2. この本とその本とどちらが面白いですか。\n→ Trong số cuốn sách này và cuốn sách kia, cuốn nào hay hơn?\n3. この車とあの車とどちらが高いですか。\n→ Trong số xe này và xe kia, xe nào đắt hơn?\n4. 日本語と英語とどちらが難しいですか。\n→ Trong số tiếng Nhật và tiếng Anh, cái nào khó hơn?\n5. バスと電車とどちらが速いですか。\n→ Giữa xe buýt và tàu điện, phương tiện nào nhanh hơn?"
+    },
+    {
+      "id": 69,
+      "pattern": "So sánh nhất: N1[のなか]で N2 が いちばん Adj です",
+      "category": "",
+      "examples": "1. スポーツの中でサッカーが一番好きです。\n→ Trong các môn thể thao, tôi thích bóng đá nhất.\n2. 世界で富士山が一番高い山ですか。\n→ Trong số các ngọn núi trên thế giới, núi Phú Sĩ là ngọn núi cao nhất phải không?\n3. 果物の中でリンゴが一番おいしいです。\n→ Trong các loại trái cây, táo là loại ngon nhất.\n4. この町でこのレストランが一番有名です。\n→ Ở thành phố này, nhà hàng này nổi tiếng nhất.\n5. 日本の中で冬が一番寒いです。\n→ Ở Nhật, mùa đông là mùa lạnh nhất."
+    },
+    {
+      "id": 70,
+      "pattern": "Muốn có: （私は）N が ほしいです",
+      "category": "",
+      "examples": "1. 新しい車がほしいです。\n→ Tôi muốn có một chiếc xe mới.\n2. パソコンがほしいです。\n→ Tôi muốn có một máy tính.\n3. 綺麗な時計がほしいです。\n→ Tôi muốn có một chiếc đồng hồ đẹp.\n4. かわいい犬がほしいです。\n→ Tôi muốn có một con chó dễ thương.\n5. もっと時間がほしいです。\n→ Tôi muốn có nhiều thời gian hơn."
+    },
+    {
+      "id": 71,
+      "pattern": "Muốn làm: （私は）N を V-ます＋たいです",
+      "category": "",
+      "examples": "1. 日本へ行きたいです。\n→ Tôi muốn đi Nhật Bản.\n2. 新しい映画を見たいです。\n→ Tôi muốn xem phim mới.\n3. 温泉に入りたいです。\n→ Tôi muốn tắm suối nước nóng.\n4. 美味しい料理を食べたいです。\n→ Tôi muốn ăn món ăn ngon.\n5. 東京で買い物をしたいです。\n→ Tôi muốn mua sắm ở Tokyo."
+    },
+    {
+      "id": 72,
+      "pattern": "Đi/đến/về để làm gì: N (địa điểm) へ V-ます / N に 行きます／来ます／帰ります",
+      "category": "",
+      "examples": "1. 日本へ日本語を勉強しに行きます。\n→ Tôi đi Nhật Bản để học tiếng Nhật.\n2. スーパーへパンを買いに行きます。\n→ Tôi đi siêu thị để mua bánh.\n3. 図書館へ本を借りに行きます。\n→ Tôi đi thư viện để mượn sách.\n4. 友達の家へ遊びに行きます。\n→ Tôi đến nhà bạn để chơi.\n5. 銀行へお金を下ろしに行きます。\n→ Tôi đi ngân hàng để rút tiền."
+    },
+    {
+      "id": 73,
+      "pattern": "Chỗ nào đó/cái gì đó: どこか／なにか",
+      "category": "",
+      "examples": "1. どこかへ行きたいです。\n→ Tôi muốn đi đâu đó.\n2. 何か食べましょう。\n→ Hãy ăn gì đó.\n3. どこかに座りましょう。\n→ Hãy ngồi đâu đó.\n4. 昨日、何かしましたか。\n→ Hôm qua bạn đã làm gì đó không?\n5. 週末はどこかへ行きますか。\n→ Cuối tuần, bạn sẽ đi đâu đó không?"
+    },
+    {
+      "id": 74,
+      "pattern": "Các nhóm của động từ",
+      "category": "",
+      "examples": "1. グループ 1: 毎朝、走ります。\n→ (Nhóm 1) Mỗi sáng, (tôi) chạy.\n2. グループ 2: 毎日、本を読みます。\n→ (Nhóm 2) Mỗi ngày, (tôi) đọc sách.\n3. グループ 3: 友達に電話します。\n→ (Nhóm 3) (Tôi) gọi điện cho bạn.\n4. グループ 1: 日本語を話します。\n→ (Nhóm 1) (Tôi) nói tiếng Nhật.\n5. グループ 2: この映画を見ます。\n→ (Nhóm 2) (Tôi) xem phim này."
+    },
+    {
+      "id": 75,
+      "pattern": "Thể て của động từ",
+      "category": "",
+      "examples": "1. 本を読んでください。\n→ Xin hãy đọc cuốn sách.\n2. 部屋の窓を開けてください。\n→ Xin hãy mở cửa sổ trong phòng.\n3. 日本語を教えてください。\n→ Xin hãy dạy tôi tiếng Nhật.\n4. 名前を書いてください。\n→ Xin hãy viết tên.\n5. ドアを閉めてください。\n→ Xin hãy đóng cửa."
+    },
+    {
+      "id": 76,
+      "pattern": "Hãy làm: V てください",
+      "category": "",
+      "examples": "1. ここに座ってください。\n→ Xin hãy ngồi đây.\n2. このボタンを押してください。\n→ Xin hãy nhấn nút này.\n3. 窓を開けてください。\n→ Xin hãy mở cửa sổ.\n4. 日本語を話してください。\n→ Xin hãy nói tiếng Nhật.\n5. 友達を呼んでください。\n→ Xin hãy gọi bạn."
+    },
+    {
+      "id": 77,
+      "pattern": "Đang làm: V ています",
+      "category": "",
+      "examples": "1. 今、本を読んでいます。\n→ (Tôi) đang đọc sách ngay bây giờ.\n2. 田中さんは電話をかけています。\n→ Tanaka đang gọi điện.\n3. 駅で友達を待っています。\n→ (Tôi) đang đợi bạn ở ga.\n4. 彼女は昼ごはんを食べています。\n→ Cô ấy đang ăn trưa.\n5. 子供たちは公園で遊んでいます。\n→ Trẻ em đang chơi ở công viên."
+    },
+    {
+      "id": 78,
+      "pattern": "Làm ~ giúp nhé: V（ます）ましょうか",
+      "category": "",
+      "examples": "1. 荷物を持ちましょうか。\n→ Tôi có nên giúp mang hành lý không?\n2. ドアを開けましょうか。\n→ Tôi có nên mở cửa không?\n3. 写真を撮りましょうか。\n→ Tôi có nên chụp ảnh không?\n4. 手伝いましょうか。\n→ Tôi có nên giúp đỡ không?\n5. コーヒーを入れましょうか。\n→ Tôi có nên pha cà phê không?"
+    },
+    {
+      "id": 79,
+      "pattern": "Có thể làm, được phép làm: V てもいいです",
+      "category": "",
+      "examples": "1. ここで写真を撮ってもいいです。\n→ Bạn có thể chụp ảnh ở đây.\n2. この本を読んでもいいですか。\n→ (Tôi) có được phép đọc cuốn sách này không?\n3. 窓を開けてもいいですか。\n→ (Tôi) có được phép mở cửa sổ không?\n4. この部屋で食べてもいいです。\n→ Bạn có thể ăn trong phòng này.\n5. 自転車をここに置いてもいいですか。\n→ (Tôi) có được phép để xe đạp ở đây không?"
+    },
+    {
+      "id": 80,
+      "pattern": "Không được làm: V ては いけません",
+      "category": "",
+      "examples": "1. ここでタバコを吸ってはいけません。\n→ Không được hút thuốc ở đây.\n2. この部屋に入ってはいけません。\n→ Không được vào phòng này.\n3. 公園でゴミを捨ててはいけません。\n→ Không được vứt rác trong công viên.\n4. 試験中に話してはいけません。\n→ Không được nói chuyện trong khi thi.\n5. 夜遅くに大きな声を出してはいけません。\n→ Không được nói to (phát ra tiếng lớn)\nmuộn vào ban đêm."
+    },
+    {
+      "id": 81,
+      "pattern": "Trạng thái tiếp diễn: V ています",
+      "category": "",
+      "examples": "1. 田中さんは今電話をしています。\n→ Tanaka đang gọi điện ngay bây giờ.\n2. 母は料理を作っています。\n→ Mẹ tôi đang nấu ăn.\n3. 友達を待っています。\n→ (Tôi) đang đợi bạn.\n4. 子供たちは公園で遊んでいます。\n→ Trẻ em đang chơi ở công viên.\n5. 私は英語を勉強しています。\n→ (Tôi) đang học tiếng Anh."
+    },
+    {
+      "id": 82,
+      "pattern": "Trạng thái đã làm xong và còn duy trì: V ています",
+      "category": "",
+      "examples": "1. 田中さんは結婚しています。\n→ Tanaka đã kết hôn.\n2. 私の家には犬がいます。\n→ Ở nhà tôi có chó.\n3. この会社で働いています。\n→ (Tôi) đang làm việc ở công ty này.\n4. 兄は東京に住んでいます。\n→ Anh tôi đang sống ở Tokyo.\n5. 彼女は大学で勉強しています。\n→ Cô ấy đang học tại trường đại học."
+    },
+    {
+      "id": 83,
+      "pattern": "Liệt kê hành động theo trình tự: V1 て、V2 て...V ます",
+      "category": "",
+      "examples": "1. 朝起きて、顔を洗って、ご飯を食べます。\n→ Thức dậy, rửa mặt rồi ăn cơm.\n2. 部屋を掃除して、洗濯して、料理をします。\n→ Dọn dẹp phòng, giặt đồ rồi nấu ăn.\n3. 図書館で本を借りて、カフェで読みます。\n→ Mượn sách ở thư viện rồi đọc ở quán cà phê.\n4. 映画を見て、友達と話しました。\n→ Xem phim rồi nói chuyện với bạn bè.\n5. 学校に行って、勉強して、家に帰ります。\n→ Đi đến trường, học bài rồi về nhà."
+    },
+    {
+      "id": 84,
+      "pattern": "Cách nối tính từ, danh từ",
+      "category": "い-Adj (～い) ～くて、～",
+      "examples": "1. この部屋は狭くて、暗いです。\n→ Phòng này chật và tối.\n2. 日本の食べ物は美味しくて、高いです。\n→ Thức ăn Nhật ngon mà cũng đắt.\n3. 昨日は寒くて、雨が降りました。\n→ Hôm qua lạnh mà trời mưa."
+    },
+    {
+      "id": 85,
+      "pattern": "Cách nối tính từ, danh từ",
+      "category": "な-Adj [な] ～で、～",
+      "examples": "4. この町は静かで、綺麗です。\n→ Thành phố này yên tĩnh và\n5. 田中さんは親切で、優しいです。\n→ Tanaka tốt bụng và dịu dàng."
+    },
+    {
+      "id": 86,
+      "pattern": "Cách nối tính từ, danh từ",
+      "category": "N ～で、～",
+      "examples": "6. 昨日は日曜日で、天気が良かったです。\n→ Hôm qua là Chủ nhật và thời tiết"
+    },
+    {
+      "id": 87,
+      "pattern": "Sau khi làm: V1 てから、V2",
+      "category": "",
+      "examples": "1. ご飯を食べてから、宿題をします。\n→ Sau khi ăn cơm, (tôi) làm bài tập.\n2. 手を洗ってから、料理をします。\n→ Sau khi rửa tay, (tôi) nấu ăn.\n3. 宿題をしてから、ゲームをします。\n→ Sau khi làm bài tập, (tôi) chơi game.\n4. 日本語を勉強してから、テレビを見ます。\n→ Sau khi học tiếng Nhật, (tôi) xem tivi.\n5. 本を読んでから、寝ます。\n→ Sau khi đọc sách, (tôi) đi ngủ."
+    },
+    {
+      "id": 88,
+      "pattern": "Miêu tả đặc điểm: N1 は N2 が Adj です",
+      "category": "",
+      "examples": "1. この町は自然が綺麗です。\n→ Ở thành phố này, thiên nhiên rất đẹp.\n2. 田中さんは目が大きいです。\n→ Tanaka có đôi mắt to.\n3. この店は料理が美味しいです。\n→ Món ăn ở cửa hàng này rất ngon.\n4. 私の家は部屋が広いです。\n→ Nhà tôi có phòng rộng.\n5. 日本は山が高いです。\n→ Ở Nhật, có núi cao."
+    },
+    {
+      "id": 89,
+      "pattern": "Làm thế nào: どうやって",
+      "category": "",
+      "examples": "1. この漢字はどうやって読みますか。\n→ Chữ Hán này đọc như thế nào?\n2. 駅までどうやって行きますか。\n→ Đi đến ga bằng cách nào?\n3. この問題はどうやって解きますか。\n→ Bài toán này giải như thế nào?\n4. スーパーはどうやって行けばいいですか。\n→ Làm thế nào để đến siêu thị?\n5. この料理はどうやって作りますか。\n→ Món ăn này nấu như thế nào?"
+    },
+    {
+      "id": 90,
+      "pattern": "Nào: どの N",
+      "category": "",
+      "examples": "1. どの本が一番面白いですか。\n→ Trong số các quyển sách, quyển nào hay nhất?\n2. どの鞄が田中さんのですか。\n→ Cái túi nào là của Tanaka?\n3. どの道を行きますか。\n→ Bạn đi theo con đường nào?\n4. どの教科書を使いますか。\n→ Bạn dùng cuốn giáo trình nào?\n5. どの部屋があなたのですか。\n→ Phòng nào là của bạn?"
+    },
+    {
+      "id": 91,
+      "pattern": "Cách chia động từ thể ない",
+      "category": "",
+      "examples": "1. 毎日 10 時に寝ないといけません。\n→ Mỗi ngày, phải đi ngủ lúc 10 giờ.\n2. 今日はお酒を飲まないでください。\n→ Hôm nay, xin đừng uống rượu.\n3. 宿題をしないと先生に怒られます。\n→ Nếu không làm bài tập, thầy/cô sẽ giận.\n4. 窓を開けないでください。\n→ Xin đừng mở cửa sổ.\n5. テレビを見ないで勉強してください。\n→ Hãy học mà đừng xem tivi."
+    },
+    {
+      "id": 92,
+      "pattern": "Xin đừng: V ないで ください",
+      "category": "",
+      "examples": "1. ここでタバコを吸わないでください。\n→ Xin đừng hút thuốc ở đây.\n2. ドアを開けないでください。\n→ Xin đừng mở cửa.\n3. 教室で大きな声を出さないでください。\n→ Xin đừng nói to trong lớp học.\n4. この道を渡らないでください。\n→ Xin đừng băng qua đường này.\n5. ゴミを捨てないでください。\n→ Xin đừng vứt rác."
+    },
+    {
+      "id": 93,
+      "pattern": "Phải làm: V なければ なりません",
+      "category": "",
+      "examples": "1. 毎日宿題をしなければなりません。\n→ Phải làm bài tập mỗi ngày.\n2. 明日早く起きなければなりません。\n→ Phải dậy sớm vào ngày mai.\n3. 会議に参加しなければなりません。\n→ Phải tham gia cuộc họp.\n4. 薬を飲まなければなりません。\n→ Phải uống thuốc.\n5. 仕事を終わらせなければなりません。\n→ Phải hoàn thành công việc."
+    },
+    {
+      "id": 94,
+      "pattern": "Không cần làm cũng được: V なくても いいです",
+      "category": "",
+      "examples": "1. 明日は学校に来なくてもいいです。\n→ Ngày mai không cần đến trường cũng được.\n2. この宿題は今日やらなくてもいいです。\n→ Bài tập này hôm nay không cần làm cũng được.\n3. 時間があるので急がなくてもいいです。\n→ Vì có thời gian nên không cần phải vội vàng.\n4. お金が足りるから、払わなくてもいいです。\n→ Vì có đủ tiền nên không cần phải trả.\n5. 会議に出席しなくてもいいです。\n→ Không cần phải tham dự cuộc họp."
+    },
+    {
+      "id": 95,
+      "pattern": "Nhấn mạnh vào tân ngữ: N は (thay thế を)",
+      "category": "",
+      "examples": "1. この本は昨日買いました。\n→ Cuốn sách này, (tôi) đã mua vào ngày hôm qua.\n2. このケーキは私が作りました。\n→ Cái bánh này, chính tôi đã làm.\n3. その映画はもう見ました。\n→ Bộ phim đó, (tôi) đã xem rồi.\n4. この部屋は田中さんが掃除しました。\n→ Phòng này, Tanaka đã dọn dẹp.\n5. その写真は山田さんが撮りました。\n→ Bức ảnh đó, Yamada đã chụp."
+    },
+    {
+      "id": 96,
+      "pattern": "Trước, trễ nhất là: N (thời gian) までに V",
+      "category": "",
+      "examples": "1. 宿題は明日までに提出してください。\n→ Hãy nộp bài tập trước ngày mai.\n2. 仕事は 5 時までに終わらせてください。\n→ Hãy hoàn thành công việc trước 5 giờ.\n3. この本を来週までに返してください。\n→ Hãy trả lại cuốn sách này trước tuần sau.\n4. お金を今月末までに払わなければなりません。\n→ Phải trả tiền trước cuối tháng này.\n5. 午後 3 時までに電話してください。\n→ Hãy gọi điện trước 3 giờ chiều.\nBài 18: Thể Từ Điển, Có Thể Làm, Sở Thích, Trước Khi"
+    },
+    {
+      "id": 97,
+      "pattern": "Thể từ điển (thể nguyên mẫu): V る",
+      "category": "",
+      "examples": "1. 毎日 10 時に寝る。\n→ Mỗi ngày, (tôi) đi ngủ lúc 10 giờ.\n2. 日本語を勉強する。\n→ (Tôi) học tiếng Nhật.\n3. 明日友達と遊ぶ。\n→ Ngày mai, (tôi) sẽ chơi với bạn.\n4. 図書館で本を読む。\n→ (Tôi) đọc sách ở thư viện.\n5. 夕ご飯を作る。\n→ (Tôi) nấu bữa tối."
+    },
+    {
+      "id": 98,
+      "pattern": "Có thể làm: N が できます / V ること が できます",
+      "category": "",
+      "examples": "1. 私は日本語ができます。\n→ Tôi có thể nói tiếng Nhật.\n2. このパソコンで動画を見ることができます。\n→ Trên máy tính này, bạn có thể xem video.\n3. 彼はピアノを弾くことができます。\n→ Anh ấy có thể chơi piano.\n4. このカードで支払いができます。\n→ Có thể thanh toán bằng thẻ này.\n5. 私は泳ぐことができます。\n→ Tôi có thể bơi."
+    },
+    {
+      "id": 99,
+      "pattern": "Sở thích: 私の趣味は N です / V ること です",
+      "category": "",
+      "examples": "1. 私の趣味は音楽を聞くことです。\n→ Sở thích của tôi là nghe nhạc.\n2. 私の趣味は読書です。\n→ Sở thích của tôi là đọc sách.\n3. 私の趣味は写真を撮ることです。\n→ Sở thích của tôi là chụp ảnh.\n4. 私の趣味は旅行です。\n→ Sở thích của tôi là đi du lịch.\n5. 私の趣味は映画を見ることです。\n→ Sở thích của tôi là xem phim."
+    },
+    {
+      "id": 100,
+      "pattern": "Trước khi: V る / N の / 時間 まえに、V2",
+      "category": "",
+      "examples": "1. 寝る前に、歯を磨きます。\n→ Trước khi ngủ, (tôi) đánh răng.\n2. 日本へ来る前に、日本語を勉強しました。\n→ Trước khi đến Nhật, (tôi) đã học tiếng Nhật.\n3. ご飯の前に手を洗います。\n→ Trước bữa ăn, (tôi) rửa tay.\n4. 映画を見る前にチケットを買います。\n→ Trước khi xem phim, (tôi) mua vé.\n5. 出かける前に、カギを確認してください。\n→ Trước khi ra ngoài, xin hãy kiểm tra chìa khóa."
+    },
+    {
+      "id": 101,
+      "pattern": "Mãi mà không: なかなか～ない",
+      "category": "",
+      "examples": "1. バスがなかなか来ません。\n→ Xe buýt chẳng đến được.\n2. 寒くて花がなかなか咲きません。\n→ Vì trời lạnh nên hoa chẳng nở.\n3. 新しい仕事がなかなか見つかりません。\n→ Khó mà tìm được công việc mới.\n4. 日本語がなかなか上手になりません。\n→ Tiếng Nhật khó mà nói giỏi được.\n5. この問題はなかなか解けません。\n→ Bài toán này khó mà giải được."
+    },
+    {
+      "id": 102,
+      "pattern": "Nhất định: ぜひ",
+      "category": "",
+      "examples": "1. ぜひ日本に行きたいです。\n→ Tôi nhất định muốn đến Nhật.\n2. この映画をぜひ見てください。\n→ Hãy nhất định xem bộ phim này.\n3. 次回のパーティーにぜひ来てください。\n→ Hãy nhất định đến dự bữa tiệc lần sau.\n4. ぜひ私の家に遊びに来てください。\n→ Nhất định hãy đến nhà tôi chơi.\n5. この本をぜひ読んでください。\n→ Hãy nhất định đọc cuốn sách này."
+    },
+    {
+      "id": 103,
+      "pattern": "Động từ thể た",
+      "category": "",
+      "examples": "1. 昨日映画を見た。\n→ Hôm qua (tôi) đã xem phim.\n2. 朝ごはんを食べた。\n→ (Tôi) đã ăn sáng.\n3. 宿題を終わった。\n→ (Tôi) đã hoàn thành bài tập.\n4. 日本語を勉強した。\n→ (Tôi) đã học tiếng Nhật.\n5. 公園で遊んだ。\n→ (Tôi) đã chơi ở công viên."
+    },
+    {
+      "id": 104,
+      "pattern": "Đã từng làm: V たことがあります",
+      "category": "",
+      "examples": "1. 日本へ行ったことがあります。\n→ Tôi đã từng đi Nhật.\n2. 寿司を食べたことがあります。\n→ Tôi đã từng ăn sushi.\n3. 富士山に登ったことがあります。\n→ Tôi đã từng leo núi Phú Sĩ.\n4. 日本語で話したことがあります。\n→ Tôi đã từng nói tiếng Nhật.\n5. 京都のお寺を見たことがあります。\n→ Tôi đã từng tham quan các chùa ở Kyoto."
+    },
+    {
+      "id": 105,
+      "pattern": "Lúc thì...lúc thì: V たり、V たり します",
+      "category": "",
+      "examples": "1. 日曜日は本を読んだり、映画を見たりします。\n→ Vào Chủ nhật, có lúc (tôi) đọc sách, có lúc xem phim.\n2. 旅行では写真を撮ったり、観光地を歩いたりしました。\n→ Trong chuyến du lịch, (tôi) có lúc chụp ảnh, có lúc đi bộ tham quan.\n3. 休みの日は料理を作ったり、音楽を聞いたりします。\n→ Vào ngày nghỉ, có lúc (tôi) nấu ăn, có lúc nghe nhạc.\n4. 冬休みはスキーをしたり、温泉に入ったりします。\n→ Trong kỳ nghỉ đông, có lúc (tôi) trượt tuyết, có lúc tắm suối nước nóng.\n5. 公園で散歩したり、友達と話したりします。\n→ Ở công viên, có lúc (tôi) đi dạo, có lúc trò chuyện với bạn."
+    },
+    {
+      "id": 106,
+      "pattern": "Trở nên, trở thành: A い→～く / A な→～に / N に なります",
+      "category": "",
+      "examples": "1. 天気が寒くなりました。\n→ Thời tiết đã trở nên lạnh.\n2. 日本語が上手になりました。\n→ (Tôi) đã nói tiếng Nhật giỏi hơn.\n3. 部屋が綺麗になりました。\n→ Phòng đã trở nên sạch sẽ, đẹp.\n4. 彼は医者になりました。\n→ Anh ấy đã trở thành bác sĩ.\n5. この町は賑やかになりました。\n→ Thị trấn này đã trở nên nhộn nhịp."
+    },
+    {
+      "id": 107,
+      "pattern": "Thể văn lịch sự (丁寧語)",
+      "category": "",
+      "examples": "1. 私は日本語を勉強します。\n→ (Tôi) học tiếng Nhật.\n2. この本は面白いです。\n→ Cuốn sách này hay.\n3. ここは静かです。\n→ Đây là nơi yên tĩnh."
+    },
+    {
+      "id": 108,
+      "pattern": "Thể thông thường (普通形)",
+      "category": "",
+      "examples": "4. 私は日本語を勉強する。\n→ (Tôi) học tiếng Nhật.\n5. この本は面白い。\n→ Cuốn sách này hay.\n6. ここは静かだ。\n→ Đây là nơi yên tĩnh."
+    },
+    {
+      "id": 109,
+      "pattern": "Câu nghi vấn ở thể văn thông thường",
+      "category": "",
+      "examples": "1. 明日、学校に行く？\n→ Ngày mai, đi học không?\n2. 昨日、何を食べた？\n→ Hôm qua ăn gì?\n3. どこに行きたい？\n→ (Bạn) muốn đi đâu?\n4. この映画、見たことある？\n→ Phim này, (bạn) đã xem chưa?\n5. 今日は寒い？\n→ Hôm nay lạnh không?"
+    },
+    {
+      "id": 110,
+      "pattern": "Thể thông thường của はい、いいえ",
+      "category": "",
+      "examples": "1. はい\n→ うん うん、行く。\n→ Ừ, (tôi) đi.\n2. いいえ\n→ ううん ううん、行かない。\n→ Không, (tôi) không đi.\n3. うん、分かる。\n→ Ừ, (tôi) hiểu.\n4. ううん、まだ見てない。\n→ Không, (tôi) chưa xem.\n5. うん、面白かった。\n→ Ừ, (nó) hay lắm."
+    },
+    {
+      "id": 111,
+      "pattern": "Biến đổi từ thể lịch sự sang thể thông thường",
+      "category": "",
+      "examples": "1. 日本語が分かります\n→ 日本語が分かる\n→ (Tôi) hiểu tiếng Nhật.\n2. 友達と話しました\n→ 友達と話した\n→ (Tôi) đã nói chuyện với bạn.\n3. この部屋は広いです\n→ この部屋は広い\n→ Phòng này rộng.\n4. 昨日は雨でした\n→ 昨日は雨だった\n→ Hôm qua trời mưa.\n5. 宿題をしませんでした\n→ 宿題をしなかった\n→ (Tôi) không làm bài tập."
+    },
+    {
+      "id": 112,
+      "pattern": "(Tôi) nghĩ rằng: (Thể thường + と おもいます)",
+      "category": "",
+      "examples": "1. 明日は雨が降ると思います。\n→ Tôi nghĩ rằng ngày mai sẽ mưa.\n2. 日本語の試験は難しいと思います。\n→ Tôi nghĩ rằng kỳ thi tiếng Nhật khó.\n3. この本は面白いと思います。\n→ Tôi nghĩ rằng cuốn sách này thú vị.\n4. 田中さんは来ないと思います。\n→ Tôi nghĩ rằng anh/chị Tanaka sẽ không đến.\n5. 富士山はとても高いと思います。\n→ Tôi nghĩ rằng núi Phú Sĩ rất cao."
+    },
+    {
+      "id": 113,
+      "pattern": "(Ai đó) nói rằng: “Sentence” (Dạng thông thường + と いいます)",
+      "category": "",
+      "examples": "1. 田中さんは「明日学校に行きます」と言いました。\n→ Tanaka nói rằng “Ngày mai tôi sẽ đi học.”\n2. 山田さんは「今日は寒いです」と言いました。\n→ Yamada nói rằng “Hôm nay trời lạnh.”\n3. 先生は「宿題をしてください」と言いました。\n→ Giáo viên nói rằng “Xin hãy làm bài tập về nhà.”\n4. 友達は「昨日映画を見ました」と言いました。\n→ Bạn nói rằng “Hôm qua tôi đã xem phim.”\n5. 彼は「このレストランは美味しい」と言いました。\n→ Anh ấy nói rằng “Nhà hàng\nnày ngon.”"
+    },
+    {
+      "id": 114,
+      "pattern": "Câu gián tiếp: (Thể thường + と言いました)",
+      "category": "",
+      "examples": "1. 田中さんは明日学校に行くと言いました。\n→ Tanaka nói rằng ngày mai sẽ đi học.\n2. 山田さんは今日は寒いと言いました。\n→ Yamada nói rằng hôm nay lạnh.\n3. 先生は宿題をするようにと言いました。\n→ Giáo viên bảo (yêu cầu) “hãy làm bài tập về nhà.”\n4. 友達は昨日映画を見たと言いました。\n→ Bạn nói rằng hôm qua đã xem phim.\n5. 彼はこのレストランが美味しいと言いました。\n→ Anh ấy nói rằng nhà hàng này ngon."
+    },
+    {
+      "id": 115,
+      "pattern": "Bổ nghĩa cho danh từ: (V ở dạng từ điển/thể た/thể ない/thể ている) + N",
+      "category": "",
+      "examples": "1. 本を読む人は田中さんです。\n→ Người đọc sách là Tanaka.\n2. 昨日買った本はとても面白いです。\n→ Cuốn sách mua hôm qua rất thú vị.\n3. 日本語を話さない人もいます。\n→ Có người không nói tiếng Nhật.\n4. 窓を開けている人は山田さんです。\n→ Người đang mở cửa sổ là Yamada.\n5. 公園で遊んでいる子供たちは楽しそうです。\n→ Những đứa trẻ đang chơi trong công viên trông rất vui vẻ."
+    },
+    {
+      "id": 116,
+      "pattern": "Bổ nghĩa với tính từ: い-Adj + N / な-Adj + な + N",
+      "category": "",
+      "examples": "1. 大きい家に住んでいます。\n→ (Tôi) sống trong ngôi nhà lớn.\n2. 面白い本を読みたいです。\n→ Tôi muốn đọc cuốn sách thú vị.\n3. 綺麗な部屋に泊まりました。\n→ Tôi đã ở lại trong phòng đẹp (sạch sẽ, gọn gàng).\n4. 有名な人に会いたいです。\n→ Tôi muốn gặp người nổi tiếng.\n5. 新しい車を買いました。\n→ Tôi đã mua một chiếc xe mới."
+    },
+    {
+      "id": 117,
+      "pattern": "Chủ ngữ trong mệnh đề bổ nghĩa: N が + V/Adj",
+      "category": "",
+      "examples": "1. 私が撮った写真を見てください。\n→ Xin hãy xem bức ảnh mà tôi đã chụp.\n2. 彼が作った料理は美味しいです。\n→ Món ăn mà anh ấy nấu rất ngon.\n3. 山田さんが読む本は英語の本です。\n→ Cuốn sách mà Yamada đọc là sách tiếng Anh.\n4. 子供たちが遊んでいる公園は広いです。\n→ Công viên mà các bé đang chơi rất rộng.\n5. 私が勉強している教室は静かです。\n→ Lớp học mà tôi đang học tập rất yên tĩnh."
+    },
+    {
+      "id": 118,
+      "pattern": "N の N: Danh từ sở hữu hoặc bổ nghĩa",
+      "category": "",
+      "examples": "1. 私の本は机の上にあります。\n→ Quyển sách của tôi ở trên bàn.\n2. 日本の車はとても有名です。\n→ Xe của Nhật rất nổi tiếng.\n3. 学校の先生は親切です。\n→ Giáo viên của trường rất tử tế.\n4. 子供たちの笑顔が好きです。\n→ Tôi thích nụ cười của các bé.\n5. 東京の天気はどうですか。\n→ Thời tiết ở Tokyo như thế nào?"
+    },
+    {
+      "id": 119,
+      "pattern": "Khi, lúc: ～とき (Khi ~, lúc ~)",
+      "category": "",
+      "examples": "1. 日本へ行くとき、友達にお土産を買いました。\n→ Khi đi Nhật, tôi đã mua quà lưu niệm cho bạn.\n2. 子供のとき、よく公園で遊びました。\n→ Khi còn là trẻ con, tôi thường chơi ở công viên.\n3. 暇なとき、本を読みます。\n→ Khi rảnh, tôi đọc sách.\n4. 忙しいとき、朝ごはんを食べません。\n→ Khi bận, tôi không ăn sáng.\n5. 学生のとき、アルバイトをしていました。\n→ Khi còn là sinh viên, tôi đã làm thêm."
+    },
+    {
+      "id": 120,
+      "pattern": "Phân biệt cách dùng: V る / V た とき",
+      "category": "",
+      "examples": "1. 日本へ行くとき、このカメラを買いました。\n→ Khi đi Nhật, tôi đã mua chiếc máy ảnh này.\n2. 日本へ行ったとき、たくさん写真を撮りました。\n→ Khi đã đến Nhật, tôi đã chụp rất nhiều ảnh.\n3. 映画を見るとき、チケットを買います。\n→ Khi xem phim, tôi mua vé.\n4. 映画を見たとき、感動しました。\n→ Khi xem xong phim, tôi đã cảm động.\n5. 家を出るとき、カギを忘れました。\n→ Khi rời khỏi nhà, tôi đã quên chìa khóa."
+    },
+    {
+      "id": 121,
+      "pattern": "Nếu: V る / V ない と、～",
+      "category": "",
+      "examples": "1. このボタンを押すと、お釣りが出ます。\n→ Nếu ấn nút này, tiền thối sẽ ra.\n2. 右へ曲がると、銀行があります。\n→ Nếu rẽ phải, có ngân hàng.\n3. 勉強しないと、試験に合格できません。\n→ Nếu không học, sẽ không đậu được kỳ thi.\n4. 朝ごはんを食べないと、お腹が空きます。\n→ Nếu không ăn sáng, sẽ đói bụng.\n5. 信号を渡ると、学校に着きます。\n→ Nếu băng qua đèn tín hiệu, sẽ đến trường."
+    },
+    {
+      "id": 122,
+      "pattern": "Biểu thị tình trạng, quang cảnh: N が Adj / V",
+      "category": "",
+      "examples": "1. 空が青いです。\n→ Bầu trời xanh.\n2. 教室に学生がたくさんいます。\n→ Có nhiều học sinh trong lớp.\n3. 花が咲いています。\n→ Hoa đang nở.\n4. 川が流れています。\n→ Dòng sông đang chảy.\n5. 道に人が歩いています。\n→ Có người đang đi bộ trên đường."
+    },
+    {
+      "id": 123,
+      "pattern": "Đi qua, đi dạo: N (địa điểm) を V (động từ di chuyển)",
+      "category": "",
+      "examples": "1. 公園を散歩します。\n→ Tôi đi dạo trong công viên.\n2. 橋を渡ります。\n→ Tôi băng qua cầu.\n3. 通りを歩きます。\n→ Tôi đi bộ trên phố.\n4. 道を走ります。\n→ Tôi chạy trên đường.\n5. 森を歩いて自然を楽しみます。\n→ Tôi đi bộ qua rừng để thưởng thức thiên nhiên."
+    },
+    {
+      "id": 124,
+      "pattern": "Cho, tặng (N を くれます)",
+      "category": "",
+      "examples": "1. 友達は私に本をくれました。\n→ Bạn đã tặng tôi một quyển sách.\n2. 母は私にプレゼントをくれました。\n→ Mẹ đã tặng tôi một món quà.\n3. 先生が私に辞書をくれました。\n→ Giáo viên đã tặng tôi một cuốn từ điển.\n4. 父は私に時計をくれました。\n→ Bố đã tặng tôi một chiếc đồng hồ.\n5. 彼女が私に手紙をくれました。\n→ Cô ấy đã tặng tôi một bức thư."
+    },
+    {
+      "id": 125,
+      "pattern": "Làm ~ cho ai: V て あげます",
+      "category": "",
+      "examples": "1. 私は友達に宿題を手伝ってあげました。\n→ Tôi đã giúp bạn làm bài tập về nhà.\n2. 母に料理を作ってあげました。\n→ Tôi đã nấu ăn cho mẹ.\n3. 彼に日本語を教えてあげました。\n→ Tôi đã dạy tiếng Nhật cho anh ấy.\n4. 子供たちに本を読んであげました。\n→ Tôi đã đọc sách cho bọn trẻ.\n5. 隣の人に荷物を運んであげました。\n→ Tôi đã giúp người hàng xóm chuyển đồ."
+    },
+    {
+      "id": 126,
+      "pattern": "Nhận được việc ~ từ ai: V て もらいます",
+      "category": "",
+      "examples": "1. 私は友達に宿題を手伝ってもらいました。\n→ Tôi đã nhờ bạn giúp làm bài tập về nhà.\n2. 母に服を縫ってもらいました。\n→ Tôi đã nhờ mẹ may quần áo.\n3. 先生に作文を直してもらいました。\n→ Tôi đã nhờ giáo viên sửa bài văn.\n4. 父に自転車を修理してもらいました。\n→ Tôi đã nhờ bố sửa xe đạp.\n5. 友達に引っ越しを手伝ってもらいました。\n→ Tôi đã nhờ bạn giúp chuyển nhà."
+    },
+    {
+      "id": 127,
+      "pattern": "Ai làm cho ~: V て くれます",
+      "category": "",
+      "examples": "1. 先生は私に日本語を教えてくれました。\n→ Giáo viên đã dạy tiếng Nhật cho tôi.\n2. 友達は私にプレゼントを買ってくれました。\n→ Bạn đã mua cho tôi món quà.\n3. 父が私に車を修理してくれました。\n→ Bố đã sửa xe cho tôi.\n4. 母が私にケーキを作ってくれました。\n→ Mẹ đã làm bánh cho tôi.\n5. 友達が私の宿題を手伝ってくれました。\n→ Bạn đã giúp tôi làm bài tập về nhà."
+    },
+    {
+      "id": 128,
+      "pattern": "Nếu, giả sử: (Thể quá khứ thông thường + ら)",
+      "category": "",
+      "examples": "1. 時間があったら、映画を見ます。\n→ Nếu có thời gian, tôi sẽ xem phim.\n2. お金がたくさんあったら、旅行したいです。\n→ Nếu có nhiều tiền, tôi muốn đi du lịch.\n3. 雨が降ったら、家にいます。\n→ Nếu trời mưa, tôi sẽ ở nhà.\n4. 疲れたら、少し休んでください。\n→ Nếu mệt, xin hãy nghỉ một chút.\n5. 暇だったら、一緒に行きましょう。\n→ Nếu rảnh, hãy cùng đi."
+    },
+    {
+      "id": 129,
+      "pattern": "Khi, sau khi: (V たら)",
+      "category": "",
+      "examples": "1. 国へ帰ったら、会社を作ります。\n→ Sau khi về nước, tôi sẽ lập công ty.\n2. 宿題が終わったら、遊びに行きます。\n→ Sau khi xong bài tập, tôi sẽ đi chơi.\n3. ご飯を食べたら、散歩します。\n→ Sau khi ăn xong cơm, tôi sẽ đi dạo.\n4. 夏休みになったら、海へ行きます。\n→ Khi đến kỳ nghỉ hè, tôi sẽ đi biển.\n5. テストが終わったら、友達と映画を見ます。\n→ Sau khi kết thúc bài kiểm tra, tôi sẽ xem phim với bạn."
+    },
+    {
+      "id": 130,
+      "pattern": "Dù, mặc dù: (V て / Adj chuyển →～くて hoặc ～で / N で) + も",
+      "category": "",
+      "examples": "1. 雨が降っていても、学校へ行きます。\n→ Dù trời có mưa, tôi vẫn đi học.\n2. 高くても、このパソコンを買います。\n→ Dù đắt, tôi vẫn mua chiếc máy tính này.\n3. 忙しくても、家族に電話します。\n→ Dù bận, tôi vẫn gọi điện cho gia đình.\n4. 静かでも、集中できません。\n→ Dù yên tĩnh, tôi không thể tập trung.\n5. 小さくても、このカメラは便利です。\n→ Dù nhỏ, chiếc máy ảnh này rất tiện lợi."
+    },
+    {
+      "id": 131,
+      "pattern": "Nhấn mạnh giả thuyết/mức độ điều kiện: もし & いくら\na. もし (Giả sử, nếu như)",
+      "category": "もし (Giả sử, nếu như)",
+      "examples": "1. もし 1 億円あったら、世界旅行をします。\n→ Nếu có một trăm triệu yên, tôi sẽ đi du lịch vòng quanh thế giới.\n2. もし時間があったら、手伝ってください。\n→ Nếu có thời gian, xin hãy giúp đỡ tôi.\n3. もし車が買えたら、ドライブに行きたいです。\n→ Nếu có thể mua được xe, tôi muốn đi dạo bằng xe."
+    },
+    {
+      "id": 132,
+      "pattern": "Nhấn mạnh giả thuyết/mức độ điều kiện: もし & いくら\na. もし (Giả sử, nếu như)",
+      "category": "いくら (Dù ~ đến mấy)",
+      "examples": "4. いくら忙しくても、休みが必要です。\n→ Dù bận đến mấy, nghỉ ngơi cũng là cần th\n5. いくら勉強しても、分かりません。\n→ Dù học đến mấy, tôi vẫn không h\n6. いくら高くても、この店で買います。\n→ Dù đắt đến mấy, tôi vẫn mua ở cửa hàng n"
+    },
+    {
+      "id": 133,
+      "pattern": "Chức năng ～んです: Nhấn mạnh, xác nhận, hỏi han, giải thích",
+      "category": "Nhấn mạnh",
+      "examples": "1. 今日は暑いんですね。\n→ Hôm nay trời thật nóng, nhỉ.\n2. あなたの家は広いんですね。\n→ Nhà của bạn thật rộng, nhỉ.\n3. 日本語が上手なんですね。\n→ Bạn nói tiếng Nhật thật giỏi, nhỉ."
+    },
+    {
+      "id": 134,
+      "pattern": "Chức năng ～んです: Nhấn mạnh, xác nhận, hỏi han, giải thích",
+      "category": "Xác nhận",
+      "examples": "4. 宿題を忘れたんですか？\n→ Bạn đã quên làm bài tập à?\n5. 新しいカバンを買ったんですか？\n→ Bạn đã mua túi xách mới à?"
+    },
+    {
+      "id": 135,
+      "pattern": "Chức năng ～んです: Nhấn mạnh, xác nhận, hỏi han, giải thích",
+      "category": "Hỏi han",
+      "examples": "6. どうしたんですか？\n→ Chuyện gì đã xảy ra vậy?\n7. 元気がないんですが、大丈夫ですか？\n→ Bạn có vẻ không được khỏe, có ổn không?"
+    },
+    {
+      "id": 136,
+      "pattern": "Chức năng ～んです: Nhấn mạnh, xác nhận, hỏi han, giải thích",
+      "category": "Giải thích",
+      "examples": "8. 頭が痛いんです。\n→ Tôi bị đau đầu.\n9. 道が混んでいたんです。\n→ Con đường đã bị tắc.\n10. 宿題をしていなかったんです。\n→ Tôi đã không làm bài tập."
+    },
+    {
+      "id": 137,
+      "pattern": "Mở rộng: ～んですが、V ていただけませんか & ～んですが、V たらいいですか",
+      "category": "Nhờ vả lịch sự: ～んですが、V ていただけませんか",
+      "examples": "1. 手伝っていただけませんか？\n→ Bạn có thể giúp tôi được không?\n2. この荷物を運んでいただけませんか？\n→ Bạn có thể giúp tôi mang hành lý này được không?\n3. 写真を撮っていただけませんか？\n→ Bạn có thể chụp cho tôi bức ảnh được không?"
+    },
+    {
+      "id": 138,
+      "pattern": "Mở rộng: ～んですが、V ていただけませんか & ～んですが、V たらいいですか",
+      "category": "Xin lời khuyên: ～んですが、V たらいいですか",
+      "examples": "4. 日本語を勉強したいんですが、どうしたらいいですか？\n→ Tôi muốn học tiếng Nhật, vậy nên làm sao cho tốt?\n5. 新しいパソコンを買いたいんですが、どれを選んだらいいですか？\n→ Tôi muốn mua máy tính mới, nên chọn cái nào?\n6. 頭が痛いんですが、どうしたらいいですか？\n→ Tôi bị đau đầu, vậy nên làm sao cho tốt?"
+    },
+    {
+      "id": 139,
+      "pattern": "Động từ thể khả năng",
+      "category": "Nhóm 1",
+      "examples": "1. 漢字が書けます。\n→ Tôi có thể viết chữ Hán.\n2. 車が運転できます。\n→ Tôi có thể lái xe.\n3. 日本語が話せます。\n→ Tôi có thể nói tiếng Nhật."
+    },
+    {
+      "id": 140,
+      "pattern": "Động từ thể khả năng",
+      "category": "Nhóm 2",
+      "examples": "4. このケーキが食べられます。\n→ Tôi có thể ăn chiếc bánh này.\n5. この本が読めます。\n→ Tôi có thể đọc cuốn sách này."
+    },
+    {
+      "id": 141,
+      "pattern": "Động từ thể khả năng",
+      "category": "Nhóm 3",
+      "examples": "6. テニスができます。\n→ Tôi có thể chơi tennis.\n7. 駅まで来られます。\n→ Tôi có thể đến được ga."
+    },
+    {
+      "id": 142,
+      "pattern": "見えます và 聞こえます",
+      "category": "",
+      "examples": "1. 窓から山が見えます。\n→ Từ cửa sổ có thể nhìn thấy núi.\n2. 遠くから声が聞こえます。\n→ Có thể nghe thấy tiếng nói từ xa.\n3. 富士山が見えます。\n→ Có thể nhìn thấy núi Phú Sĩ.\n4. 電車の音が聞こえます。\n→ Có thể nghe thấy tiếng tàu điện.\n5. 鳥の声が聞こえます。\n→ Có thể nghe thấy tiếng chim."
+    },
+    {
+      "id": 143,
+      "pattern": "～まだ 「V khả năng」～ません (Chưa thể làm được gì)",
+      "category": "",
+      "examples": "1. まだ泳げません。\n→ Tôi vẫn chưa thể bơi.\n2. まだ日本語が読めません。\n→ Tôi vẫn chưa thể đọc tiếng Nhật.\n3. まだ漢字が書けません。\n→ Tôi vẫn chưa thể viết chữ Hán.\n4. まだ歌えません。\n→ Tôi vẫn chưa thể hát.\n5. まだ車が運転できません。\n→ Tôi vẫn chưa thể lái xe."
+    },
+    {
+      "id": 144,
+      "pattern": "～しか ～ません (Chỉ … mà thôi)",
+      "category": "",
+      "examples": "1. ひらがなしか書けません。\n→ Tôi chỉ có thể viết được hiragana thôi.\n2. 日本語しか話せません。\n→ Tôi chỉ có thể nói tiếng Nhật thôi.\n3. 水しか飲みません。\n→ Tôi chỉ uống nước thôi.\n4. この本しか読みませんでした。\n→ Tôi chỉ đọc cuốn sách này thôi.\n5. 一人しか来ませんでした。\n→ Chỉ có một người đến thôi."
+    },
+    {
+      "id": 145,
+      "pattern": "N1 は～が、N2 は～",
+      "category": "",
+      "examples": "1. 私は英語が話せますが、日本語は話せません。\n→ Tôi có thể nói tiếng Anh, nhưng không thể nói tiếng Nhật.\n2. 兄は車が運転できますが、私はできません。\n→ Anh tôi có thể lái xe, nhưng tôi thì không thể.\n3. この部屋は明るいですが、隣の部屋は暗いです。\n→ Phòng này sáng, nhưng phòng bên cạnh tối.\n4. 父は泳げますが、母は泳げません。\n→ Bố có thể bơi, nhưng mẹ thì không thể.\n5. 田中さんは歌が上手ですが、ダンスは苦手です。\n→ Tanaka hát hay, nhưng nhảy lại không được."
+    },
+    {
+      "id": 146,
+      "pattern": "N1 に N2 が できます (Ở N1 có N2 được xây dựng/hoàn thành)",
+      "category": "",
+      "examples": "1. 駅の近くに新しいレストランができました。\n→ Gần ga đã mở ra một nhà hàng mới.\n2. 公園に大きい池ができました。\n→ Trong công viên đã có một hồ lớn được xây dựng.\n3. 新しいスーパーが町にできました。\n→ Trong thị trấn đã có một siêu thị mới được mở.\n4. 川のそばに橋ができました。\n→ Bên cạnh sông đã xây dựng được một cây cầu.\n5. 空港の近くに新しいホテルができました。\n→ Gần sân bay đã có một khách sạn mới được mở."
+    },
+    {
+      "id": 147,
+      "pattern": "Vừa làm V1 vừa làm V2: V1(ます) ＋ ながら、V2",
+      "category": "",
+      "examples": "1. 音楽を聞きながら勉強します。\n→ Tôi vừa nghe nhạc vừa học.\n2. テレビを見ながらご飯を食べます。\n→ Tôi vừa xem TV vừa ăn cơm.\n3. コーヒーを飲みながら新聞を読みます。\n→ Tôi vừa uống cà phê vừa đọc báo.\n4. 歩きながら話しましょう。\n→ Hãy nói chuyện trong lúc đi bộ.\n5. 子供たちは歌を歌いながら遊んでいます。\n→ Bọn trẻ vừa hát vừa chơi."
+    },
+    {
+      "id": 148,
+      "pattern": "Diễn tả thói quen, hành động lặp lại: V ています",
+      "category": "",
+      "examples": "1. 毎朝ジョギングをしています。\n→ Mỗi sáng tôi đi chạy bộ.\n2. 毎日日本語を勉強しています。\n→ Mỗi ngày tôi học tiếng Nhật.\n3. 夜はいつも音楽を聞いています。\n→ Ban đêm, tôi luôn nghe nhạc.\n4. 週末は家で映画を見ています。\n→ Cuối tuần, tôi xem phim ở nhà.\n5. 彼は今大学で数学を研究しています。\n→ Hiện giờ anh ấy đang nghiên cứu toán học ở đại học."
+    },
+    {
+      "id": 149,
+      "pattern": "Liệt kê đặc điểm hoặc lý do: (Thể thường し, Thể thường し, ～)",
+      "category": "Liệt kê đặc điểm",
+      "examples": "1. 彼は頭がいいし、優しいし、スポーツも得意です。\n→ Anh ấy thông minh, tử tế và cũng giỏi thể thao.\n2. この部屋は広いし、静かだし、とても住みやすいです。\n→ Phòng này rộng, yên tĩnh và rất dễ ở.\n3. この店は安いし、美味しいし、おすすめです。\n→ Cửa hàng này rẻ, ngon và được khuyến khích.\n4. 彼女はきれいだし、親切だし、みんなに人気があります。\n→ Cô ấy xinh đẹp, tử tế và được mọi người yêu mến.\n5. このカバンは軽いし、デザインもいいし、買ってよかったです。\n→ Cái túi này nhẹ, thiết kế cũng đẹp, nên mua thật tốt."
+    },
+    {
+      "id": 150,
+      "pattern": "Liệt kê đặc điểm hoặc lý do: (Thể thường し, Thể thường し, ～)",
+      "category": "Liệt kê lý do",
+      "examples": "6. 雨だし、お金もないし、今日は出かけません。\n→ Trời mưa, tiền cũng không có, nên hôm nay tôi không đi ra ngoài.\n7. 忙しいし、疲れているし、今日は早く寝ます。\n→ Bận rộn và mệt mỏi, nên hôm nay tôi sẽ đi ngủ sớm.\n8. 電車が遅れたし、道も混んでいたし、遅刻しました。\n→ Tàu bị trễ, đường cũng tắc, nên tôi đã đến muộn.\n9. 天気が悪いし、寒いし、今日は家にいます。\n→ Thời tiết xấu, lạnh, nên hôm nay tôi ở nhà.\n10. 日本語が難しいし、時間もないし、続けるのは大変です。\n→ Tiếng Nhật khó, thời gian cũng không có, nên việc tiếp tục là khó khăn."
+    },
+    {
+      "id": 151,
+      "pattern": "Diễn tả trạng thái: V ています",
+      "category": "Nêu trạng thái của sự vật (N が V ています)",
+      "examples": "1. ドアが開いています。\n→ Cửa đang mở.\n2. 電気がついています。\n→ Đèn đã bật.\n3. 窓が閉まっています。\n→ Cửa sổ đã đóng.\n4. カバンが床に落ちています。\n→ Cái túi đã rơi xuống sàn.\n5. テーブルの上に本が置いてあります。\n→ Quyển sách được đặt trên bàn."
+    },
+    {
+      "id": 152,
+      "pattern": "Diễn tả trạng thái: V ています",
+      "category": "Nêu trạng thái của chủ thể (N は V ています)",
+      "examples": "6. ドアは開いています。\n→ (Về cửa:) Cửa đang mở.\n7. 冷蔵庫は壊れています。\n→ Tủ lạnh bị hỏng.\n8. この椅子は汚れています。\n→ Cái ghế này bị bẩn.\n9. 時計は止まっています。\n→ Đồng hồ đã dừng.\n10. この道は混んでいます。\n→ Con đường này đang tắc."
+    },
+    {
+      "id": 153,
+      "pattern": "V てしまいます (Diễn tả hành động đã hoàn thành hoặc hối tiếc)",
+      "category": "Hoàn thành",
+      "examples": "1. 宿題をしてしまいました。\n→ Tôi đã làm xong bài tập.\n2. 本を全部読んでしまいました。\n→ Tôi đã đọc hết cuốn sách.\n3. 電車の中で寝てしまいました。\n→ Tôi đã ngủ thiếp đi trong tàu.\n4. 会議の資料を準備してしまいました。\n→ Tôi đã chuẩn bị xong tài liệu cho cuộc họp.\n5. 財布をなくしてしまいました。\n→ Tôi đã làm mất ví."
+    },
+    {
+      "id": 154,
+      "pattern": "V てしまいます (Diễn tả hành động đã hoàn thành hoặc hối tiếc)",
+      "category": "Nuối tiếc",
+      "examples": "6. バスに乗り遅れてしまいました。\n→ Tôi đã bị lỡ xe buýt.\n7. パスポートを忘れてしまいました。\n→ Tôi đã quên mang theo hộ chiếu.\n8. 大事な書類を破ってしまいました。\n→ Tôi đã làm rách tài liệu quan trọng.\n9. 飲み物をこぼしてしまいました。\n→ Tôi đã làm đổ đồ uống.\n10. 試験の時間を間違えてしまいました。\n→ Tôi đã nhầm giờ thi."
+    },
+    {
+      "id": 155,
+      "pattern": "V てあります (Diễn tả trạng thái, kết quả của hành động đã thực hiện)",
+      "category": "N1 に N2 が V てあります (Nhấn mạnh hành động được thực hiện lên N2)",
+      "examples": "1. 机の上に本が置いてあります。\n→ Có quyển sách được đặt trên bàn.\n2. 壁にカレンダーが掛けてあります。\n→ Có lịch được treo trên tường.\n3. 冷蔵庫に飲み物が入れてあります。\n→ Có đồ uống được cho vào tủ lạnh.\n4. 黒板に予定が書いてあります。\n→ Có kế hoạch được viết trên bảng đen.\n5. 部屋に花が飾ってあります。\n→ Có hoa được trang trí trong phòng."
+    },
+    {
+      "id": 156,
+      "pattern": "V てあります (Diễn tả trạng thái, kết quả của hành động đã thực hiện)",
+      "category": "N2 は N1 に V てあります (Nhấn mạnh vị trí của N2)",
+      "examples": "6. 本は机の上に置いてあります。\n→ Quyển sách được đặt trên bàn.\n7. 地図は壁に貼ってあります。\n→ Bản đồ được dán trên tường.\n8. 書類は棚に入れてあります。\n→ Tài liệu được cất vào kệ.\n9. スプーンはテーブルに並べてあります。\n→ Các chiếc muỗng được xếp trên bàn.\n10. プレゼントは箱に包んであります。\n→ Quà tặng được gói trong hộp."
+    },
+    {
+      "id": 157,
+      "pattern": "V ておきます (Diễn tả hành động chuẩn bị, hoàn tất, hoặc giữ nguyên trạng thái)",
+      "category": "Làm gì trước (để chuẩn bị)",
+      "examples": "1. 会議の前に資料をコピーしておきます。\n→ Tôi sẽ sao chép tài liệu trước cuộc họp.\n2. 旅行の前にホテルを予約しておきます。\n→ Tôi sẽ đặt khách sạn trước chuyến du lịch.\n3. パーティーの前に料理を作っておきます。\n→ Tôi sẽ nấu ăn trước buổi tiệc.\n4. 明日の準備のために本を読んでおきます。\n→ Tôi sẽ đọc sách để chuẩn bị cho ngày mai.\n5. 車を使う前にガソリンを入れておきます。\n→ Tôi sẽ đổ xăng trước khi sử dụng xe."
+    },
+    {
+      "id": 158,
+      "pattern": "V ておきます (Diễn tả hành động chuẩn bị, hoàn tất, hoặc giữ nguyên trạng thái)",
+      "category": "Làm gì đó xong rồi để đó (sau khi hoàn thành)",
+      "examples": "6. 使い終わったら、元の場所に戻しておいてください。\n→ Sau khi dùng xong, xin hãy trả lại về chỗ cũ.\n7. 本を読んだら、本棚に戻しておきます。\n→ Sau khi đọc xong, tôi sẽ đặt lại vào giá sách.\n8. 宿題が終わったら、先生に提出しておきます。\n→ Sau khi xong bài tập, tôi sẽ nộp cho giáo viên.\n9. 窓を閉めたら、そのままにしておいてください。\n→ Sau khi đóng cửa sổ, xin hãy để yên như vậy.\n10. 洗濯物を乾かしておきます。\n→ Tôi sẽ phơi khô đồ đã giặt."
+    },
+    {
+      "id": 159,
+      "pattern": "V ておきます (Diễn tả hành động chuẩn bị, hoàn tất, hoặc giữ nguyên trạng thái)",
+      "category": "Giữ nguyên trạng thái ban đầu",
+      "examples": "11. 寒いので、窓を閉めておきます。\n→ Vì lạnh, tôi sẽ đóng cửa sổ lại.\n12. 明日のために、電気をつけておきます。\n→ Để sẵn sàng cho ngày mai, tôi sẽ bật đèn.\n13. 部屋が暑いので、扇風機をつけておきます。\n→ Vì phòng nóng, tôi sẽ bật quạt.\n14. 会議が始まるまで、資料を準備しておきます。\n→ Cho đến khi cuộc họp bắt đầu, tôi sẽ chuẩn bị tài liệu.\n15. ドアが壊れているので、そのままにしておきます。\n→ Vì cửa bị hỏng, xin hãy để nguyên như vậy."
+    },
+    {
+      "id": 160,
+      "pattern": "まだ V ています／V ていません (Vẫn đang ~ / Vẫn chưa ~)",
+      "category": "まだ V ています (Vẫn đang …)",
+      "examples": "1. 彼はまだ寝ています。\n→ Anh ấy vẫn đang ngủ.\n2. 子供たちはまだ遊んでいます。\n→ Bọn trẻ vẫn đang chơi.\n3. 電車はまだ到着していません。\n→ Tàu vẫn chưa đến.\n4. 雨はまだ降っています。\n→ Trời vẫn đang mưa.\n5. 店はまだ開いています。\n→ Cửa hàng vẫn đang mở."
+    },
+    {
+      "id": 161,
+      "pattern": "まだ V ています／V ていません (Vẫn đang ~ / Vẫn chưa ~)",
+      "category": "まだ V ていません (Vẫn chưa …)",
+      "examples": "6. 宿題はまだ終わっていません。\n→ Bài tập vẫn chưa xong.\n7. 新しい本をまだ読んでいません。\n→ Tôi vẫn chưa đọc cuốn sách mới.\n8. 彼女からの返事をまだもらっていません。\n→ Tôi vẫn chưa nhận được thư trả lời từ cô ấy.\n9. ご飯をまだ食べていません。\n→ Tôi vẫn chưa ăn cơm.\n10. 荷物がまだ届いていません。\n→ Hành lý vẫn chưa đến."
+    },
+    {
+      "id": 162,
+      "pattern": "Động từ thể ý chí (Biểu hiện ý chí, dự định)",
+      "category": "",
+      "examples": "1. 休もうと思います。\n→ Tôi định nghỉ ngơi.\n2. 日本へ行こうと思っています。\n→ Tôi định đi Nhật Bản.\n3. 明日早く起きようと思います。\n→ Tôi định dậy sớm vào ngày mai.\n4. 新しい仕事を探そうと思います。\n→ Tôi định tìm công việc mới.\n5. 漢字をもっと勉強しようと思います。\n→ Tôi định học thêm chữ Hán."
+    },
+    {
+      "id": 163,
+      "pattern": "V (thể ý chí) と思っています (Dự định làm gì trong tương lai gần)",
+      "category": "",
+      "examples": "1. 旅行に行こうと思っています。\n→ Tôi định đi du lịch.\n2. 今年、車を買おうと思っています。\n→ Tôi định mua ô tô trong năm nay.\n3. 日本語の学校に通おうと思っています。\n→ Tôi định đi học tại trường tiếng Nhật.\n4. 来月、新しいカバンを買おうと思っています。\n→ Tôi định mua một cái túi mới vào tháng tới.\n5. 健康のために、運動を始めようと思っています。\n→ Tôi định bắt đầu tập thể dục vì sức khỏe."
+    },
+    {
+      "id": 164,
+      "pattern": "V る / V ない つもりです (Dự định chắc chắn làm hoặc không làm)",
+      "category": "Khẳng định:",
+      "examples": "1. 来週、日本へ行くつもりです。\n→ Tôi định đi Nhật Bản vào tuần tới.\n2. 夏休みに海で泳ぐつもりです。\n→ Tôi định bơi ở biển trong kỳ nghỉ hè.\n3. 今日は友達に会うつもりです。\n→ Hôm nay tôi định gặp bạn bè."
+    },
+    {
+      "id": 165,
+      "pattern": "V る / V ない つもりです (Dự định chắc chắn làm hoặc không làm)",
+      "category": "Phủ định:",
+      "examples": "4. 今日、外出しないつもりです。\n→ Hôm nay tôi định không ra ngoài.\n5. これからタバコを吸わないつもりです。\n→ Tôi định không hút thuốc từ bây giờ."
+    },
+    {
+      "id": 166,
+      "pattern": "V る / N の よていです (Có kế hoạch làm gì)",
+      "category": "",
+      "examples": "1. 明日、会社の人と食事する予定です。\n→ Ngày mai, tôi dự định ăn uống với đồng nghiệp.\n2. 来月、新しい家に引っ越す予定です。\n→ Tháng sau, tôi dự định chuyển đến nhà mới.\n3. 旅行は 5 月に行く予定です。\n→ Kế hoạch đi du lịch vào tháng 5.\n4. 今週末、家族と遊園地に行く予定です。\n→ Cuối tuần này, tôi dự định đi công viên giải trí cùng gia đình.\n5. 来年、日本語の試験を受ける予定です。\n→ Năm sau, tôi dự định tham dự kỳ thi\ntiếng Nhật."
+    },
+    {
+      "id": 167,
+      "pattern": "まだ V ていません (Vẫn chưa làm)",
+      "category": "",
+      "examples": "1. 宿題はまだ終わっていません。\n→ Bài tập về nhà vẫn chưa xong.\n2. 新しい映画をまだ見ていません。\n→ Tôi vẫn chưa xem bộ phim mới.\n3. 手紙をまだ送っていません。\n→ Tôi vẫn chưa gửi thư.\n4. 昨日の写真をまだ確認していません。\n→ Tôi vẫn chưa kiểm tra ảnh của ngày hôm qua.\n5. レポートをまだ提出していません。\n→ Tôi vẫn chưa nộp báo cáo."
+    },
+    {
+      "id": 168,
+      "pattern": "～は (Nhấn mạnh một thông tin cụ thể)",
+      "category": "",
+      "examples": "1. この仕事は、明日終わる予定です。\n→ Công việc này dự kiến sẽ kết thúc vào ngày mai.\n2. 今日の会議は、午後 3 時から始まります。\n→ Cuộc họp hôm nay bắt đầu từ 3 giờ chiều.\n3. 日本語の試験は、7 月にあります。\n→ Kỳ thi tiếng Nhật sẽ diễn ra vào tháng 7.\n4. 私の趣味は、写真を撮ることです。\n→ Sở thích của tôi là chụp ảnh.\n5. この町は、とても静かです。\n→ Thị trấn này rất yên tĩnh."
+    },
+    {
+      "id": 169,
+      "pattern": "V た / V ない + ほうがいいです (Nên / Không nên làm gì)",
+      "category": "Nên làm:",
+      "examples": "1. 早く寝たほうがいいです。\n→ Bạn nên ngủ sớm.\n2. 毎日運動したほうがいいです。\n→ Bạn nên tập thể dục hàng ngày.\n3. 水をたくさん飲んだほうがいいです。\n→ Bạn nên uống nhiều nước.\n4. 朝ごはんを食べたほうがいいです。\n→ Bạn nên ăn sáng.\n5. 病院に行ったほうがいいです。\n→ Bạn nên đi đến bệnh viện."
+    },
+    {
+      "id": 170,
+      "pattern": "V た / V ない + ほうがいいです (Nên / Không nên làm gì)",
+      "category": "Không nên làm:",
+      "examples": "6. 無理をしないほうがいいです。\n→ Bạn không nên quá sức.\n7. 夜遅くまで起きないほうがいいです。\n→ Bạn không nên thức khuya.\n8. 甘いものを食べすぎないほうがいいです。\n→ Bạn không nên ăn quá nhiều đồ ngọt.\n9. お酒を飲みすぎないほうがいいです。\n→ Bạn không nên uống quá nhiều rượu.\n10. ストレスを溜めないほうがいいです。\n→ Bạn không nên để căng thẳng tích tụ."
+    },
+    {
+      "id": 171,
+      "pattern": "V る / A い / A な / N + でしょう (Có lẽ)",
+      "category": "",
+      "examples": "1. 明日は雨が降るでしょう。\n→ Có lẽ ngày mai sẽ mưa.\n2. 今日は寒いでしょう。\n→ Có lẽ hôm nay trời lạnh.\n3. 山田さんはもう帰ったでしょう。\n→ Chắc là anh Yamada đã về rồi.\n4. 試験は難しいでしょう。\n→ Có lẽ kỳ thi sẽ khó.\n5. この問題は簡単でしょう。\n→ Có lẽ vấn đề này dễ."
+    },
+    {
+      "id": 172,
+      "pattern": "V る / A い / A な / N + かもしれません (Có lẽ, cũng không biết chừng)",
+      "category": "",
+      "examples": "1. 田中さんは来ないかもしれません。\n→ Có lẽ anh Tanaka sẽ không đến.\n2. 明日は晴れるかもしれません。\n→ Có lẽ ngày mai sẽ nắng.\n3. この本は高いかもしれません。\n→ Có lẽ cuốn sách này đắt.\n4. 電車が遅れるかもしれません。\n→ Có thể tàu điện sẽ bị trễ.\n5. 今日の会議は中止になるかもしれません。\n→ Có thể cuộc họp hôm nay sẽ bị hủy."
+    },
+    {
+      "id": 173,
+      "pattern": "～で (Giới hạn trong phạm vi)",
+      "category": "",
+      "examples": "1. この仕事は 1 時間で終わります。\n→ Công việc này sẽ hoàn thành trong 1 giờ.\n2. この荷物は 500 円で送れます。\n→ Gói hàng này có thể gửi với giá 500 yên.\n3. この料理は 5 分でできます。\n→ Món ăn này có thể hoàn thành trong 5 phút.\n4. 電車で 2 時間で東京に着きます。\n→ Bằng tàu điện, bạn sẽ đến Tokyo trong 2 giờ.\n5. この問題は簡単なので、3 分で解けます。\n→ Vì vấn đề này dễ, nên có thể giải trong 3 phút."
+    },
+    {
+      "id": 174,
+      "pattern": "Mệnh lệnh (Động từ thể mệnh lệnh)",
+      "category": "",
+      "examples": "1. 早く来い！\n→ Hãy đến nhanh!\n2. ドアを閉めろ！\n→ Hãy đóng cửa!\n3. 宿題をやれ！\n→ Hãy làm bài tập về nhà!\n4. 立て！\n→ Hãy đứng lên!\n5. 全力で走れ！\n→ Hãy chạy hết sức!"
+    },
+    {
+      "id": 175,
+      "pattern": "Cấm đoán (Động từ thể cấm đoán)",
+      "category": "",
+      "examples": "6. ここでタバコを吸うな！\n→ Đừng hút thuốc ở đây!\n7. 勉強を怠けるな！\n→ Đừng lười biếng học tập!\n8. 危ないところに入るな！\n→ Đừng vào những nơi nguy hiểm!\n9. ゴミを捨てるな！\n→ Đừng vứt rác!\n10. 嘘をつくな！\n→ Đừng nói dối!"
+    },
+    {
+      "id": 176,
+      "pattern": "～てくれ (Yêu cầu thân mật)",
+      "category": "",
+      "examples": "1. ドアを開けてくれ。\n→ Làm ơn mở cửa.\n2. ちょっと待ってくれ。\n→ Hãy chờ một chút.\n3. 手伝ってくれ。\n→ Hãy giúp tôi.\n4. この写真を見てくれ。\n→ Hãy xem bức ảnh này.\n5. メールを送ってくれ。\n→ Hãy gửi email cho tôi."
+    },
+    {
+      "id": 177,
+      "pattern": "～と読みます / ～と書いてあります",
+      "category": "",
+      "examples": "1. この漢字は「木」と読みます。\n→ Chữ Hán này được đọc là ‘ki’.\n2. この文字は「入口」と書いてあります。\n→ Chữ này được viết là ‘iriguchi’.\n3. 看板には「駐車禁止」と書いてあります。\n→ Biển hiệu ghi ‘cấm đậu xe’.\n4. この単語は「ありがとう」と読みます。\n→ Từ này được đọc là ‘arigatou’.\n5. ここには「危険」と書いてあります。\n→ Ở đây có ghi ‘nguy hiểm’."
+    },
+    {
+      "id": 178,
+      "pattern": "X は Y という意味です (X có nghĩa là Y)",
+      "category": "",
+      "examples": "1. 「禁煙」は「タバコを吸ってはいけない」という意味です。\n→ ‘禁煙’ có nghĩa là ‘không được hút thuốc’.\n2. 「出口」は「出るところ」という意味です。\n→ ‘出口’ có nghĩa là ‘nơi để ra ngoài’.\n3. 「親切」は「優しい」という意味です。\n→ ‘親切’ có nghĩa là ‘tốt bụng, chu đáo’.\n4. 「無料」は「お金がいらない」という意味です。\n→ ‘無料’ có nghĩa là ‘không cần tiền’.\n5. 「速い」は「動きが早い」という意味です。\n→ ‘速い’ có nghĩa là ‘nhanh, di chuyển nhanh’."
+    },
+    {
+      "id": 179,
+      "pattern": "Câu + と言っていました (Ai đó đã nói rằng)",
+      "category": "",
+      "examples": "1. 田中さんは「明日来ます」と言っていました。\n→ Anh Tanaka đã nói rằng ‘ngày mai tôi sẽ đến’.\n2. 山田さんは「今日の会議は中止だ」と言っていました。\n→ Anh Yamada đã nói rằng ‘cuộc họp hôm nay bị hủy’.\n3. 母は「早く帰ってきて」と言っていました。\n→ Mẹ đã nói ‘hãy về sớm’.\n4. 友達は「試験は簡単だ」と言っていました。\n→ Bạn đã nói rằng ‘kỳ thi rất dễ’.\n5. 店員は「この商品は人気がある」と言っていました。\n→ Nhân viên đã nói rằng ‘sản phẩm này được ưa chuộng’."
+    },
+    {
+      "id": 180,
+      "pattern": "V1 た / N の + とおりに、V2 (Theo như, đúng như)",
+      "category": "",
+      "examples": "1. 私が言うとおりに、書いてください。\n→ Hãy viết theo đúng như tôi nói.\n2. 地図のとおりに、進んでください。\n→ Hãy tiến theo bản đồ.\n3. 説明書のとおりに、組み立てました。\n→ Tôi đã lắp ráp theo hướng dẫn.\n4. 線のとおりに、切ってください。\n→ Hãy cắt theo đường kẻ.\n5. 見本のとおりに、描いてください。\n→ Hãy vẽ theo mẫu."
+    },
+    {
+      "id": 181,
+      "pattern": "V1 た / N の / Số từ + あとで、V2 (Sau khi làm gì, làm gì)",
+      "category": "",
+      "examples": "1. ご飯を食べたあとで、勉強します。\n→ Sau khi ăn, tôi sẽ học bài.\n2. 仕事のあとで、飲みに行きます。\n→ Sau khi làm việc, tôi sẽ đi uống nước.\n3. この映画を見たあとで、感想を聞かせてください。\n→ Sau khi xem phim này, hãy cho tôi biết cảm nghĩ.\n4. 掃除のあとで、お茶を飲みましょう。\n→ Sau khi dọn dẹp, chúng ta hãy uống trà.\n5. 宿題を終わったあとで、テレビを見ます。\n→ Sau khi hoàn thành bài tập, tôi sẽ xem TV."
+    },
+    {
+      "id": 182,
+      "pattern": "V1 て / V1 ないで + V2 (Làm V2 trong trạng thái V1 / không làm V1 mà làm\nV2)",
+      "category": "Làm V2 trong trạng thái V1:",
+      "examples": "1. メガネをかけて、本を読みます。\n→ Đeo kính rồi đọc sách.\n2. ドアを開けて、部屋を掃除しました。\n→ Mở cửa rồi dọn phòng.\n3. 靴を履いて、外に出ます。\n→ Mang giày rồi ra ngoài.\n4. 笑いながら、話を聞きました。\n→ Lắng nghe trong khi cười.\n5. 音楽を聞いて、寝ます。\n→ Nghe nhạc rồi đi ngủ."
+    },
+    {
+      "id": 183,
+      "pattern": "V1 て / V1 ないで + V2 (Làm V2 trong trạng thái V1 / không làm V1 mà làm\nV2)",
+      "category": "(b) Không làm V1 mà làm V2:",
+      "examples": "6. 朝ご飯を食べないで、学校へ行きました。\n→ Không ăn sáng mà đi học.\n7. 何も言わないで、帰りました。\n→ Không nói gì mà đã về nhà.\n8. 傘を持たないで、出かけました。\n→ Không mang ô mà ra ngoài.\n9. 宿題をしないで、寝ました。\n→ Không làm bài tập mà đi ngủ.\n10. 勉強しないで、試験を受けました。\n→ Không học mà tham dự kỳ thi."
+    },
+    {
+      "id": 184,
+      "pattern": "V (Thể điều kiện): Nếu… thì…",
+      "category": "",
+      "examples": "1. お金があれば、旅行に行きます。\n→ Nếu có tiền, tôi sẽ đi du lịch.\n2. 時間があれば、映画を見ましょう。\n→ Nếu có thời gian, chúng ta hãy xem phim.\n3. このボタンを押せば、電気がつきます。\n→ Nếu nhấn nút này, đèn sẽ sáng.\n4. 天気がよければ、山に登ります。\n→ Nếu thời tiết đẹp, tôi sẽ leo núi.\n5. 駅まで歩けば、10 分で着きます。\n→ Nếu đi bộ đến ga, bạn sẽ đến trong 10 phút."
+    },
+    {
+      "id": 185,
+      "pattern": "V た / A かった / Na だった / N だった + ら (Nếu ~ thì ~)",
+      "category": "",
+      "examples": "1. 雨が降ったら、出かけません。\n→ Nếu trời mưa, tôi sẽ không ra ngoài.\n2. 夏休みだったら、家族と旅行します。\n→ Nếu là kỳ nghỉ hè, tôi sẽ đi du lịch cùng gia đình.\n3. 暇だったら、一緒にカフェに行きませんか。\n→ Nếu bạn rảnh, có muốn đi cafe cùng không?\n4. 安かったら、この服を買います。\n→ Nếu rẻ, tôi sẽ mua bộ quần áo này.\n5. 天気がよかったら、バーベキューをしましょう。\n→ Nếu thời tiết đẹp, chúng ta hãy tổ chức tiệc nướng."
+    },
+    {
+      "id": 186,
+      "pattern": "V たら、～ (Khi/Sau khi ~)",
+      "category": "",
+      "examples": "1. 宿題が終わったら、遊びに行きます。\n→ Sau khi làm xong bài tập, tôi sẽ đi chơi.\n2. 日本に着いたら、すぐに連絡してください。\n→ Khi đến Nhật, hãy liên lạc ngay.\n3. ご飯を食べたら、歯を磨きます。\n→ Sau khi ăn xong, tôi sẽ đánh răng.\n4. 本を読み終わったら、棚に戻してください。\n→ Sau khi đọc xong sách, hãy trả lại vào kệ.\n5. 家に帰ったら、シャワーを浴びます。\n→ Khi về đến nhà, tôi sẽ tắm."
+    },
+    {
+      "id": 187,
+      "pattern": "V ても / A くても / Na でも / N でも (Dù ~ thì ~)",
+      "category": "",
+      "examples": "1. 雨が降っても、ジョギングをします。\n→ Dù trời mưa, tôi vẫn sẽ chạy bộ.\n2. 高くても、このカバンを買います。\n→ Dù đắt, tôi vẫn sẽ mua chiếc túi này.\n3. 忙しくても、毎日運動しています。\n→ Dù bận rộn, tôi vẫn tập thể dục hàng ngày.\n4. 静かでも、勉強に集中できません。\n→ Dù yên tĩnh, tôi không thể tập trung học tập.\n5. 日本人でも、この漢字を読めません。\n→ Dù là người Nhật, họ cũng không thể đọc được chữ Hán này."
+    },
+    {
+      "id": 188,
+      "pattern": "V る / V ない + ように、～ (Để ~)",
+      "category": "",
+      "examples": "1. 日本語が話せるように、毎日勉強しています。\n→ Tôi học mỗi ngày để có thể nói tiếng Nhật.\n2. 風邪をひかないように、暖かい服を着ています。\n→ Tôi mặc quần áo ấm để không bị cảm.\n3. 忘れないように、メモしておきます。\n→ Tôi ghi chú để không quên.\n4. 健康のために、野菜をたくさん食べるようにしています。\n→ Tôi cố gắng ăn nhiều rau vì sức khỏe.\n5. 事故が起きないように、スピードを落とします。\n→ Tôi giảm tốc độ để tránh tai nạn."
+    },
+    {
+      "id": 189,
+      "pattern": "V るように なりました (Trở nên có thể làm gì)",
+      "category": "",
+      "examples": "1. 日本語が少し話せるようになりました。\n→ Tôi đã có thể nói được một chút tiếng Nhật.\n2. 一人で料理ができるようになりました。\n→ Tôi đã có thể nấu ăn một mình.\n3. 漢字が書けるようになりました。\n→ Tôi đã có thể viết chữ Hán.\n4. 毎朝早く起きられるようになりました。\n→ Tôi đã có thể dậy sớm mỗi sáng.\n5. 運転ができるようになりました。\n→ Tôi đã có thể lái xe."
+    },
+    {
+      "id": 190,
+      "pattern": "V る / V ない + ように して ください (Hãy cố gắng làm gì)",
+      "category": "",
+      "examples": "1. 忘れ物をしないようにしてください。\n→ Hãy cố gắng không để quên đồ.\n2. 毎日野菜を食べるようにしてください。\n→ Hãy cố gắng ăn rau mỗi ngày.\n3. 電車の中では静かにするようにしてください。\n→ Hãy cố gắng giữ yên lặng trong tàu.\n4. 約束の時間を守るようにしてください。\n→ Hãy cố gắng đúng giờ hẹn.\n5. 夜遅くまで起きないようにしてください。\n→ Hãy cố gắng không thức khuya."
+    },
+    {
+      "id": 191,
+      "pattern": "Động từ thể bị động (Bị/được làm gì)",
+      "category": "Cách sử dụng 1: N1 は N2 に + V bị động",
+      "examples": "1. 私は先生に褒められました。\n→ Tôi đã được giáo viên khen.\n2. 私は友達に笑われました。\n→ Tôi đã bị bạn bè cười nhạo.\n3. 弟はお母さんに怒られました。\n→ Em trai đã bị mẹ la mắng.\n4. 私は上司に仕事を頼まれました。\n→ Tôi đã được sếp nhờ giao công việc.\n5. 子どもは犬に追いかけられました。\n→ Đứa trẻ đã bị chó đuổi theo."
+    },
+    {
+      "id": 192,
+      "pattern": "Động từ thể bị động (Bị/được làm gì)",
+      "category": "Cách sử dụng 2: N1 は N2 に N3 を + V bị động",
+      "examples": "1. 私は友達にお弁当を食べられました。\n→ Tôi đã bị bạn ăn trộm hộp cơm.\n2. 兄は弟にゲームを壊されました。\n→ Anh tôi đã bị em trai làm hỏng trò chơi.\n3. 私は上司にレポートを直されました。\n→ Tôi đã bị sếp chỉnh sửa báo cáo.\n4. 妹は犬に靴を噛まれました。\n→ Em gái đã bị chó cắn giày.\n5. 私は隣の人に手紙を読まれました。\n→ Tôi đã bị người hàng xóm đọc thư."
+    },
+    {
+      "id": 193,
+      "pattern": "N は (V bị động, không có tác nhân)",
+      "category": "",
+      "examples": "1. この絵はピカソによって描かれました。\n→ Bức tranh này được vẽ bởi Picasso.\n2. この歌は世界中で歌われています。\n→ Bài hát này được hát khắp nơi trên thế giới.\n3. 富士山は日本で一番高い山だと言われています。\n→ Núi Phú Sĩ được cho là ngọn núi cao nhất ở Nhật Bản.\n4. この物語は多くの人に読まれています。\n→ Câu chuyện này được đọc bởi nhiều người.\n5. この問題は専門家によって解決されました。\n→ Vấn đề này đã được giải quyết bởi chuyên gia."
+    },
+    {
+      "id": 194,
+      "pattern": "見えます / 聞こえます",
+      "category": "",
+      "examples": "1. 窓から海が見えます。\n→ Từ cửa sổ có thể nhìn thấy biển.\n2. 部屋から富士山が見えます。\n→ Từ phòng có thể nhìn thấy núi Phú Sĩ.\n3. 隣の部屋から話し声が聞こえます。\n→ Từ phòng bên có thể nghe thấy tiếng nói chuyện.\n4. 遠くから電車の音が聞こえます。\n→ Từ xa có thể nghe thấy tiếng tàu hỏa.\n5. 教室から音楽が聞こえます。\n→ Từ lớp học có thể nghe thấy tiếng nhạc."
+    },
+    {
+      "id": 195,
+      "pattern": "V る + のは + A です (Việc ~ thì ~)",
+      "category": "",
+      "examples": "1. 本を読むのは楽しいです。\n→ Việc đọc sách là thú vị.\n2. 運動するのは健康にいいです。\n→ Việc tập thể dục có lợi cho sức khỏe.\n3. 勉強するのは大変です。\n→ Việc học tập là vất vả.\n4. 日本語を勉強するのは面白いです。\n→ Việc học tiếng Nhật là thú vị.\n5. 歌うのは楽しいです。\n→ Việc hát là vui vẻ."
+    },
+    {
+      "id": 196,
+      "pattern": "V る + のが + A です (Thích, giỏi, dở việc ~)",
+      "category": "",
+      "examples": "1. 私は本を読むのが好きです。\n→ Tôi thích đọc sách.\n2. 彼は料理を作るのが得意です。\n→ Anh ấy giỏi nấu ăn.\n3. 私は走るのが速いです。\n→ Tôi chạy nhanh.\n4. 妹は歌うのが上手です。\n→ Em gái hát hay.\n5. 私は泳ぐのが苦手です。\n→ Tôi không giỏi bơi."
+    },
+    {
+      "id": 197,
+      "pattern": "V る + のを + 忘れました (Quên làm việc ~)",
+      "category": "",
+      "examples": "1. 宿題をするのを忘れました。\n→ Tôi đã quên làm bài tập về nhà.\n2. ドアを閉めるのを忘れました。\n→ Tôi đã quên đóng cửa.\n3. 財布を持ってくるのを忘れました。\n→ Tôi đã quên mang ví theo.\n4. 会議の時間を確認するのを忘れました。\n→ Tôi đã quên xác nhận giờ họp.\n5. 傘を持っていくのを忘れました。\n→ Tôi đã quên mang ô theo."
+    },
+    {
+      "id": 198,
+      "pattern": "Thể thông thường + のを しっていますか (Bạn có biết ~ không?)",
+      "category": "",
+      "examples": "1. 彼が結婚したのを知っていますか。\n→ Bạn có biết anh ấy đã kết hôn không?\n2. 田中さんが引っ越したのを知っていますか。\n→ Bạn có biết anh Tanaka đã chuyển nhà không?\n3. 山田さんが会社を辞めたのを知っていますか。\n→ Bạn có biết anh Yamada đã nghỉ việc không?\n4. このレストランが閉店したのを知っていますか。\n→ Bạn có biết nhà hàng này đã đóng cửa không?\n5. 昨日のニュースを見たのを知っていますか。\n→ Bạn có biết tin tức ngày hôm qua không?"
+    },
+    {
+      "id": 199,
+      "pattern": "Thể thông thường + のは N です (~ là N)",
+      "category": "",
+      "examples": "1. 私が生まれたのは 1990 年です。\n→ Năm tôi sinh ra là 1990.\n2. 彼が住んでいるのは東京です。\n→ Nơi anh ấy sống là Tokyo.\n3. 私が働いているのはこの会社です。\n→ Nơi tôi làm việc là công ty này.\n4. あなたが好きなのはどれですか。\n→ Bạn thích cái nào?\n5. 彼女が旅行に行ったのは先月です。\n→ Cô ấy đã đi du lịch vào tháng trước."
+    },
+    {
+      "id": 200,
+      "pattern": "V て / V ない\n→ なくて / A い\n→ A くて / A な\n→ で + ~ (Vì… nên…)",
+      "category": "",
+      "examples": "1. 熱があって、学校を休みました。\n→ Vì bị sốt nên tôi đã nghỉ học.\n2. 天気が悪くて、出かけませんでした。\n→ Vì thời tiết xấu nên tôi đã không ra ngoài.\n3. 時間がなくて、宿題ができませんでした。\n→ Vì không có thời gian nên tôi đã không làm được bài tập.\n4. この店は静かで、勉強にいいです。\n→ Cửa hàng này yên tĩnh, nên phù hợp để học tập.\n5. 試験が難しくて、泣きそうになりました。\n→ Vì kỳ thi khó nên tôi suýt khóc."
+    },
+    {
+      "id": 201,
+      "pattern": "N で (Vì Nên ~, danh từ chỉ lý do)",
+      "category": "",
+      "examples": "1. 地震で電車が止まりました。\n→ Vì động đất nên tàu điện đã dừng lại.\n2. 台風で学校が休みになりました。\n→ Vì bão nên trường học đã nghỉ.\n3. 雪で飛行機が遅れました。\n→ Vì tuyết nên máy bay bị trễ.\n4. 病気で会社を休みました。\n→ Vì bệnh nên tôi đã nghỉ làm.\n5. 工事で道が通れません。\n→ Vì công trình xây dựng nên đường không thể qua được."
+    },
+    {
+      "id": 202,
+      "pattern": "～ので (Vì ~ nên, lý do khách quan, lịch sự hơn)",
+      "category": "",
+      "examples": "1. 雨が降っているので、傘を持って行きましょう。\n→ Vì trời đang mưa nên hãy mang theo ô.\n2. 時間がないので、早く行きましょう。\n→ Vì không có thời gian nên hãy đi nhanh.\n3. 道が混んでいるので、電車で行きます。\n→ Vì đường đông nên tôi sẽ đi bằng tàu điện.\n4. この料理は簡単なので、私でも作れます。\n→ Món ăn này đơn giản, nên ngay cả tôi cũng có thể làm được.\n5. 疲れているので、今日は早く寝ます。\n→ Vì mệt nên hôm nay tôi sẽ ngủ sớm."
+    },
+    {
+      "id": 203,
+      "pattern": "気持ちがいい và 気分がいい (Phân biệt cảm giác và tâm trạng)",
+      "category": "",
+      "examples": "1. 朝の空気は気持ちがいいです。\n→ Không khí buổi sáng thật dễ chịu.\n2. 温泉に入ると気持ちがいいです。\n→ Khi tắm suối nước nóng, cảm giác rất dễ chịu.\n3. 今日の天気は気分がいいです。\n→ Thời tiết hôm nay khiến tôi cảm thấy vui vẻ.\n4. 試験に合格して気分がいいです。\n→ Sau khi đỗ kỳ thi, tôi cảm thấy phấn khởi.\n5. 病気が治って気分がよくなりました。\n→ Sau khi khỏi bệnh, tôi cảm thấy tâm trạng tốt hơn."
+    },
+    {
+      "id": 204,
+      "pattern": "Thể thông thường + かどうか (Có ~ hay không)",
+      "category": "",
+      "examples": "1. 彼が来るかどうかわかりません。\n→ Tôi không biết liệu anh ấy có đến hay không.\n2. この本が面白いかどうか教えてください。\n→ Xin cho biết liệu cuốn sách này có hay không.\n3. 天気がいいかどうか確認してください。\n→ Hãy kiểm tra xem thời tiết có tốt không.\n4. 試験が合格するかどうか心配です。\n→ Tôi lo lắng liệu tôi có đỗ kỳ thi hay không.\n5. 明日、雨が降るかどうか調べます。\n→ Tôi sẽ kiểm tra xem ngày mai có mưa không."
+    },
+    {
+      "id": 205,
+      "pattern": "Thể thông thường + か (Trợ từ nghi vấn)",
+      "category": "",
+      "examples": "1. 彼がどこに行ったか知っていますか。\n→ Bạn có biết anh ấy đã đi đâu không?\n2. この言葉がどういう意味か説明してください。\n→ Xin hãy giải thích nghĩa của từ này là gì?\n3. 試験がいつあるか聞きましたか。\n→ Bạn có nghe nói khi nào có kỳ thi không?\n4. 誰が来るか、まだわかりません。\n→ Tôi vẫn chưa biết ai sẽ đến.\n5. あの人がどこに住んでいるか知りません。\n→ Tôi không biết người đó sống ở đâu."
+    },
+    {
+      "id": 206,
+      "pattern": "V てみます (Thử làm ~)",
+      "category": "",
+      "examples": "1. このケーキを食べてみます。\n→ Tôi sẽ thử ăn món bánh này.\n2. 新しい靴を履いてみました。\n→ Tôi đã thử mang đôi giày mới.\n3. 日本語で手紙を書いてみます。\n→ Tôi sẽ thử viết thư bằng tiếng Nhật.\n4. この映画を見てみたいです。\n→ Tôi muốn thử xem bộ phim này.\n5. 初めて寿司を作ってみました。\n→ Lần đầu tiên tôi đã thử làm sushi."
+    },
+    {
+      "id": 207,
+      "pattern": "Tính từ đuôi い\n→ さ (Danh từ hóa tính từ)",
+      "category": "",
+      "examples": "1. 富士山の高さはどのくらいですか。\n→ Chiều cao của núi Phú Sĩ là bao nhiêu?\n2. この部屋の広さがちょうどいいです。\n→ Diện tích căn phòng này vừa phải.\n3. 夏の暑さが苦手です。\n→ Tôi không chịu nổi cái nóng mùa hè.\n4. 冬の寒さに慣れました。\n→ Tôi đã quen với cái lạnh mùa đông.\n5. 問題の難しさに驚きました。\n→ Tôi đã ngạc nhiên với độ khó của vấn đề."
+    },
+    {
+      "id": 208,
+      "pattern": "～に N を いただきます (Nhận từ ai đó ~)",
+      "category": "",
+      "examples": "1. 先生に辞書をいただきました。\n→Tôi đã nhận được quyển từ điển từ thầy giáo.\n2. 部長にお土産をいただきました。\n→Tôi đã nhận được quà lưu niệm từ trưởng phòng.\n3. 友達のお母さんに本をいただきました。\n→Tôi đã nhận được cuốn sách từ mẹ của người bạn.\n4. 社長にプレゼントをいただきました。\n→Tôi đã nhận được món quà từ giám đốc.\n5. 隣の人に手作りのお菓子をいただきました。\n→Tôi đã nhận được bánh kẹo tự làm từ người hàng xóm."
+    },
+    {
+      "id": 209,
+      "pattern": "～は（が）N を くださいます (Ai đó cho mình ~)",
+      "category": "",
+      "examples": "1. 社長が素敵な贈り物をくださいました。\n→Giám đốc đã cho tôi món quà thật đẹp.\n2. 部長が日本のお茶をくださいました。\n→Trưởng phòng đã cho tôi trà Nhật.\n3. 田中さんがこの写真をくださいました。\n→Ông/bà Tanaka đã cho tôi bức ảnh này.\n4. 先生が辞書をくださいました。\n→Thầy giáo đã cho tôi quyển từ điển.\n5. 上司がアドバイスをくださいました。\n→Sếp đã cho tôi lời khuyên."
+    },
+    {
+      "id": 210,
+      "pattern": "～に N を やります (Cho ai đó ~)",
+      "category": "",
+      "examples": "1. 子どもにおもちゃをやりました。\n→Tôi đã cho trẻ con món đồ chơi.\n2. 犬におやつをやりました。\n→Tôi đã cho chó món ăn vặt.\n3. 弟に漫画をやりました。\n→Tôi đã cho em trai cuốn truyện tranh.\n4. 鳥に餌をやりました。\n→Tôi đã cho chim thức ăn.\n5. 妹に古い服をやりました。\n→Tôi đã cho em gái quần áo cũ."
+    },
+    {
+      "id": 211,
+      "pattern": "～を V ていただきます (Được ai đó làm cho ~)",
+      "category": "",
+      "examples": "1. 先生に作文を直していただきました。\n→Tôi đã được thầy giáo sửa bài văn.\n2. 部長に仕事のやり方を教えていただきました。\n→Tôi đã được trưởng phòng chỉ dạy cách làm việc.\n3. 社長にお時間をいただきました。\n→Tôi đã được giám đốc dành chút thời gian.\n4. 隣の人に荷物を運んでいただきました。\n→Tôi đã được người hàng xóm giúp đỡ vận chuyển hành lý.\n5. 友達のお父さんに車で送っていただきました。\n→Tôi đã được cha của người bạn đưa xe đón."
+    },
+    {
+      "id": 212,
+      "pattern": "～は（が）～を V てくださいます (Ai đó làm cho mình ~)",
+      "category": "",
+      "examples": "1. 先生が漢字を教えてくださいました。\n→Thầy giáo đã dạy tôi chữ Hán.\n2. 部長が書類を確認してくださいました。\n→Trưởng phòng đã kiểm tra tài liệu cho tôi.\n3. 社長が新しいプロジェクトを説明してくださいました。\n→Giám đốc đã giải thích về dự án mới.\n4. 隣の人が道を教えてくださいました。\n→Người hàng xóm đã chỉ đường cho tôi.\n5. 友達が旅行の写真を見せてくださいました。\n→Người bạn đã cho tôi xem những bức ảnh chuyến đi."
+    },
+    {
+      "id": 213,
+      "pattern": "～ために、～ (Để ~)",
+      "category": "",
+      "examples": "1. 日本語を上手になるために、毎日勉強しています。\n→Tôi học mỗi ngày để trở nên giỏi tiếng Nhật.\n2. 健康のために、毎朝ジョギングをしています。\n→Tôi chạy bộ mỗi sáng vì sức khỏe.\n3. 家族のために、一生懸命働きます。\n→Tôi làm việc hết mình vì gia đình.\n4. 日本に行くために、貯金しています。\n→Tôi đang tiết kiệm tiền để đi Nhật.\n5. 試験に合格するために、夜遅くまで勉強しました。\n→Tôi đã học đến khuya để đậu kỳ thi."
+    },
+    {
+      "id": 214,
+      "pattern": "V るために、～ (Để thực hiện V1 thì làm V2)",
+      "category": "",
+      "examples": "1. 漢字を覚えるために、毎日書いています。\n→Tôi viết mỗi ngày để học thuộc chữ Hán.\n2. 海外旅行に行くために、パスポートを作ります。\n→Tôi làm hộ chiếu để đi du lịch nước ngoài.\n3. 資料を準備するために、早く起きました。\n→Tôi đã dậy sớm để chuẩn bị tài liệu.\n4. 大学に合格するために、塾に通っています。\n→Tôi đi học thêm tại trung tâm để đậu vào đại học.\n5. 車を買うために、お金を貯めています。\n→Tôi đang tiết kiệm tiền để mua xe."
+    },
+    {
+      "id": 215,
+      "pattern": "N のために、～ (Vì N, cho N)",
+      "category": "",
+      "examples": "1. 子どものために、新しい自転車を買いました。\n→Tôi đã mua xe đạp mới cho con.\n2. 会社のために、一生懸命働きます。\n→Tôi làm việc hết mình vì công ty.\n3. 環境のために、ゴミを減らしましょう。\n→Hãy giảm rác vì môi trường.\n4. 両親のために、大きい家を買いたいです。\n→Tôi muốn mua nhà lớn cho bố mẹ.\n5. 将来のために、一生懸命勉強しています。\n→Tôi học chăm chỉ vì tương lai."
+    },
+    {
+      "id": 216,
+      "pattern": "N に使います (Dùng vào việc gì đó)",
+      "category": "",
+      "examples": "1. このハサミは紙を切るのに使います。\n→Cái kéo này dùng để cắt giấy.\n2. この道具は家具を作るのに便利です。\n→Dụng cụ này tiện lợi để làm đồ nội thất.\n3. このアプリは日本語を勉強するのに役立ちます。\n→Ứng dụng này giúp ích trong việc học tiếng Nhật.\n4. このかばんは旅行に使います。\n→Cái túi này dùng cho chuyến du lịch.\n5. この本は料理を勉強するのにいいです。\n→Cuốn sách này hay để học nấu ăn."
+    },
+    {
+      "id": 217,
+      "pattern": "V ます(bỏ ます) + そうです (Sắp làm gì)",
+      "category": "",
+      "examples": "1. 雨が降りそうです。\n→Có vẻ như trời sắp mưa.\n2. このケーキは崩れそうです。\n→Cái bánh này có vẻ sắp vỡ vụn.\n3. 子どもが泣きそうです。\n→Trẻ con có vẻ sắp khóc.\n4. 風船が割れそうです。\n→Bóng bay có vẻ sắp nổ.\n5. 電車が出発しそうです。\n→Tàu điện có vẻ sắp khởi hành."
+    },
+    {
+      "id": 218,
+      "pattern": "A い\n→ A そうです / A な\n→ A そうです (Có vẻ ~)",
+      "category": "",
+      "examples": "1. このりんごはおいしそうです。\n→Quả táo này trông có vẻ ngon.\n2. あの子は楽しそうに遊んでいます。\n→Đứa trẻ đó có vẻ chơi vui vẻ.\n3. この問題は簡単そうです。\n→Vấn đề này có vẻ đơn giản.\n4. 彼女は元気そうです。\n→Cô ấy có vẻ khỏe mạnh.\n5. この家は静かそうです。\n→Ngôi nhà này trông có vẻ yên tĩnh."
+    },
+    {
+      "id": 219,
+      "pattern": "V て来ます (Đi đâu làm gì rồi về)",
+      "category": "",
+      "examples": "1. コンビニでおにぎりを買ってきます。\n→Tôi sẽ đi mua cơm nắm ở cửa hàng tiện lợi rồi về.\n2. ちょっと散歩してきます。\n→Tôi sẽ đi dạo một chút rồi về.\n3. 郵便局へ手紙を出してきます。\n→Tôi sẽ đi gửi thư tại bưu điện rồi về.\n4. 水を取ってきます。\n→Tôi sẽ đi lấy nước rồi về.\n5. 駅まで友達を迎えに行ってきます。\n→Tôi sẽ đi đón bạn tại ga rồi về."
+    },
+    {
+      "id": 220,
+      "pattern": "V(bỏ ます)/A い/A な + すぎます (Quá ~)",
+      "category": "",
+      "examples": "1. 昨日食べすぎました。\n→Hôm qua tôi đã ăn quá nhiều.\n2. この問題は難しすぎます。\n→Vấn đề này quá khó.\n3. コーヒーを飲みすぎると眠れません。\n→Nếu uống quá nhiều cà phê thì không ngủ được.\n4. 部屋が暑すぎて寝られません。\n→Phòng quá nóng nên tôi không thể ngủ được.\n5. 彼は働きすぎて疲れています。\n→Anh ấy làm việc quá sức nên mệt mỏi."
+    },
+    {
+      "id": 221,
+      "pattern": "V(bỏ ます) + やすい / にくいです (Dễ/Khó làm gì)",
+      "category": "",
+      "examples": "1. この本は読みやすいです。\n→Cuốn sách này dễ đọc.\n2. この漢字は書きにくいです。\n→Chữ Hán này khó viết.\n3. 白い服は汚れやすいです。\n→Quần áo trắng dễ bị bẩn.\n4. この料理は作りやすいです。\n→Món ăn này dễ nấu.\n5. 雨の日は運転しにくいです。\n→Vào ngày mưa, lái xe gặp khó khăn."
+    },
+    {
+      "id": 222,
+      "pattern": "A い\n→ A く / A な\n→ A に / N\n→ N に + します (Làm cho ~ trở thành ~)",
+      "category": "",
+      "examples": "1. 部屋をきれいにします。\n→Tôi sẽ dọn dẹp phòng cho sạch sẽ.\n2. 音を大きくします。\n→Tôi sẽ làm cho âm thanh to hơn.\n3. この料理を甘くしてください。\n→Làm ơn làm cho món ăn này ngọt hơn.\n4. コーヒーを熱くします。\n→Tôi sẽ hâm nóng cà phê.\n5. 部屋をもっと静かにしてください。\n→Xin làm cho phòng càng yên tĩnh hơn."
+    },
+    {
+      "id": 223,
+      "pattern": "N にします (Chọn, quyết định làm gì)",
+      "category": "",
+      "examples": "1. 飲み物はコーヒーにします。\n→Tôi sẽ chọn cà phê cho đồ uống.\n2. プレゼントは花にします。\n→Tôi sẽ chọn hoa làm quà.\n3. 昼ご飯はカレーにします。\n→Tôi sẽ chọn cà ri cho bữa trưa.\n4. 今日の会場は駅前のホテルにします。\n→Tôi sẽ chọn khách sạn trước ga cho địa điểm họp hôm nay.\n5. 今度の旅行は京都にします。\n→Tôi sẽ chọn Kyoto cho chuyến du lịch sắp tới."
+    },
+    {
+      "id": 224,
+      "pattern": "V た / V ない / A い / A な / N の + 場合は、～ (Trong trường hợp ~, nếu ~)",
+      "category": "",
+      "examples": "1. 火事の場合は、エレベーターを使わないでください。\n→Trong trường hợp hỏa hoạn, xin đừng sử dụng thang máy.\n2. 雨の場合は、運動会は中止です。\n→Nếu trời mưa, ngày hội thể thao sẽ bị hủy.\n3. このボタンを押した場合は、電源が切れます。\n→Nếu nhấn nút này, nguồn điện sẽ tắt.\n4. 時間に間に合わない場合は、連絡してください。\n→Nếu không kịp giờ, xin hãy liên lạc.\n5. 体調が悪い場合は、休んでください。\n→Nếu bạn không được khỏe, hãy nghỉ ngơi."
+    },
+    {
+      "id": 225,
+      "pattern": "Thể thường + のに、～ (Thế mà, vậy mà ~)",
+      "category": "",
+      "examples": "1. 一生懸命勉強したのに、試験に落ちました。\n→Mặc dù tôi đã học chăm chỉ, nhưng lại trượt kỳ thi.\n2. 雨が降っているのに、彼は傘を持っていません。\n→Mặc dù trời đang mưa, nhưng anh ấy không mang ô.\n3. この店は静かなのに、あまり人が来ません。\n→Mặc dù cửa hàng này yên tĩnh, nhưng không có nhiều người đến.\n4. 彼女は親切なのに、友達が少ないです。\n→Mặc dù cô ấy tốt bụng, nhưng lại có ít bạn.\n5. 高いカメラを買ったのに、あまり使いません。\n→Mặc dù đã mua máy ảnh đắt tiền, nhưng lại không dùng nhiều."
+    },
+    {
+      "id": 226,
+      "pattern": "V るところです (Sắp sửa làm ~)",
+      "category": "",
+      "examples": "1. 今から昼ご飯を食べるところです。\n→Tôi sắp ăn trưa ngay bây giờ.\n2. 映画が始まるところです。\n→Bộ phim sắp bắt đầu.\n3. 試験が始まるところなので、静かにしてください。\n→Vì kỳ thi sắp bắt đầu, nên xin hãy giữ yên lặng.\n4. これからプレゼンをするところです。\n→Tôi sắp thuyết trình.\n5. 電車が出発するところです。\n→Tàu điện sắp khởi hành."
+    },
+    {
+      "id": 227,
+      "pattern": "V ているところです (Đang làm ~)",
+      "category": "",
+      "examples": "1. 今、本を読んでいるところです。\n→Hiện tại, tôi đang đọc sách.\n2. ちょうどお昼ご飯を食べているところです。\n→Tôi đang ăn trưa ngay lúc này.\n3. 彼女は宿題をしているところです。\n→Cô ấy đang làm bài tập về nhà.\n4. 子どもたちは遊んでいるところです。\n→Các trẻ đang chơi đùa.\n5. 料理を作っているところです。\n→Tôi đang nấu ăn."
+    },
+    {
+      "id": 228,
+      "pattern": "V たところです (Vừa mới làm ~)",
+      "category": "",
+      "examples": "1. たった今、家に帰ったところです。\n→Tôi vừa mới về đến nhà.\n2. 会議が終わったところです。\n→Cuộc họp vừa mới kết thúc.\n3. 電話をかけたところです。\n→Tôi vừa mới gọi điện.\n4. 宿題を提出したところです。\n→Tôi vừa mới nộp bài tập về nhà.\n5. 彼女が出かけたところです。\n→Cô ấy vừa mới ra ngoài."
+    },
+    {
+      "id": 229,
+      "pattern": "V たばかりです (Mới vừa làm ~)",
+      "category": "",
+      "examples": "1. 彼は先月、日本に来たばかりです。\n→Anh ấy mới chỉ đến Nhật vào tháng trước.\n2. 昨日、この本を買ったばかりです。\n→Tôi mới mua cuốn sách này vào hôm qua.\n3. 彼女は大学を卒業したばかりです。\n→Cô ấy vừa mới tốt nghiệp đại học.\n4. さっき昼ご飯を食べたばかりです。\n→Tôi vừa mới ăn trưa mấy lúc trước.\n5. この店は最近開いたばかりです。\n→Cửa hàng này vừa mới mở gần đây."
+    },
+    {
+      "id": 230,
+      "pattern": "Thể thường + そうです (Nghe nói ~)",
+      "category": "",
+      "examples": "1. 田中さんは来月結婚するそうです。\n→Nghe nói ông/bà Tanaka sẽ kết hôn vào tháng tới.\n2. この店のケーキは美味しいそうです。\n→Nghe nói bánh ở cửa hàng này rất ngon.\n3. 明日は雨が降るそうです。\n→Nghe nói ngày mai sẽ mưa.\n4. 駅前に新しいレストランができたそうです。\n→Nghe nói đã có nhà hàng mới mở ở trước ga.\n5. 彼は留学するそうです。\n→Nghe nói anh ấy sẽ đi du học."
+    },
+    {
+      "id": 231,
+      "pattern": "“Sentence”/Thể thường + ようです (Hình như ~)",
+      "category": "",
+      "examples": "1. 外は雨が降っているようです。\n→Dường như bên ngoài đang mưa.\n2. 彼は元気がないようです。\n→Có vẻ như anh ấy không khỏe.\n3. この部屋は誰かが使っているようです。\n→Có vẻ như ai đó đang sử dụng phòng này.\n4. あの人は迷っているようです。\n→Dường như người đó đang lúng túng.\n5. 店が混んでいるようです。\n→Có vẻ như cửa hàng đang đông khách."
+    },
+    {
+      "id": 232,
+      "pattern": "Thể sai khiến (Cho phép/bắt ai đó làm gì)",
+      "category": "Nhóm 1: Đuôi う\n→ あ + せる",
+      "examples": "1. 先生は学生に宿題をさせます。\n→Thầy giáo bắt học sinh làm bài tập về nhà.\n2. 母は弟に部屋を掃除させました。\n→Mẹ đã bắt em trai dọn dẹp phòng.\n3. 彼は部下に資料を作らせました。\n→Anh ấy đã bắt cấp dưới làm tài liệu.\n4. 私は子どもに野菜を食べさせました。\n→Tôi đã bắt trẻ con ăn rau.\n5. 部長は社員を残業させました。\n→Trưởng phòng đã bắt nhân viên làm thêm giờ."
+    },
+    {
+      "id": 233,
+      "pattern": "Thể sai khiến (Cho phép/bắt ai đó làm gì)",
+      "category": "Nhóm 2: Bỏ る\n→ させる",
+      "examples": "1. 先生は学生に日本語を練習させます。\n→Thầy giáo bắt học sinh luyện tập tiếng Nhật.\n2. 母は妹に皿を洗わせました。\n→Mẹ đã bắt em gái rửa bát.\n3. 私は犬を部屋の外で待たせました。\n→Tôi đã để chó chờ ngoài phòng.\n4. 先生は生徒に作文を書かせました。\n→Thầy giáo bắt học sinh viết bài văn.\n5. 彼は彼女を部屋で待たせました。\n→Anh ấy đã để cô ấy chờ trong phòng."
+    },
+    {
+      "id": 234,
+      "pattern": "Thể sai khiến (Cho phép/bắt ai đó làm gì)",
+      "category": "Nhóm 3 (Bất quy tắc):",
+      "examples": "1. 先生は学生に宿題をさせます。\n→(Như Nhóm 1) Thầy giáo bắt học sinh làm bài tập về nhà.\n2. 社長は部下に会議に参加させました。\n→Giám đốc đã bắt cấp dưới tham gia cuộc họp.\n3. 母は弟に買い物に行かせました。\n→Mẹ đã bắt em trai đi mua sắm.\n4. 部長は社員を東京に出張させました。\n→Trưởng phòng đã bắt nhân viên đi công tác ở Tokyo.\n5. 私は彼を旅行に行かせました。\n→Tôi đã bắt anh ấy đi du lịch."
+    },
+    {
+      "id": 235,
+      "pattern": "V させていただけませんか (Xin phép được làm gì một cách lịch sự)",
+      "category": "",
+      "examples": "1. この資料を読ませていただけませんか。\n→Xin cho phép tôi được đọc tài liệu này.\n2. 会議に参加させていただけませんか。\n→Xin cho phép tôi được tham gia cuộc họp.\n3. 少しお時間をいただけませんか。\n→Xin cho tôi nhận chút thời gian được không?\n4. 写真を撮らせていただけませんか。\n→Xin cho phép tôi được chụp ảnh.\n5. プレゼンをさせていただけませんか。\n→Xin cho phép tôi được thuyết trình."
+    },
+    {
+      "id": 236,
+      "pattern": "お V ますになります (Kính ngữ – Thể hiện sự kính trọng với hành động của người\nkhác)",
+      "category": "",
+      "examples": "1. 社長はもうお帰りになりました。\n→Giám đốc đã về rồi.\n2. 部長は本をお読みになっています。\n→Trưởng phòng đang đọc sách.\n3. 先生は手紙をお書きになりました。\n→Thầy giáo đã viết thư.\n4. 会長は会議にお出席になりました。\n→Chủ tịch đã tham dự cuộc họp.\n5. お客様はその商品をお買いになりました。\n→Quý khách đã mua sản phẩm đó."
+    },
+    {
+      "id": 237,
+      "pattern": "Tôn kính ngữ đặc biệt (Động từ kính ngữ đặc biệt)",
+      "category": "",
+      "examples": "1. 社長は午後からいらっしゃいます。\n→Giám đốc sẽ có mặt từ buổi chiều.\n2. 先生は明日、授業をなさいます。\n→Thầy giáo sẽ giảng bài vào ngày mai.\n3. 会長はその映画をご覧になりました。\n→Chủ tịch đã xem bộ phim đó.\n4. 田中先生はもうお休みになりました。\n→Thầy Tanaka đã nghỉ ngơi rồi.\n5. 部長はお昼に寿司を召し上がりました。\n→Trưởng phòng đã dùng bữa trưa với sushi."
+    },
+    {
+      "id": 238,
+      "pattern": "お N (danh từ gốc Nhật) / ご N (danh từ gốc Hán) + なさいます",
+      "category": "",
+      "examples": "1. ご連絡をなさいますか。\n→Quý vị có thể liên lạc không?\n2. お仕事は順調ですか。\n→Công việc của quý vị có suôn sẻ không?\n3. ご住所を教えてください。\n→Xin cho biết địa chỉ của quý vị.\n4. お名前は何とおっしゃいますか。\n→Quý vị tên là gì?\n5. ご説明をもう一度お願いします。\n→Xin vui lòng giải thích lại một lần nữa."
+    },
+    {
+      "id": 239,
+      "pattern": "～でございます (Thể lịch sự của ～です)",
+      "category": "",
+      "examples": "1. こちらは田中様でございます。\n→Đây là ông/bà Tanaka.\n2. これは私の名刺でございます。\n→Đây là danh thiếp của tôi.\n3. 会議室は 2 階にございます。\n→Phòng họp nằm ở tầng 2.\n4. トイレは廊下の右側にございます。\n→Nhà vệ sinh nằm bên phải hành lang.\n5. 私は ABC 会社の者でございます。\n→Tôi là người của công ty ABC."
+    },
+    {
+      "id": 240,
+      "pattern": "お V ますします (Khiêm nhường ngữ – Hạ mình, nâng người khác)",
+      "category": "",
+      "examples": "1. 私が荷物をお持ちします。\n→Tôi sẽ mang hành lý giúp quý khách.\n2. 私が案内をお手伝いします。\n→Tôi sẽ hỗ trợ hướng dẫn.\n3. お客様にお茶をお入れします。\n→Tôi sẽ pha trà cho quý khách.\n4. 会議の資料をお届けします。\n→Tôi sẽ giao tài liệu cuộc họp.\n5. 私が玄関をお掃除します。\n→Tôi sẽ dọn dẹp khu vực cửa chính."
+    },
+    {
+      "id": 241,
+      "pattern": "ご N します (Dùng với danh từ gốc Hán)",
+      "category": "",
+      "examples": "1. ご説明いたしますので、少々お待ちください。\n→Xin quý vị chờ một chút, tôi sẽ giải thích.\n2. ご連絡が遅れて申し訳ありません。\n→Xin lỗi vì đã liên lạc trễ.\n3. ご予約を確認いたします。\n→Tôi sẽ xác nhận đặt chỗ.\n4. ご質問がありましたら、どうぞお聞きください。\n→Nếu quý vị có câu hỏi, xin vui lòng hỏi.\n5. ご報告を後ほどいたします。\n→Tôi sẽ báo cáo sau một lúc."
+    },
+    {
+      "id": 242,
+      "pattern": "Khiêm nhường ngữ đặc biệt (Động từ khiêm nhường đặc biệt)",
+      "category": "",
+      "examples": "1. 私は田中と申します。\n→Tôi tên là Tanaka.\n2. 明日、会社に参ります。\n→Ngày mai, tôi sẽ đến công ty.\n3. 社長の意見を伺いました。\n→Tôi đã xin ý kiến của giám đốc.\n4. この資料を拝見します。\n→Tôi sẽ xem qua tài liệu này.\n5. ご家族にお目にかかれて光栄です。\n→Tôi rất vinh dự được gặp gia đình quý vị."
+    },
+    {
+      "id": 243,
+      "pattern": "～でございます (Dạng lịch sự của です)",
+      "category": "",
+      "examples": "1. こちらは私の名刺でございます。\n→Đây là danh thiếp của tôi.\n2. このお部屋は会議室でございます。\n→Căn phòng này là phòng họp.\n3. 彼の住所はこちらでございます。\n→Đây là địa chỉ của anh ấy.\n4. その商品は売り切れでございます。\n→Sản phẩm đó đã bán hết.\n5. 私は ABC 会社の者でございます。\n→Tôi là người của công ty ABC."
+    }
+  ]
+}

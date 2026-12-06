@@ -1,12 +1,10 @@
 import "package:hifumi/abstractions/defaults.dart";
 import "package:hifumi/abstractions/@data_code.dart";
 
-/// List of languages supported by the dataset and available to the user.
-/// This is *not* the app's display language (the app is only available in english for now)
+/// Languages supported for flashcard meanings. This is separate from the app's interface language.
 enum DSLanguage with HippityHoppityANumberYouShallBe {
   // `<enum variant>.name` corresponds to ISO 639 language code.
-  en(1, "English", "English"),
-  fr(2, "French", "Français");
+  vi(2, "Tiếng Việt", "Vietnamese");
 
   const DSLanguage(this.code, this.display, this.displayTranslated);
 
@@ -18,8 +16,7 @@ enum DSLanguage with HippityHoppityANumberYouShallBe {
   final int code;
 
   factory DSLanguage.fromCode(int code) => switch (code) {
-    1 => DSLanguage.en,
-    2 => DSLanguage.fr,
+    2 => DSLanguage.vi,
     _ => D.LANGUAGE,
   };
 }

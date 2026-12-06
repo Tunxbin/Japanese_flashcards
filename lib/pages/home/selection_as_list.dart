@@ -31,7 +31,7 @@ class SelectionAsList extends StatelessWidget {
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: DefaultTextStyle(
-            style: const TextStyle(
+            style: TextStyle(
               color: LightTheme.textColorDim,
               fontFamily: "Varela Round",
               fontSize: FontSizes.base,

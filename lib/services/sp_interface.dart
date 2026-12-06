@@ -5,7 +5,8 @@ import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/services/ds_interface.dart";
-import "package:hifumi/pages/home/quiz_menu/word_count_section.dart" show WholeSelectionButtonState;
+import "package:hifumi/pages/home/quiz_menu/word_count_section.dart"
+    show WholeSelectionButtonState;
 import "package:shared_preferences/shared_preferences.dart";
 import "package:file_picker/file_picker.dart";
 import "package:file_saver/file_saver.dart";
@@ -16,12 +17,14 @@ class UserPrefs {
   bool cardFrontKanji;
   bool cardFrontKana;
   bool cardFrontRomaji;
+  bool cardFrontHanViet;
   bool cardFrontMeaning;
 
   // Card back
   bool cardBackKanji;
   bool cardBackKana;
   bool cardBackRomaji;
+  bool cardBackHanViet;
   bool cardBackMeaning;
 
   // Misc
@@ -31,15 +34,18 @@ class UserPrefs {
   CorrectSide correctSide;
   bool performance;
   bool contrast;
+  bool darkMode;
 
   UserPrefs({
     required this.cardFrontKanji,
     required this.cardFrontKana,
     required this.cardFrontRomaji,
+    required this.cardFrontHanViet,
     required this.cardFrontMeaning,
     required this.cardBackKanji,
     required this.cardBackKana,
     required this.cardBackRomaji,
+    required this.cardBackHanViet,
     required this.cardBackMeaning,
     required this.language,
     required this.editionBookOne,
@@ -47,6 +53,7 @@ class UserPrefs {
     required this.correctSide,
     required this.performance,
     required this.contrast,
+    required this.darkMode,
   });
 }
 
@@ -67,24 +74,49 @@ class SPInterface {
   /// Reads currently registered preferences, and loads them into a [UserPrefs] object.
   /// Needed because [shared_preferences] can only store simple strings, so we convert them to objects here.
   UserPrefs readUserPrefs() {
-    List<String> frontPrefs = this._sp.getStringList(K.CARD_FRONT_ELEMENTS) ?? D.CARD_FRONT_ELEMENTS;
-    List<String> backPrefs = this._sp.getStringList(K.CARD_BACK_ELEMENTS) ?? D.CARD_BACK_ELEMENTS;
+    List<String> frontPrefs =
+        this._sp.getStringList(K.CARD_FRONT_ELEMENTS) ?? D.CARD_FRONT_ELEMENTS;
+    List<String> backPrefs =
+        this._sp.getStringList(K.CARD_BACK_ELEMENTS) ?? D.CARD_BACK_ELEMENTS;
 
     UserPrefs fields = UserPrefs(
-      cardFrontKanji: frontPrefs.contains(FlashcardElementType.kanji.code.toString()),
-      cardFrontKana: frontPrefs.contains(FlashcardElementType.kana.code.toString()),
-      cardFrontRomaji: frontPrefs.contains(FlashcardElementType.romaji.code.toString()),
-      cardFrontMeaning: frontPrefs.contains(FlashcardElementType.meaning.code.toString()),
-      cardBackKanji: backPrefs.contains(FlashcardElementType.kanji.code.toString()),
-      cardBackKana: backPrefs.contains(FlashcardElementType.kana.code.toString()),
-      cardBackRomaji: backPrefs.contains(FlashcardElementType.romaji.code.toString()),
-      cardBackMeaning: backPrefs.contains(FlashcardElementType.meaning.code.toString()),
+      cardFrontKanji: frontPrefs.contains(
+        FlashcardElementType.kanji.code.toString(),
+      ),
+      cardFrontKana: frontPrefs.contains(
+        FlashcardElementType.kana.code.toString(),
+      ),
+      cardFrontRomaji: frontPrefs.contains(
+        FlashcardElementType.romaji.code.toString(),
+      ),
+      cardFrontHanViet: frontPrefs.contains(
+        FlashcardElementType.hanViet.code.toString(),
+      ),
+      cardFrontMeaning: frontPrefs.contains(
+        FlashcardElementType.meaning.code.toString(),
+      ),
+      cardBackKanji: backPrefs.contains(
+        FlashcardElementType.kanji.code.toString(),
+      ),
+      cardBackKana: backPrefs.contains(
+        FlashcardElementType.kana.code.toString(),
+      ),
+      cardBackRomaji: backPrefs.contains(
+        FlashcardElementType.romaji.code.toString(),
+      ),
+      cardBackHanViet: backPrefs.contains(
+        FlashcardElementType.hanViet.code.toString(),
+      ),
+      cardBackMeaning: backPrefs.contains(
+        FlashcardElementType.meaning.code.toString(),
+      ),
       language: this.readLanguage(),
       editionBookOne: this.readEdition(Book.one),
       editionBookTwo: this.readEdition(Book.two),
       correctSide: this.readCorrectSide(),
       performance: this.readPerformanceMode(),
       contrast: this.readHighContrastMode(),
+      darkMode: this.readDarkMode(),
     );
 
     return fields;
@@ -93,7 +125,10 @@ class SPInterface {
   /// Writes a value of [value] to [e] in [shared_preferences]. Used for card front or back preferences.
   void writeFlashcardPrefs(FlashcardElementType e, bool front, bool value) {
     List<String> currentList = List.from(
-      this._sp.getStringList(front ? K.CARD_FRONT_ELEMENTS : K.CARD_BACK_ELEMENTS) ?? (front ? D.CARD_FRONT_ELEMENTS : D.CARD_BACK_ELEMENTS),
+      this._sp.getStringList(
+            front ? K.CARD_FRONT_ELEMENTS : K.CARD_BACK_ELEMENTS,
+          ) ??
+          (front ? D.CARD_FRONT_ELEMENTS : D.CARD_BACK_ELEMENTS),
     );
 
     if (value) {
@@ -102,7 +137,10 @@ class SPInterface {
       currentList.remove(e.code.toString());
     }
 
-    this._sp.setStringList(front ? K.CARD_FRONT_ELEMENTS : K.CARD_BACK_ELEMENTS, currentList);
+    this._sp.setStringList(
+      front ? K.CARD_FRONT_ELEMENTS : K.CARD_BACK_ELEMENTS,
+      currentList,
+    );
   }
 
   /// Writes the default values to [shared_preferences] if no data is found.
@@ -116,10 +154,25 @@ class SPInterface {
     if (!this._sp.containsKey(K.LANGUAGE)) {
       this._sp.setInt(K.LANGUAGE, D.LANGUAGE.code);
     }
+    if (!this._sp.containsKey(K.APP_LANGUAGE)) {
+      this._sp.setString(K.APP_LANGUAGE, AppLanguage.english.code);
+    }
+    if (!this._sp.containsKey(K.DARK_MODE)) {
+      this._sp.setBool(K.DARK_MODE, D.DARK_MODE);
+    }
+  }
+
+  AppLanguage readAppLanguage() =>
+      AppLanguage.fromCode(this._sp.getString(K.APP_LANGUAGE));
+
+  void writeAppLanguage(AppLanguage language) {
+    this._sp.setString(K.APP_LANGUAGE, language.code);
   }
 
   /// Returns a snapshot of [shared_preferences] for analysis and validation (see [validate]).
-  Map<String, dynamic> get getSnapshot => {for (String key in this._sp.getKeys()) key: this._sp.get(key)};
+  Map<String, dynamic> get getSnapshot => {
+    for (String key in this._sp.getKeys()) key: this._sp.get(key),
+  };
 
   /// Should the user be greeted with the onboarding page ?
   bool readOnboarding() {
@@ -218,7 +271,8 @@ class SPInterface {
 
   /// Check whether a [WordID] is present in [deck].
   bool isInDeck(WordID id, Deck deck) {
-    List<String> currentDeck = this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS;
+    List<String> currentDeck =
+        this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS;
 
     return currentDeck.contains(id.toCode);
   }
@@ -228,7 +282,9 @@ class SPInterface {
   bool addToDeck(WordID id, Deck deck) {
     bool wasAdded = false;
 
-    List<String> currentDeck = List.from(this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS);
+    List<String> currentDeck = List.from(
+      this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS,
+    );
 
     if (!currentDeck.contains(id.toCode)) {
       currentDeck.add(id.toCode);
@@ -242,7 +298,9 @@ class SPInterface {
 
   /// Remove a [WordID] from [deck].
   void removeFromDeck(WordID id, Deck deck) {
-    List<String> currentDeck = List.from(this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS);
+    List<String> currentDeck = List.from(
+      this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS,
+    );
 
     currentDeck.remove(id.toCode);
 
@@ -253,7 +311,8 @@ class SPInterface {
   List<WordID> readDeck(Deck deck) {
     List<WordID> output = [];
 
-    List<String> currentDeck = this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS;
+    List<String> currentDeck =
+        this._sp.getStringList(deck.key) ?? D.DECK_CONTENTS;
 
     for (String idStr in currentDeck) output.add(WordIDToolkit.fromCode(idStr));
 
@@ -287,21 +346,26 @@ class SPInterface {
 
   /// Add [lesson] to the (stored) list of selected lessons (in the main menu).
   void addSelectedLesson(LessonNumber lesson) {
-    List<String> currentLessons = List.from(this._sp.getStringList(K.SELECTED_LESSONS) ?? D.SELECTED_LESSONS);
+    List<String> currentLessons = List.from(
+      this._sp.getStringList(K.SELECTED_LESSONS) ?? D.SELECTED_LESSONS,
+    );
     currentLessons.add(lesson.toString());
     this._sp.setStringList(K.SELECTED_LESSONS, currentLessons);
   }
 
   /// Remove [lesson] from the (stored) list of selected lessons (in the main menu).
   void removeSelectedLesson(LessonNumber lesson) {
-    List<String> currentLessons = List.from(this._sp.getStringList(K.SELECTED_LESSONS) ?? D.SELECTED_LESSONS);
+    List<String> currentLessons = List.from(
+      this._sp.getStringList(K.SELECTED_LESSONS) ?? D.SELECTED_LESSONS,
+    );
     currentLessons.remove(lesson.toString());
     this._sp.setStringList(K.SELECTED_LESSONS, currentLessons);
   }
 
   /// Read and return the list of selected [LessonNumber] from the (stored) list of selected lessons (in the main menu).
   List<LessonNumber> readSelectedLessons() {
-    List<String> currentLessons = this._sp.getStringList(K.SELECTED_LESSONS) ?? D.SELECTED_LESSONS;
+    List<String> currentLessons =
+        this._sp.getStringList(K.SELECTED_LESSONS) ?? D.SELECTED_LESSONS;
     return LessonNumberToolkit.fromList(currentLessons);
   }
 
@@ -312,12 +376,17 @@ class SPInterface {
 
   /// Add all possible [LessonNumber] to the (stored) list of selected lessons (in the main menu).
   void writeSelectAllLessons(DSInterface ds) {
-    this._sp.setStringList(K.SELECTED_LESSONS, LessonNumberToolkit.toList(ds.lessonNumbers));
+    this._sp.setStringList(
+      K.SELECTED_LESSONS,
+      LessonNumberToolkit.toList(ds.lessonNumbers),
+    );
   }
 
   /// Read and return whether to limit the number of words drawn to [readWordCountPerQuiz] when drawing for a quiz.
   WholeSelectionButtonState readQuizDrawWholeSelection() {
-    return ((this._sp.getBool(K.QUIZ_DRAW_WHOLE_SELECTION) ?? D.QUIZ_DRAW_WHOLE_SELECTION) == true)
+    return ((this._sp.getBool(K.QUIZ_DRAW_WHOLE_SELECTION) ??
+                D.QUIZ_DRAW_WHOLE_SELECTION) ==
+            true)
         ? WholeSelectionButtonState.yes
         : WholeSelectionButtonState.no;
   }
@@ -362,7 +431,10 @@ class SPInterface {
 
   /// Read the [LessonScore] for a single [lessonNumber].
   LessonScore singleLessonScore(DSInterface ds, LessonNumber lessonNumber) {
-    List<Word> wordPool = ds.getLessonAllWords(lessonNumber, pruneEditions: true);
+    List<Word> wordPool = ds.getLessonAllWords(
+      lessonNumber,
+      pruneEditions: true,
+    );
 
     int masteredCount = 0;
     int scorePoints = 0;
@@ -377,7 +449,11 @@ class SPInterface {
       }
     }
 
-    return <double>[masteredCount.toDouble(), wordPool.length.toDouble(), scorePoints / ((D.WORD_SCORE_MAX - D.WORD_SCORE_MIN) * wordPool.length)];
+    return <double>[
+      masteredCount.toDouble(),
+      wordPool.length.toDouble(),
+      scorePoints / ((D.WORD_SCORE_MAX - D.WORD_SCORE_MIN) * wordPool.length),
+    ];
   }
 
   /// Reset the score of [lessonNumber]. Will delete entries of word scores for the corresponding lesson.
@@ -414,6 +490,16 @@ class SPInterface {
     this._sp.setBool(K.HIGH_CONTRAST_MODE, value);
   }
 
+  bool readDarkMode() {
+    return this._sp.getBool(K.DARK_MODE) ?? D.DARK_MODE;
+  }
+
+  void writeDarkMode(bool value) {
+    this._sp.setBool(K.DARK_MODE, value);
+    appDarkMode.value = value;
+    applyAppSystemUiStyle(value);
+  }
+
   /// Read selected [CorrectSide].
   CorrectSide readCorrectSide() {
     int code = this._sp.getInt(K.CORRECT_SIDE) ?? D.CORRECT_SIDE.code;
@@ -446,15 +532,24 @@ class SPInterface {
   ///   * Or ...
   /// !>> action to take if the above is not true
   /// ```
-  Map<String, dynamic>? validate(DSInterface ds, {Map<String, dynamic>? snapshot}) {
+  Map<String, dynamic>? validate(
+    DSInterface ds, {
+    Map<String, dynamic>? snapshot,
+  }) {
     /// Are we validating [this] or a user-provided instance ?
     final bool isLocal = snapshot is! Map<String, dynamic>;
 
-    final Map<String, dynamic> _snapshot = isLocal ? this.getSnapshot : snapshot;
+    final Map<String, dynamic> _snapshot = isLocal
+        ? this.getSnapshot
+        : snapshot;
     Map<String, dynamic>? output = isLocal ? null : Map.from(_snapshot);
 
-    final Function(String) removeFn = isLocal ? this._sp.remove : output!.remove;
-    final Function(String, List<String>) writeFn = isLocal ? this._sp.setStringList : (String key, List<String> list) => output![key] = list;
+    final Function(String) removeFn = isLocal
+        ? this._sp.remove
+        : output!.remove;
+    final Function(String, List<String>) writeFn = isLocal
+        ? this._sp.setStringList
+        : (String key, List<String> list) => output![key] = list;
 
     _snapshot.forEach(
       (key, value) {
@@ -478,7 +573,9 @@ class SPInterface {
           ///   * none (empty list)
           ///   * [String.toWordID] contained in the DS
           /// !>> remove element
-          case K.DECK_ONE_CONTENTS || K.DECK_TWO_CONTENTS || K.DECK_THREE_CONTENTS:
+          case K.DECK_ONE_CONTENTS ||
+              K.DECK_TWO_CONTENTS ||
+              K.DECK_THREE_CONTENTS:
             {
               fix() {
                 removeFn(key);
@@ -488,7 +585,13 @@ class SPInterface {
               if (value is! List)
                 fix.call();
               else {
-                List<String> perhapsFixed = value.where((s) => s is String && ds.isInDS(WordIDToolkit.fromCode(s))).toList().cast<String>();
+                List<String> perhapsFixed = value
+                    .where(
+                      (s) =>
+                          s is String && ds.isInDS(WordIDToolkit.fromCode(s)),
+                    )
+                    .toList()
+                    .cast<String>();
 
                 if (perhapsFixed.length != value.length) {
                   writeFn(key, perhapsFixed);
@@ -514,7 +617,9 @@ class SPInterface {
               if (value is! List)
                 fix.call();
               else {
-                final List<int> validCodes = FlashcardElementType.values.map((e) => e.code).toList();
+                final List<int> validCodes = FlashcardElementType.values
+                    .map((e) => e.code)
+                    .toList();
                 List<String> perhapsFixed = value
                     .where(
                       (element) {
@@ -554,9 +659,23 @@ class SPInterface {
               if (value is! int)
                 fix.call();
               else {
-                final List<int> validCodes = DSLanguage.values.map((e) => e.code).toList();
+                final List<int> validCodes = ds.getSupportedLanguages
+                    .map((e) => e.code)
+                    .toList();
                 if (!(validCodes.contains(value))) fix();
               }
+            }
+
+          case K.APP_LANGUAGE:
+            {
+              fix() {
+                removeFn(key);
+              }
+
+              final List<String> validCodes = AppLanguage.values
+                  .map((language) => language.code)
+                  .toList();
+              if (value is! String || !validCodes.contains(value)) fix();
             }
 
           /// Must be : [List<String>]
@@ -584,7 +703,10 @@ class SPInterface {
                         late final bool output;
                         if (element is String) {
                           LessonNumber? number = LessonNumber.tryParse(element);
-                          output = number is LessonNumber && number >= minLesson && number <= maxLesson;
+                          output =
+                              number is LessonNumber &&
+                              number >= minLesson &&
+                              number <= maxLesson;
                         } else {
                           output = false;
                         }
@@ -626,7 +748,10 @@ class SPInterface {
                 // print("removed $key : $value");
               }
 
-              if (value is! int || value < D.WORD_COUNT_MIN || value > D.WORD_COUNT_MAX) fix.call();
+              if (value is! int ||
+                  value < D.WORD_COUNT_MIN ||
+                  value > D.WORD_COUNT_MAX)
+                fix.call();
             }
 
           /// Must be : [int]
@@ -645,7 +770,9 @@ class SPInterface {
               if (value is! int)
                 fix.call();
               else {
-                final List<int> validCodes = QuizWordFilter.values.map((e) => e.code).toList();
+                final List<int> validCodes = QuizWordFilter.values
+                    .map((e) => e.code)
+                    .toList();
                 if (!(validCodes.contains(value))) fix();
               }
             }
@@ -666,7 +793,9 @@ class SPInterface {
               if (value is! int)
                 fix.call();
               else {
-                final List<int> validCodes = ReviewOrder.values.map((e) => e.code).toList();
+                final List<int> validCodes = ReviewOrder.values
+                    .map((e) => e.code)
+                    .toList();
                 if (!(validCodes.contains(value))) fix();
               }
             }
@@ -687,7 +816,9 @@ class SPInterface {
               if (value is! int)
                 fix.call();
               else {
-                final List<int> validCodes = CorrectSide.values.map((e) => e.code).toList();
+                final List<int> validCodes = CorrectSide.values
+                    .map((e) => e.code)
+                    .toList();
                 if (!(validCodes.contains(value))) fix();
               }
             }
@@ -708,7 +839,9 @@ class SPInterface {
               if (value is! String)
                 fix.call();
               else {
-                final List<String> validCodes = Deck.values.map((e) => e.key).toList();
+                final List<String> validCodes = Deck.values
+                    .map((e) => e.key)
+                    .toList();
                 if (!(validCodes.contains(value))) fix();
               }
             }
@@ -761,6 +894,17 @@ class SPInterface {
               if (value is! bool) fix.call();
             }
 
+          /// Must be : [bool]
+          /// !>> delete entry
+          case K.DARK_MODE:
+            {
+              fix() {
+                removeFn(key);
+              }
+
+              if (value is! bool) fix.call();
+            }
+
           /// Must be : [int]
           /// !>> delete entry
           ///
@@ -777,7 +921,9 @@ class SPInterface {
               if (value is! int)
                 fix.call();
               else {
-                final List<int> validCodes = Edition.values.map((e) => e.code).toList();
+                final List<int> validCodes = Edition.values
+                    .map((e) => e.code)
+                    .toList();
                 if (!(validCodes.contains(value))) fix();
               }
             }
@@ -795,7 +941,10 @@ class SPInterface {
                   // print("SCORE removed $key : $value");
                 }
 
-                if (value is! int || value < D.WORD_SCORE_MIN || value > D.WORD_SCORE_MAX) fix.call();
+                if (value is! int ||
+                    value < D.WORD_SCORE_MIN ||
+                    value > D.WORD_SCORE_MAX)
+                  fix.call();
               } else {
                 fix() {
                   removeFn(key);
@@ -814,7 +963,9 @@ class SPInterface {
   /// Exports all user data to a JSON file.
   /// The file can then be used as a backup or transfer progress to another device.
   void dumpToJSON() async {
-    final data = {for (String key in this._sp.getKeys()) key: this._sp.get(key)};
+    final data = {
+      for (String key in this._sp.getKeys()) key: this._sp.get(key),
+    };
 
     final String jsonString = jsonEncode(data);
 
@@ -872,7 +1023,8 @@ class SPInterface {
 
       try {
         final Map<String, dynamic> rawData = jsonDecode(jsonString);
-        final Map<String, dynamic> processedData = this.validate(ds, snapshot: rawData) ?? rawData;
+        final Map<String, dynamic> processedData =
+            this.validate(ds, snapshot: rawData) ?? rawData;
 
         this.clearData();
 
@@ -887,9 +1039,13 @@ class SPInterface {
             } else if (value is int) {
               // print("Got INT ${key} : ${value}");
               this._sp.setInt(key, value);
-            } else if (value is List && value.every((element) => element is String)) {
+            } else if (value is List &&
+                value.every((element) => element is String)) {
               // print("Got LIST<STR> ${key} : ${value}");
-              this._sp.setStringList(key, value.map((e) => e as String).toList());
+              this._sp.setStringList(
+                key,
+                value.map((e) => e as String).toList(),
+              );
             } else {
               // If we don't know what it is, don't do anything with it.
               // print("UNKNOWN $key : $value of type ${value.runtimeType}");

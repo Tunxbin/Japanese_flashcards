@@ -62,7 +62,7 @@ class ConsoleWidgetState extends State<ConsoleWidget> {
                         children: <Widget>[
                           Text(
                             _messages[i],
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: LightTheme.textColorDim,
                               fontSize: FontSizes.small,
                             ),
@@ -85,12 +85,12 @@ class ConsoleWidgetState extends State<ConsoleWidget> {
                         children: <Widget>[
                           Text(
                             _messages[i],
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: LightTheme.textColorDim,
                               fontSize: FontSizes.small,
                             ),
                           ),
-                          const Text(
+                          Text(
                             "...",
                             style: TextStyle(
                               color: LightTheme.textColorDim,

@@ -39,8 +39,8 @@ class _WordFilterSectionState extends State<WordFilterSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
-              "Filtering",
+            Text(
+              "Filtering".tr(context),
               style: TextStyle(
                 color: LightTheme.textColor,
                 fontSize: FontSizes.medium,
@@ -50,28 +50,28 @@ class _WordFilterSectionState extends State<WordFilterSection> {
             const SizedBox(
               height: 10.0,
             ),
-            const Text.rich(
+            Text.rich(
               TextSpan(
                 style: TextStyle(
                   color: LightTheme.textColor,
                   fontSize: FontSizes.base,
                 ),
                 children: <InlineSpan>[
-                  TextSpan(text: "Filter to apply when drawing words.\n"),
+                  TextSpan(text: "Filter to apply when drawing words.\n".tr(context)),
                   WidgetSpan(
                     child: SizedBox(
                       height: 2 * FontSizes.base,
                     ),
                   ),
                   TextSpan(
-                    text: "Hint —",
+                    text: "Hint —".tr(context),
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: LightTheme.blue,
                     ),
                   ),
                   TextSpan(
-                    text: " Each word is scored from zero to three : ",
+                    text: " Each word is scored from zero to three : ".tr(context),
                     style: TextStyle(
                       color: LightTheme.textColorDim,
                     ),
@@ -81,7 +81,7 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   TextSpan(
-                    text: " for a correct answer, ",
+                    text: " for a correct answer, ".tr(context),
                     style: TextStyle(
                       color: LightTheme.textColorDim,
                     ),
@@ -91,17 +91,17 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   TextSpan(
-                    text: " for an incorrect one. Are flagged as ",
+                    text: " for an incorrect one. Are flagged as ".tr(context),
                     style: TextStyle(
                       color: LightTheme.textColorDim,
                     ),
                   ),
                   TextSpan(
-                    text: "mastered",
+                    text: "mastered".tr(context),
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   TextSpan(
-                    text: " all words with a score of ",
+                    text: " all words with a score of ".tr(context),
                     style: TextStyle(
                       color: LightTheme.textColorDim,
                     ),
@@ -147,7 +147,7 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                   child: Column(
                     children: <Widget>[
                       Text(
-                        "None",
+                        "None".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedFilter == QuizWordFilter.none ? LightTheme.blue : LightTheme.textColorDim,
@@ -159,7 +159,7 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                         height: 10.0,
                       ),
                       Text(
-                        "Include all words",
+                        "Include all words".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedFilter == QuizWordFilter.none ? LightTheme.blue : LightTheme.textColorDimmer,
@@ -177,7 +177,7 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                   child: Column(
                     children: <Widget>[
                       Text(
-                        "Mastered",
+                        "Mastered".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedFilter == QuizWordFilter.mastered ? LightTheme.blue : LightTheme.textColorDim,
@@ -189,7 +189,7 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                         height: 10.0,
                       ),
                       Text(
-                        "Exclude mastered words",
+                        "Exclude mastered words".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: _selectedFilter == QuizWordFilter.mastered ? LightTheme.blue : LightTheme.textColorDimmer,

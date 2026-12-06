@@ -3,6 +3,7 @@ import "package:hifumi/abstractions/ui/themes.dart";
 import "package:hifumi/abstractions/ui/font_sizes.dart";
 import "package:hifumi/widgets/archipelago/island_container.dart";
 import "package:font_awesome_flutter/font_awesome_flutter.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 enum SecondButtonType { restart, clearDeck }
 
@@ -50,7 +51,7 @@ class QuizEndCard extends StatelessWidget {
                 ),
               ),
             ),
-            const Align(
+            Align(
               alignment: Alignment(
                 .0,
                 -.9,
@@ -72,18 +73,25 @@ class QuizEndCard extends StatelessWidget {
                     alignment: const Alignment(.0, -.3),
                     child: TextButton.icon(
                       style: ButtonStyle(
-                        padding: WidgetStateProperty.all(EdgeInsets.symmetric(horizontal: 10.0, vertical: 3.0)),
+                        padding: WidgetStateProperty.all(
+                          EdgeInsets.symmetric(horizontal: 10.0, vertical: 3.0),
+                        ),
                       ),
                       icon: Icon(
-                        (secondButtonType == SecondButtonType.restart) ? Icons.play_circle : Icons.delete,
+                        (secondButtonType == SecondButtonType.restart)
+                            ? Icons.play_circle
+                            : Icons.delete,
                         color: LightTheme.textColorDimmer,
                         size: 17.0,
                       ),
                       label: Padding(
                         padding: const EdgeInsets.only(left: .0),
                         child: Text(
-                          (secondButtonType == SecondButtonType.restart) ? "REPLAY QUIZ" : "CLEAR DECK",
-                          style: const TextStyle(
+                          ((secondButtonType == SecondButtonType.restart)
+                                  ? "REPLAY QUIZ"
+                                  : "CLEAR DECK")
+                              .tr(context),
+                          style: TextStyle(
                             color: LightTheme.textColorDimmer,
                             fontWeight: FontWeight.bold,
                             fontSize: FontSizes.small,
@@ -98,20 +106,24 @@ class QuizEndCard extends StatelessWidget {
                   )
                 : Container(),
             Align(
-              alignment: (displaySecondButton) ? const Alignment(.0, .2) : Alignment.center,
+              alignment: (displaySecondButton)
+                  ? const Alignment(.0, .2)
+                  : Alignment.center,
               child: TextButton.icon(
                 style: ButtonStyle(
-                  padding: WidgetStateProperty.all(EdgeInsets.symmetric(horizontal: 10.0, vertical: 3.0)),
+                  padding: WidgetStateProperty.all(
+                    EdgeInsets.symmetric(horizontal: 10.0, vertical: 3.0),
+                  ),
                 ),
                 icon: const FaIcon(
                   FontAwesomeIcons.houseChimney,
                   color: LightTheme.textColorDimmer,
                   size: 15.0,
                 ),
-                label: const Padding(
-                  padding: EdgeInsets.only(left: 2.5, right: 4.0),
+                label: Padding(
+                  padding: const EdgeInsets.only(left: 2.5, right: 4.0),
                   child: Text(
-                    "MAIN MENU",
+                    "MAIN MENU".tr(context),
                     style: TextStyle(
                       color: LightTheme.textColorDimmer,
                       fontWeight: FontWeight.bold,

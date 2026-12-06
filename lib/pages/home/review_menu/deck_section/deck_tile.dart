@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hifumi/abstractions/abstractions_barrel.dart';
 import "package:hifumi/widgets/archipelago/archipelago_barrel.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// Tile used to select a deck. Includes a reset button that requires double-tap confirmation.
 class DeckTile extends StatelessWidget {
@@ -44,7 +45,7 @@ class DeckTile extends StatelessWidget {
               height: 50.0,
             ),
             Text(
-              deck.display,
+              deck.display.tr(context),
               style: TextStyle(
                 fontSize: FontSizes.big,
                 fontFamily: "NotoEmoji",
@@ -88,7 +89,7 @@ class DeckTile extends StatelessWidget {
                   ///
                   /// In the end plain text works just fine.
                   child: Text(
-                    "CLEAR",
+                    "CLEAR".tr(context),
                     style: TextStyle(
                       color: isSelected ? LightTheme.blue : LightTheme.red,
                       fontWeight: FontWeight.bold,
@@ -116,7 +117,7 @@ class DeckTile extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: "Sure ?",
+                          text: "Sure ?".tr(context),
                           style: TextStyle(
                             fontSize: FontSizes.nitpick,
                             fontWeight: FontWeight.bold,

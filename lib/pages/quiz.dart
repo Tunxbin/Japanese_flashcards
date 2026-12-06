@@ -94,7 +94,7 @@ class _QuizPageState extends State<QuizPage> {
             // In that case we pop back out of the quiz
             Navigator.of(context).pop();
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackToast.bar(text: "You've mastered all the words in your selection. Check the filter you set !"),
+              SnackToast.bar(text: "You've mastered all the words in your selection. Check the filter you set !".tr(context)),
             );
           });
         }

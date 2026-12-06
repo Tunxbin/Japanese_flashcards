@@ -4,7 +4,7 @@ CJK font files used in the app are quite large.
 This script removes unnecessary characters to reduce bundled file size.
 """
 
-import yaml
+import json
 from fontTools import subset
 from fontTools.subset import Subsetter
 
@@ -14,8 +14,11 @@ from fontTools.subset import Subsetter
 # ---------------------------------------------------------------------------- #
 
 # Load the dataset
-with open("assets/dataset/minna-no-ds.yaml", "r", encoding="utf-8") as f:
-    ds = yaml.load(f, Loader=yaml.FullLoader)
+with open("assets/anki/minna-no-ds.json", "r", encoding="utf-8") as f:
+    ds = json.load(f)
+
+with open("assets/anki/grammar.json", "r", encoding="utf-8") as f:
+    grammar_ds = json.load(f)
 
 
 # Extract the keys for all available lessons
@@ -42,16 +45,18 @@ for entry in words:
     # Add characters from 'kana'
     unique_characters.update(entry["kana"])
 
-    # Add characters from 'romaji'
-    unique_characters.update(entry["romaji"])
+    for field in ("romaji", "hanViet"):
+        if entry.get(field):
+            unique_characters.update(entry[field])
 
-    # Add characters from 'en' if applicable
-    if entry["meaning"]["en"] is not None:
-        unique_characters.update(entry["meaning"]["en"])
+    for meaning in entry["meaning"].values():
+        unique_characters.update(meaning)
 
-    # Add characters from 'fr' if applicable
-    if entry["meaning"]["fr"] is not None:
-        unique_characters.update(entry["meaning"]["fr"])
+for entry in grammar_ds["entries"]:
+    for field in ("pattern", "category", "examples"):
+        unique_characters.update(
+            character for character in entry[field] if character.isprintable()
+        )
 
 
 # Sorted list is nicer to look at

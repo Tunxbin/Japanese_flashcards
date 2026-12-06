@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/widgets/archipelago/archipelago_barrel.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// I'm not sure it is obvious what reviews are supposed to be.
 /// This sections should clear things up. To be displayed in the review quick settings.
@@ -29,7 +30,7 @@ class _ReviewWhatIsThisState extends State<ReviewWhatIsThis> {
             Row(
               children: <Widget>[
                 Text(
-                  "What is this ?",
+                  "What is this ?".tr(context),
                   style: TextStyle(
                     color: LightTheme.textColor,
                     fontSize: FontSizes.medium,
@@ -69,43 +70,43 @@ class _ReviewWhatIsThisState extends State<ReviewWhatIsThis> {
                     fontFamilyFallback: ["Varela Round"],
                   ),
                   children: <InlineSpan>[
-                    const TextSpan(
-                      text: "Reviews",
+                    TextSpan(
+                      text: "Reviews".tr(context),
                       style: TextStyle(fontWeight: FontWeight.bold, color: LightTheme.blue),
                     ),
-                    const TextSpan(
-                      text: " function like regular quizzes, but use words from decks (namely ",
+                    TextSpan(
+                      text: " function like regular quizzes, but use words from decks (namely ".tr(context),
                     ),
                     TextSpan(
-                      text: Deck.one.display,
+                      text: Deck.one.display.tr(context),
                       style: TextStyle(
                         fontWeight: FontWeight.normal,
                         color: LightTheme.textColorDim,
                       ),
                     ),
-                    const TextSpan(
-                      text: ", ",
+                    TextSpan(
+                      text: ", ".tr(context),
                     ),
                     TextSpan(
-                      text: Deck.two.display,
+                      text: Deck.two.display.tr(context),
                       style: TextStyle(
                         fontWeight: FontWeight.normal,
                         color: LightTheme.textColorDim,
                       ),
                     ),
-                    const TextSpan(
-                      text: " and ",
+                    TextSpan(
+                      text: " and ".tr(context),
                     ),
                     TextSpan(
-                      text: Deck.three.display,
+                      text: Deck.three.display.tr(context),
                       style: TextStyle(
                         fontWeight: FontWeight.normal,
                         color: LightTheme.textColorDim,
                       ),
                     ),
-                    const TextSpan(
+                    TextSpan(
                       text:
-                          ") instead of lessons. You can add words to these during a quiz, or select some individually in each lesson's contents page.",
+                          ") instead of lessons. You can add words to these during a quiz, or select some individually in each lesson's contents page.".tr(context),
                     ),
                   ],
                 ),

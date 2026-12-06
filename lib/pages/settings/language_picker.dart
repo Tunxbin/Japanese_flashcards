@@ -45,7 +45,8 @@ class _LanguagePickerState extends State<LanguagePicker> {
 
   @override
   Widget build(BuildContext context) {
-    final bool landscape = getOrientation(context) == ScreenOrientation.landscape;
+    final bool landscape =
+        getOrientation(context) == ScreenOrientation.landscape;
 
     return Scaffold(
       backgroundColor: LightTheme.base,
@@ -58,14 +59,19 @@ class _LanguagePickerState extends State<LanguagePicker> {
                 return FittedBox(
                   fit: BoxFit.scaleDown,
                   child: SizedBox(
-                    height: getPickersShrink(context) ? 500.0 : constraints.maxHeight,
+                    height: getPickersShrink(context)
+                        ? 500.0
+                        : constraints.maxHeight,
                     width: constraints.maxWidth,
                     child: Column(
                       children: <Widget>[
                         const Spacer(flex: 1),
                         SizedBox(
                           width: 300.0,
-                          child: _Demonstrator(exampleWord: _exampleWord, selectedLanguage: _selectedLanguage),
+                          child: _Demonstrator(
+                            exampleWord: _exampleWord,
+                            selectedLanguage: _selectedLanguage,
+                          ),
                         ),
                         const Spacer(flex: 1),
                         const _TitleAndDescription(),
@@ -76,7 +82,12 @@ class _LanguagePickerState extends State<LanguagePicker> {
                             backgroundColor: LightTheme.base,
                             borderColor: LightTheme.baseAccent,
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
+                              padding: const EdgeInsets.fromLTRB(
+                                20.0,
+                                10.0,
+                                20.0,
+                                10.0,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -85,9 +96,11 @@ class _LanguagePickerState extends State<LanguagePicker> {
                                     child: SingleChildScrollView(
                                       child: Column(
                                         children: <Widget>[
-                                          for (DSLanguage lang in _languages) ...[
+                                          for (DSLanguage lang
+                                              in _languages) ...[
                                             _LanguageTile(
-                                              isSelected: _selectedLanguage == lang,
+                                              isSelected:
+                                                  _selectedLanguage == lang,
                                               language: lang,
                                               onTap: () => setState(
                                                 () => _selectedLanguage = lang,
@@ -114,10 +127,12 @@ class _LanguagePickerState extends State<LanguagePicker> {
                           },
                           child: Center(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 5.0),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 5.0,
+                              ),
                               child: Text(
-                                widget.buttonText,
-                                style: const TextStyle(
+                                widget.buttonText.tr(context),
+                                style: TextStyle(
                                   fontSize: FontSizes.huge,
                                   fontWeight: FontWeight.bold,
                                   color: LightTheme.base,
@@ -147,14 +162,14 @@ class _TitleAndDescription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
         Align(
           alignment: Alignment.center,
           child: Text(
-            "Language selection",
+            "Language selection".tr(context),
             style: TextStyle(
               color: LightTheme.textColorDim,
               fontSize: FontSizes.huge,
@@ -164,7 +179,7 @@ class _TitleAndDescription extends StatelessWidget {
         ),
         SizedBox(height: 15.0),
         Text(
-          "Select a display language for flashcards.",
+          "Select a display language for flashcards.".tr(context),
           textAlign: TextAlign.center,
           style: TextStyle(
             color: LightTheme.textColor,
@@ -173,7 +188,7 @@ class _TitleAndDescription extends StatelessWidget {
         ),
         SizedBox(height: 1.0),
         Text(
-          "This will not affect the rest of the app.",
+          "This will not affect the rest of the app.".tr(context),
           textAlign: TextAlign.center,
           style: TextStyle(
             color: LightTheme.textColor,
@@ -220,7 +235,7 @@ class _Demonstrator extends StatelessWidget {
               child: Transform.scale(
                 scale: .8,
                 child: CardElement(
-                  title: "Meaning",
+                  title: "Meaning".tr(context),
                   text: this.exampleWord.meaning[this.selectedLanguage]!,
                   textColor: LightTheme.textColor,
                 ),
@@ -251,12 +266,18 @@ class _LanguageTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: _LANGUAGE_TILE_VERTICAL_PADDING),
+      padding: const EdgeInsets.symmetric(
+        vertical: _LANGUAGE_TILE_VERTICAL_PADDING,
+      ),
       child: IslandButton(
         smartExpand: true,
         onTap: this.onTap,
-        backgroundColor: this.isSelected ? LightTheme.blueLighter : LightTheme.base,
-        borderColor: this.isSelected ? LightTheme.blueLight : LightTheme.baseAccent,
+        backgroundColor: this.isSelected
+            ? LightTheme.blueLighter
+            : LightTheme.base,
+        borderColor: this.isSelected
+            ? LightTheme.blueLight
+            : LightTheme.baseAccent,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           child: Row(
@@ -269,7 +290,9 @@ class _LanguageTile extends StatelessWidget {
                 style: TextStyle(
                   fontSize: FontSizes.huge,
                   fontWeight: FontWeight.bold,
-                  color: this.isSelected ? LightTheme.blue : LightTheme.textColorDimmer,
+                  color: this.isSelected
+                      ? LightTheme.blue
+                      : LightTheme.textColorDimmer,
                 ),
               ),
             ],

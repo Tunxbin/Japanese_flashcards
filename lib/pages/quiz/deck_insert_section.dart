@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/services/sp_interface.dart";
+import "package:hifumi/services/app_localizations.dart";
 import "package:hifumi/widgets/archipelago/island_container.dart";
 import "package:hifumi/pages/home/review_menu/deck_section/deck_selector.dart";
 
@@ -23,8 +24,8 @@ class DeckInsertSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
-              "Deck",
+            Text(
+              "Deck".tr(context),
               style: TextStyle(
                 color: LightTheme.textColor,
                 fontSize: FontSizes.medium,
@@ -34,9 +35,9 @@ class DeckInsertSection extends StatelessWidget {
             const SizedBox(
               height: 10.0,
             ),
-            const Text.rich(
+            Text.rich(
               TextSpan(
-                text: "Select a deck to add words to.",
+                text: "Select a deck to add words to.".tr(context),
                 style: TextStyle(color: LightTheme.textColor),
               ),
             ),

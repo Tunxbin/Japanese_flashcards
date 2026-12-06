@@ -37,7 +37,8 @@ class _CorrectSidePickerState extends State<CorrectSidePicker> {
 
   @override
   Widget build(BuildContext context) {
-    final bool landscape = getOrientation(context) == ScreenOrientation.landscape;
+    final bool landscape =
+        getOrientation(context) == ScreenOrientation.landscape;
 
     return Scaffold(
       backgroundColor: LightTheme.base,
@@ -50,7 +51,9 @@ class _CorrectSidePickerState extends State<CorrectSidePicker> {
                 return FittedBox(
                   fit: BoxFit.scaleDown,
                   child: SizedBox(
-                    height: getPickersShrink(context) ? 500.0 : constraints.maxHeight,
+                    height: getPickersShrink(context)
+                        ? 500.0
+                        : constraints.maxHeight,
                     width: constraints.maxWidth,
                     child: Column(
                       children: <Widget>[
@@ -63,12 +66,18 @@ class _CorrectSidePickerState extends State<CorrectSidePicker> {
                         const _TitleAndDescription(),
                         const SizedBox(height: 30.0),
                         SizedBox(
-                          height: 152.0 + 2 * _CORRECT_SIDE_TILE_VERTICAL_PADDING,
+                          height:
+                              152.0 + 2 * _CORRECT_SIDE_TILE_VERTICAL_PADDING,
                           child: FlatIslandContainer(
                             backgroundColor: LightTheme.base,
                             borderColor: LightTheme.baseAccent,
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
+                              padding: const EdgeInsets.fromLTRB(
+                                20.0,
+                                10.0,
+                                20.0,
+                                10.0,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -104,11 +113,11 @@ class _CorrectSidePickerState extends State<CorrectSidePicker> {
                             widget.st.writeCorrectSide(_selectedSide);
                             widget.onDone.call();
                           },
-                          child: const Center(
+                          child: Center(
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 5.0),
                               child: Text(
-                                "Done",
+                                "Done".tr(context),
                                 style: TextStyle(
                                   fontSize: FontSizes.huge,
                                   fontWeight: FontWeight.bold,
@@ -139,11 +148,11 @@ class _TitleAndDescription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: <Widget>[
         Text(
-          "Side selection",
+          "Side selection".tr(context),
           style: TextStyle(
             color: LightTheme.textColorDim,
             fontSize: FontSizes.huge,
@@ -152,7 +161,8 @@ class _TitleAndDescription extends StatelessWidget {
         ),
         SizedBox(height: 15.0),
         Text(
-          "Select the side to mark flashcards as correct. This is where you should send the card when you know the word.",
+          "Select the side to mark flashcards as correct. This is where you should send the card when you know the word."
+              .tr(context),
           textAlign: TextAlign.center,
           style: TextStyle(
             color: LightTheme.textColor,
@@ -187,20 +197,33 @@ class _Demonstrator extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     Text(
-                      "Left swipe",
-                      style: TextStyle(fontSize: 15.0, color: LightTheme.textColor.withValues(alpha: .5)),
+                      "Left swipe".tr(context),
+                      style: TextStyle(
+                        fontSize: 15.0,
+                        color: LightTheme.textColor.withValues(alpha: .5),
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 4.0),
                     Container(
-                      padding: const EdgeInsets.symmetric(vertical: 3.0, horizontal: 6.0),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 3.0,
+                        horizontal: 6.0,
+                      ),
                       decoration: BoxDecoration(
-                        color: selectedSide == CorrectSide.l ? LightTheme.green : LightTheme.red,
-                        borderRadius: const BorderRadius.all(Radius.circular(5.0)),
+                        color: selectedSide == CorrectSide.l
+                            ? LightTheme.green
+                            : LightTheme.red,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(5.0),
+                        ),
                       ),
                       child: Text(
-                        selectedSide == CorrectSide.l ? "Correct" : "Incorrect",
-                        style: const TextStyle(
+                        (selectedSide == CorrectSide.l
+                                ? "Correct"
+                                : "Incorrect")
+                            .tr(context),
+                        style: TextStyle(
                           color: LightTheme.base,
                           fontWeight: FontWeight.bold,
                           fontSize: FontSizes.medium,
@@ -220,20 +243,33 @@ class _Demonstrator extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     Text(
-                      "Right swipe",
-                      style: TextStyle(fontSize: 15.0, color: LightTheme.textColor.withValues(alpha: .5)),
+                      "Right swipe".tr(context),
+                      style: TextStyle(
+                        fontSize: 15.0,
+                        color: LightTheme.textColor.withValues(alpha: .5),
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 4.0),
                     Container(
-                      padding: const EdgeInsets.symmetric(vertical: 3.0, horizontal: 6.0),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 3.0,
+                        horizontal: 6.0,
+                      ),
                       decoration: BoxDecoration(
-                        color: selectedSide == CorrectSide.r ? LightTheme.green : LightTheme.red,
-                        borderRadius: const BorderRadius.all(Radius.circular(5.0)),
+                        color: selectedSide == CorrectSide.r
+                            ? LightTheme.green
+                            : LightTheme.red,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(5.0),
+                        ),
                       ),
                       child: Text(
-                        selectedSide == CorrectSide.r ? "Correct" : "Incorrect",
-                        style: const TextStyle(
+                        (selectedSide == CorrectSide.r
+                                ? "Correct"
+                                : "Incorrect")
+                            .tr(context),
+                        style: TextStyle(
                           color: LightTheme.base,
                           fontWeight: FontWeight.bold,
                           fontSize: FontSizes.medium,
@@ -269,12 +305,18 @@ class _CorrectSideTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: _CORRECT_SIDE_TILE_VERTICAL_PADDING),
+      padding: const EdgeInsets.symmetric(
+        vertical: _CORRECT_SIDE_TILE_VERTICAL_PADDING,
+      ),
       child: IslandButton(
         smartExpand: true,
         onTap: this.onTap,
-        backgroundColor: this.isSelected ? LightTheme.blueLighter : LightTheme.base,
-        borderColor: this.isSelected ? LightTheme.blueLight : LightTheme.baseAccent,
+        backgroundColor: this.isSelected
+            ? LightTheme.blueLighter
+            : LightTheme.base,
+        borderColor: this.isSelected
+            ? LightTheme.blueLight
+            : LightTheme.baseAccent,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           child: Row(
@@ -283,11 +325,13 @@ class _CorrectSideTile extends StatelessWidget {
                 height: 50.0,
               ),
               Text(
-                this.side.display,
+                this.side.display.tr(context),
                 style: TextStyle(
                   fontSize: FontSizes.huge,
                   fontWeight: FontWeight.bold,
-                  color: this.isSelected ? LightTheme.blue : LightTheme.textColorDimmer,
+                  color: this.isSelected
+                      ? LightTheme.blue
+                      : LightTheme.textColorDimmer,
                 ),
               ),
             ],

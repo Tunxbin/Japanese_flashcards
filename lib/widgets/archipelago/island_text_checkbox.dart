@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:hifumi/widgets/archipelago/archipelago_barrel.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// If you were foreseeing an overengineered solution to a simple problem as you caught sight of the word [mixin], you would be very correct.
 /// Thankfully, I care to explain so you (I) don't get lost.
@@ -63,7 +64,7 @@ class IslandTextCheckbox<T extends IslandTextCheckboxState> extends StatelessWid
           alignment: Alignment.center,
           children: <Widget>[
             Text(
-              checkState.text,
+              checkState.text.tr(context),
               style: TextStyle(
                 fontSize: compact ? FontSizes.base : FontSizes.big,
                 fontWeight: FontWeight.bold,
@@ -73,7 +74,7 @@ class IslandTextCheckbox<T extends IslandTextCheckboxState> extends StatelessWid
             Opacity(
               opacity: .0,
               child: Text(
-                variantWithLongestText.text,
+                variantWithLongestText.text.tr(context),
                 style: TextStyle(
                   fontSize: compact ? FontSizes.base : FontSizes.big,
                   fontWeight: FontWeight.bold,

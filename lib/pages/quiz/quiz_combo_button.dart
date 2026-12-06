@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/services/responsive_breakpoints.dart";
+import "package:hifumi/services/app_localizations.dart";
 import "package:chiclet/chiclet.dart";
 
 enum ComboButtonConfig {
@@ -100,12 +101,12 @@ class QuizComboButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool compact = getComboButtonCompactMode(context);
 
-    const String textLeft = "Jisho";
+    final String textLeft = "Jisho".tr(context);
     final textRight = (compact)
-        ? "Deck"
+        ? "Deck".tr(context)
         : (rightEnabled)
-        ? "Add to deck"
-        : "Remove from deck";
+        ? "Add to deck".tr(context)
+        : "Remove from deck".tr(context);
 
     return FractionallySizedBox(
       widthFactor: .91,
@@ -122,7 +123,7 @@ class QuizComboButton extends StatelessWidget {
                 foregroundColor: LightTheme.base,
                 buttonColor: LightTheme.forestGreen,
                 onPressed: () => this.onPrimaryLeft.call(),
-                child: const Text(
+                child: Text(
                   textLeft,
                   style: TextStyle(
                     fontSize: FontSizes.huge,
@@ -171,7 +172,7 @@ class QuizComboButton extends StatelessWidget {
                     onPressed: () => this.onSecondaryRight.call(),
                     padding: EdgeInsets.only(right: 3.5),
                     child: Text(
-                      this.selectedDeck.display,
+                      this.selectedDeck.display.tr(context),
                       style: const TextStyle(
                         fontSize: FontSizes.huge,
                         fontWeight: FontWeight.normal,

@@ -4,18 +4,29 @@ import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/pages/settings.dart";
 import "package:flutter_settings_ui/flutter_settings_ui.dart";
 import "package:url_launcher/url_launcher.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 final Uri _shots = Uri.parse("https://github.com/ninest/Shots");
 final Uri _duolingo = Uri.parse("https://www.duolingo.com");
-final Uri _3A = Uri.parse("https://www.3anet.co.jp/en/");
-final Uri _denisowski = Uri.parse("http://www.denisowski.org/Japanese/Japanese.html");
 final Uri _valera = Uri.parse("https://fonts.google.com/specimen/Varela+Round");
-final Uri _notoSansDisplay = Uri.parse("https://fonts.google.com/noto/specimen/Noto+Sans+Display");
-final Uri _notoSansJP = Uri.parse("https://fonts.google.com/noto/specimen/Noto+Sans+JP");
-final Uri _notoSerifJP = Uri.parse("https://fonts.google.com/noto/specimen/Noto+Serif+JP");
-final Uri _newTegomin = Uri.parse("https://fonts.google.com/specimen/New+Tegomin");
-final Uri _notoEmoji = Uri.parse("https://fonts.google.com/noto/specimen/Noto+Emoji");
-final Uri _minnaNoFlashcards = Uri.parse("https://play.google.com/store/apps/details?id=com.factory201.minnanoflashcards");
+final Uri _notoSansDisplay = Uri.parse(
+  "https://fonts.google.com/noto/specimen/Noto+Sans+Display",
+);
+final Uri _notoSansJP = Uri.parse(
+  "https://fonts.google.com/noto/specimen/Noto+Sans+JP",
+);
+final Uri _notoSerifJP = Uri.parse(
+  "https://fonts.google.com/noto/specimen/Noto+Serif+JP",
+);
+final Uri _newTegomin = Uri.parse(
+  "https://fonts.google.com/specimen/New+Tegomin",
+);
+final Uri _notoEmoji = Uri.parse(
+  "https://fonts.google.com/noto/specimen/Noto+Emoji",
+);
+final Uri _minnaNoFlashcards = Uri.parse(
+  "https://play.google.com/store/apps/details?id=com.factory201.minnanoflashcards",
+);
 // I know `Minna No Flashcards` has been pulled from the play store, but I can't find any other relevant link, so I'll leave it like this
 
 class Credits extends StatelessWidget {
@@ -27,14 +38,12 @@ class Credits extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Credits",
-        ),
+        title: Text("Credits".tr(context)),
       ),
       body: SettingsList(
         platform: DevicePlatform.android,
-        lightTheme: themeData,
-        darkTheme: themeData,
+        lightTheme: buildSettingsThemeData(),
+        darkTheme: buildSettingsThemeData(),
         sections: [
           const SettingsSection(
             tiles: [
@@ -45,18 +54,24 @@ class Credits extends StatelessWidget {
           ),
           SettingsSection(
             title: Text(
-              'Design',
-              style: cmonApplyTheFontPlease.copyWith(color: LightTheme.blue, fontWeight: FontWeight.bold),
+              'Design'.tr(context),
+              style: cmonApplyTheFontPlease.copyWith(
+                color: LightTheme.blue,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             tiles: <SettingsTile>[
               SettingsTile.navigation(
                 leading: const _CardsIcon(),
-                title: const Text("Flashcards", style: cmonApplyTheFontPlease),
-                value: const Text.rich(
+                title: Text(
+                  "Flashcards".tr(context),
+                  style: cmonApplyTheFontPlease,
+                ),
+                value: Text.rich(
                   TextSpan(
                     children: <InlineSpan>[
                       TextSpan(
-                        text: "Design inspired by ",
+                        text: "Design inspired by ".tr(context),
                       ),
                       TextSpan(
                         text: "ninest / Shots",
@@ -74,12 +89,15 @@ class Credits extends StatelessWidget {
               ),
               SettingsTile.navigation(
                 leading: const Icon(Icons.color_lens),
-                title: const Text("Color palette", style: cmonApplyTheFontPlease),
-                value: const Text.rich(
+                title: Text(
+                  "Color palette".tr(context),
+                  style: cmonApplyTheFontPlease,
+                ),
+                value: Text.rich(
                   TextSpan(
                     children: <InlineSpan>[
                       TextSpan(
-                        text: "Primarily drawn from ",
+                        text: "Primarily drawn from ".tr(context),
                       ),
                       TextSpan(
                         text: "Duolingo",
@@ -98,12 +116,15 @@ class Credits extends StatelessWidget {
               ),
               SettingsTile.navigation(
                 leading: const Icon(Icons.design_services),
-                title: const Text("Design language", style: cmonApplyTheFontPlease),
-                value: const Text.rich(
+                title: Text(
+                  "Design language".tr(context),
+                  style: cmonApplyTheFontPlease,
+                ),
+                value: Text.rich(
                   TextSpan(
                     children: <InlineSpan>[
                       TextSpan(
-                        text: "Influenced by ",
+                        text: "Influenced by ".tr(context),
                       ),
                       TextSpan(
                         text: "Duolingo",
@@ -123,74 +144,40 @@ class Credits extends StatelessWidget {
           ),
           SettingsSection(
             title: Text(
-              'Data',
-              style: cmonApplyTheFontPlease.copyWith(color: LightTheme.blue, fontWeight: FontWeight.bold),
-            ),
-            tiles: <SettingsTile>[
-              SettingsTile.navigation(
-                leading: const Icon(Icons.text_fields_rounded),
-                title: const Text("Lexicon", style: cmonApplyTheFontPlease),
-                value: const Text.rich(
-                  TextSpan(
-                    children: <InlineSpan>[
-                      TextSpan(
-                        text: "Words and translations from ",
-                      ),
-                      TextSpan(
-                        text: "みんなの日本語 Ⅰ & Ⅱ",
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: "　© 3A Corporation",
-                      ),
-                    ],
-                  ),
-                  style: cmonApplyTheFontPlease,
-                ),
-                onPressed: (context) async {
-                  if (await canLaunchUrl(_3A)) {
-                    await launchUrl(_3A);
-                  }
-                },
+              'Data'.tr(context),
+              style: cmonApplyTheFontPlease.copyWith(
+                color: LightTheme.blue,
+                fontWeight: FontWeight.bold,
               ),
-              SettingsTile.navigation(
-                leading: const Icon(Icons.data_array),
-                title: const Text("Source", style: cmonApplyTheFontPlease),
-                value: const Text.rich(
-                  TextSpan(
-                    children: <InlineSpan>[
-                      TextSpan(
-                        text: "Expanding on ",
-                      ),
-                      TextSpan(
-                        text: "Paul Denisowski",
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: "'s English みんなの日本語 vocabulary list",
-                      ),
-                    ],
+            ),
+            tiles: <AbstractSettingsTile>[
+              CustomSettingsTile(
+                child: ListTile(
+                  leading: const Icon(Icons.text_fields_rounded),
+                  title: Text(
+                    "Lexicon".tr(context),
+                    style: cmonApplyTheFontPlease,
                   ),
-                  style: cmonApplyTheFontPlease,
+                  subtitle: const Text(
+                    "Vocabulary and meanings from the Anki deck provided for this build.",
+                  ),
                 ),
-                onPressed: (context) async {
-                  if (await canLaunchUrl(_denisowski)) {
-                    await launchUrl(_denisowski);
-                  }
-                },
               ),
             ],
           ),
           SettingsSection(
             title: Text(
-              'Fonts',
-              style: cmonApplyTheFontPlease.copyWith(color: LightTheme.blue, fontWeight: FontWeight.bold),
+              'Fonts'.tr(context),
+              style: cmonApplyTheFontPlease.copyWith(
+                color: LightTheme.blue,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             tiles: <SettingsTile>[
               SettingsTile.navigation(
                 leading: Padding(
                   padding: EdgeInsets.only(left: .5, bottom: 4.0),
-                  child: const SizedBox(
+                  child: SizedBox(
                     height: 23.5,
                     width: 23.5,
                     child: Text(
@@ -203,7 +190,10 @@ class Credits extends StatelessWidget {
                     ),
                   ),
                 ),
-                title: const Text("Valera Round", style: cmonApplyTheFontPlease),
+                title: const Text(
+                  "Valera Round",
+                  style: cmonApplyTheFontPlease,
+                ),
                 onPressed: (context) async {
                   if (await canLaunchUrl(_valera)) {
                     await launchUrl(_valera);
@@ -213,7 +203,7 @@ class Credits extends StatelessWidget {
               SettingsTile.navigation(
                 leading: Padding(
                   padding: EdgeInsets.only(left: .5, bottom: 4.0),
-                  child: const SizedBox(
+                  child: SizedBox(
                     height: 23.5,
                     width: 23.0,
                     child: Text(
@@ -226,7 +216,10 @@ class Credits extends StatelessWidget {
                     ),
                   ),
                 ),
-                title: const Text("Noto Sans Display", style: cmonApplyTheFontPlease),
+                title: const Text(
+                  "Noto Sans Display",
+                  style: cmonApplyTheFontPlease,
+                ),
                 onPressed: (context) async {
                   if (await canLaunchUrl(_notoSansDisplay)) {
                     await launchUrl(_notoSansDisplay);
@@ -234,7 +227,7 @@ class Credits extends StatelessWidget {
                 },
               ),
               SettingsTile.navigation(
-                leading: const Text(
+                leading: Text(
                   "あ",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
@@ -254,7 +247,7 @@ class Credits extends StatelessWidget {
                 },
               ),
               SettingsTile.navigation(
-                leading: const Text(
+                leading: Text(
                   "あ",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
@@ -278,7 +271,7 @@ class Credits extends StatelessWidget {
                   scale: 1.15,
                   child: Transform.translate(
                     offset: Offset(.0, -1.2),
-                    child: const Text(
+                    child: Text(
                       "あ",
                       style: TextStyle(
                         color: LightTheme.textColorDim,
@@ -299,7 +292,7 @@ class Credits extends StatelessWidget {
                 },
               ),
               SettingsTile.navigation(
-                leading: const SizedBox(
+                leading: SizedBox(
                   height: 23.5,
                   width: 23.5,
                   child: Text(
@@ -322,25 +315,31 @@ class Credits extends StatelessWidget {
           ),
           SettingsSection(
             title: Text(
-              'Other',
-              style: cmonApplyTheFontPlease.copyWith(color: LightTheme.blue, fontWeight: FontWeight.bold),
+              'Other'.tr(context),
+              style: cmonApplyTheFontPlease.copyWith(
+                color: LightTheme.blue,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             tiles: <AbstractSettingsTile>[
               SettingsTile.navigation(
                 leading: const Icon(Icons.light_rounded),
-                title: const Text("Concept", style: cmonApplyTheFontPlease),
-                value: const Text.rich(
+                title: Text(
+                  "Concept".tr(context),
+                  style: cmonApplyTheFontPlease,
+                ),
+                value: Text.rich(
                   TextSpan(
                     children: <InlineSpan>[
                       TextSpan(
-                        text: "Adapted from ",
+                        text: "Adapted from ".tr(context),
                       ),
                       TextSpan(
                         text: "Minna No Flashcards",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                       TextSpan(
-                        text: " by 201 Factory",
+                        text: " by 201 Factory".tr(context),
                       ),
                     ],
                   ),
@@ -390,14 +389,19 @@ class _KudosState extends State<_Kudos> {
           opacity: _dispAltText ? .0 : 1.0,
           child: Text(
             text,
-            style: cmonApplyTheFontPlease.copyWith(color: LightTheme.textColorDimmer),
+            style: cmonApplyTheFontPlease.copyWith(
+              color: LightTheme.textColorDimmer,
+            ),
           ),
         ),
         Opacity(
           opacity: !_dispAltText ? .0 : 1.0,
           child: const Text(
             altText,
-            style: TextStyle(fontFamily: "NotoSansDisplay", color: LightTheme.textColorDimmer),
+            style: TextStyle(
+              fontFamily: "NotoSansDisplay",
+              color: LightTheme.textColorDimmer,
+            ),
           ),
         ),
       ],
@@ -449,7 +453,7 @@ class _CardsIcon extends StatelessWidget {
                 width: 14.0,
                 height: 21.0,
                 decoration: BoxDecoration(
-                  color: themeData.leadingIconsColor,
+                  color: LightTheme.textColorDim,
                   borderRadius: BorderRadius.circular(4.0),
                 ),
               ),
@@ -463,9 +467,9 @@ class _CardsIcon extends StatelessWidget {
                 width: 14.0 + 1.3,
                 height: 21.0 + 1.3,
                 decoration: BoxDecoration(
-                  color: themeData.leadingIconsColor,
+                  color: LightTheme.textColorDim,
                   borderRadius: BorderRadius.circular(4.0),
-                  border: const Border(
+                  border: Border(
                     right: BorderSide(
                       color: LightTheme.base,
                       width: 1.3,

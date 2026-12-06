@@ -27,7 +27,7 @@ class SnackToast {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               color: LightTheme.base,
               fontFamily: "NotoEmoji",
               fontFamilyFallback: ["Varela Round"],

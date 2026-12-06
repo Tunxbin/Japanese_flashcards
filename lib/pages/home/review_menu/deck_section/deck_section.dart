@@ -3,6 +3,7 @@ import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/services/sp_interface.dart";
 import "package:hifumi/widgets/archipelago/island_container.dart";
 import "package:hifumi/pages/home/review_menu/deck_section/deck_selector.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// Quick settings section to select what deck one wants to use for the next review.
 class DeckSection extends StatelessWidget {
@@ -23,8 +24,8 @@ class DeckSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
-              "Deck",
+            Text(
+              "Deck".tr(context),
               style: TextStyle(
                 color: LightTheme.textColor,
                 fontSize: FontSizes.medium,
@@ -34,18 +35,18 @@ class DeckSection extends StatelessWidget {
             const SizedBox(
               height: 10.0,
             ),
-            const Text.rich(
+            Text.rich(
               TextSpan(
-                text: "Deck to use for the review. Tap the ",
+                text: "Deck to use for the review. Tap the ".tr(context),
                 style: TextStyle(
                   color: LightTheme.textColor,
                 ),
                 children: <InlineSpan>[
                   TextSpan(
-                    text: "clear button",
+                    text: "clear button".tr(context),
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  TextSpan(text: " twice to clear all words from the corresponding deck."),
+                  TextSpan(text: " twice to clear all words from the corresponding deck.".tr(context)),
                 ],
               ),
             ),

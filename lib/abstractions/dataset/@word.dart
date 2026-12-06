@@ -3,7 +3,7 @@ import "package:hifumi/abstractions/dataset/ds_keyring.dart";
 import "package:hifumi/abstractions/dataset/@word_id.dart";
 import "package:hifumi/abstractions/dataset/@edition.dart";
 
-/// Raw word data from the YAML dataset, before conversion to [Word] class.
+/// Raw word data from the dataset, before conversion to [Word] class.
 typedef WordYAML = Map<String, dynamic>;
 
 /// Represents a single word entry from the dataset in a structured format, easier to work with than [WordYAML)].
@@ -13,6 +13,7 @@ class Word {
   late final String withKanji;
   late final String kana;
   late final String romaji;
+  late final String hanViet;
   late final Map<DSLanguage, String> meaning;
   late final bool hasKanji;
 
@@ -20,14 +21,23 @@ class Word {
     required WordYAML wordYAML,
     required List<DSLanguage> supportedLanguages,
   }) {
-    this.id = (wordYAML[DSKeyring.WORD_ID] as List<dynamic>).map((e) => e as int).toList();
-    this.edition = (wordYAML[DSKeyring.WORD_EDITION] as List<dynamic>).map((e) => Edition.fromCode((e as int))).toList();
+    this.id = (wordYAML[DSKeyring.WORD_ID] as List<dynamic>)
+        .map((e) => e as int)
+        .toList();
+    this.edition = (wordYAML[DSKeyring.WORD_EDITION] as List<dynamic>)
+        .map((e) => Edition.fromCode((e as int)))
+        .toList();
     // Defaults to the kana version
-    this.withKanji = wordYAML[DSKeyring.WORD_KANJI] ?? wordYAML[DSKeyring.WORD_KANA];
+    this.withKanji =
+        wordYAML[DSKeyring.WORD_KANJI] ?? wordYAML[DSKeyring.WORD_KANA];
     this.kana = wordYAML[DSKeyring.WORD_KANA];
-    this.romaji = wordYAML[DSKeyring.WORD_ROMAJI];
+    this.romaji = wordYAML[DSKeyring.WORD_ROMAJI] ?? "";
+    this.hanViet = wordYAML[DSKeyring.WORD_HAN_VIET] ?? "";
     // Map a meaning to each supported language. Retrieval of `[DSKeyring.WORD_MEANING][lang.name]` shouldn't fail because we (kinda) fetched [supportedLanguages] straight from the DS.
-    this.meaning = {for (DSLanguage lang in supportedLanguages) lang: wordYAML[DSKeyring.WORD_MEANING][lang.name] ?? "placeholder"};
+    this.meaning = {
+      for (DSLanguage lang in supportedLanguages)
+        lang: wordYAML[DSKeyring.WORD_MEANING][lang.name] ?? "placeholder",
+    };
     this.hasKanji = wordYAML[DSKeyring.WORD_KANJI] is String;
   }
 

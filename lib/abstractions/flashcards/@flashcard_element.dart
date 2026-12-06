@@ -5,7 +5,8 @@ enum FlashcardElementType with HippityHoppityANumberYouShallBe {
   kanji(1),
   kana(2),
   romaji(3),
-  meaning(4);
+  meaning(4),
+  hanViet(5);
 
   const FlashcardElementType(this.code);
 

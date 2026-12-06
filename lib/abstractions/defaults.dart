@@ -21,7 +21,7 @@ class Defaults {
   static const List<String>     DECK_CONTENTS               = [];
   static const List<String>     CARD_FRONT_ELEMENTS         = ["1", "2"];
   static const List<String>     CARD_BACK_ELEMENTS          = ["4"];
-  static const DSLanguage       LANGUAGE                    = DSLanguage.en;
+  static const DSLanguage       LANGUAGE                    = DSLanguage.vi;
   static const Edition          BOOK_ONE_EDITION            = Edition.second;
   static const Edition          BOOK_TWO_EDITION            = Edition.second;
   static const List<String>     SELECTED_LESSONS            = [];
@@ -36,6 +36,7 @@ class Defaults {
   static const bool             AUTOREMOVE                  = false;
   static const bool             PERFORMANCE_MODE            = false;
   static const bool             HIGH_CONTRAST_MODE          = false;
+  static const bool             DARK_MODE                   = false;
   static const int              WORD_SCORE                  = D.WORD_SCORE_MIN;
 
   // dart format on
@@ -84,9 +85,24 @@ class Defaults {
     Color.fromARGB(255, 196, 53, 53),
     Color.fromARGB(255, 45, 119, 112),
     Color.fromARGB(255, 150, 41, 88),
-    Color.fromARGB(255, 177, 187, 201), // « Arctic Gray With A Touch Of Blue » @colornames.org
-    Color.fromARGB(255, 125, 137, 53), // « Mossy Forest Tree Stump » @colornames.org
-    Color.fromARGB(255, 194, 148, 74), // « Tree Stump Rings Brown » @colornames.org
+    Color.fromARGB(
+      255,
+      177,
+      187,
+      201,
+    ), // « Arctic Gray With A Touch Of Blue » @colornames.org
+    Color.fromARGB(
+      255,
+      125,
+      137,
+      53,
+    ), // « Mossy Forest Tree Stump » @colornames.org
+    Color.fromARGB(
+      255,
+      194,
+      148,
+      74,
+    ), // « Tree Stump Rings Brown » @colornames.org
     Color.fromARGB(255, 143, 195, 88), // « Matcha » @colornames.org
     Color.fromARGB(255, 199, 174, 206),
   ];
@@ -97,7 +113,12 @@ class Defaults {
     Color.fromARGB(255, 117, 50, 231),
     Color.fromARGB(255, 45, 119, 112),
     Color.fromARGB(255, 150, 41, 88),
-    Color.fromARGB(255, 125, 137, 53), // « Mossy Forest Tree Stump » @colornames.org
+    Color.fromARGB(
+      255,
+      125,
+      137,
+      53,
+    ), // « Mossy Forest Tree Stump » @colornames.org
   ];
 
   /// List of orientations (angles) flashcards can (randomly) take when rendered.

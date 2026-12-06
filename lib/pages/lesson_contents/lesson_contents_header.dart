@@ -1,15 +1,18 @@
 import "package:flutter/material.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/widgets/overlays/sticky_header.dart";
+import "package:hifumi/services/app_localizations.dart";
 
 /// This one is a little underwhelming.
 class LessonContentsHeader extends StatelessWidget {
   final LessonNumber lesson;
+  final String? title;
   final Widget child;
 
   const LessonContentsHeader({
     Key? key,
     required this.lesson,
+    this.title,
     required this.child,
   }) : super(key: key);
 
@@ -31,7 +34,7 @@ class LessonContentsHeader extends StatelessWidget {
         ),
       ),
       title: Text(
-        "Lesson ${this.lesson}",
+        (this.title ?? "Lesson ${this.lesson}").tr(context),
         style: const TextStyle(
           fontSize: FontSizes.big,
           fontWeight: FontWeight.bold,

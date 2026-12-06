@@ -7,7 +7,8 @@ import "package:hifumi/widgets/seasoning/click_me.dart";
 /// I should probably be sleeping instead of writing silly comments.
 /// –anyway, why are `i` and `j` a good source of information ?
 
-const double WORD_TILE_HEIGHT = 100.0; // Not private because used in `lesson_contents.dart`
+const double WORD_TILE_HEIGHT =
+    100.0; // Not private because used in `lesson_contents.dart`
 const double _WORD_TILE_BORDER_RADIUS = 12.0;
 
 /// Tile widget displaying word information with interactive deck assignment buttons.
@@ -64,7 +65,7 @@ class _WordTileState extends State<WordTile> {
         children: <Widget>[
           Expanded(
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
                   left: BorderSide(color: LightTheme.baseAccent, width: 1.0),
                   top: BorderSide(color: LightTheme.baseAccent, width: 1.0),
@@ -91,7 +92,7 @@ class _WordTileState extends State<WordTile> {
                           (widget.word.hasKanji)
                               ? Text(
                                   widget.word.kana,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: LightTheme.textColorDimmer,
                                     fontSize: 10.0,
                                   ),
@@ -99,7 +100,7 @@ class _WordTileState extends State<WordTile> {
                               : Container(height: 6.0),
                           Text(
                             widget.word.withKanji,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: LightTheme.textColor,
                               fontSize: 16.0,
                             ),
@@ -122,7 +123,7 @@ class _WordTileState extends State<WordTile> {
                         scrollDirection: Axis.horizontal,
                         child: Text(
                           widget.word.meaning[widget.st.readLanguage()]!,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: FontSizes.small,
                             color: LightTheme.textColor,
                           ),
@@ -139,20 +140,20 @@ class _WordTileState extends State<WordTile> {
             children: <Widget>[
               Expanded(
                 child: Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: LightTheme.lightAccent,
                     border: Border(
                       left: BorderSide(color: LightTheme.baseAccent),
                       top: BorderSide(color: LightTheme.baseAccent),
                     ),
                   ),
-                  child: const RotatedBox(
+                  child: RotatedBox(
                     quarterTurns: 1,
                     child: Center(
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(8.0, 2.0, 8.0, 2.0),
                         child: Text(
-                          "Score",
+                          "Score".tr(context),
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: LightTheme.textColorDimmer,
@@ -166,7 +167,7 @@ class _WordTileState extends State<WordTile> {
               Container(
                 decoration: BoxDecoration(
                   color: scoreColor,
-                  border: const Border(
+                  border: Border(
                     bottom: BorderSide(color: LightTheme.baseAccent),
                     left: BorderSide(color: LightTheme.baseAccent),
                   ),
@@ -262,12 +263,54 @@ class _WordTileDeckButtonState extends State<_WordTileDeckButton> {
   @override
   Widget build(BuildContext context) {
     const Color borderColor = LightTheme.blueLight;
-    const Color backgroundColor = LightTheme.blueLighter;
+    final Color backgroundColor = LightTheme.blueLighter;
     const Color textColor = LightTheme.blue;
 
     // Matrices for color effects when the button is hovered
-    const List<double> identityMatrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
-    const List<double> darkenHoverMatrix = [1 + -.02, 0, 0, 0, 0, 0, 1 + -.02, 0, 0, 0, 0, 0, 1 + -.02, 0, 0, 0, 0, 0, 1, 0];
+    const List<double> identityMatrix = [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ];
+    const List<double> darkenHoverMatrix = [
+      1 + -.02,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1 + -.02,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1 + -.02,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ];
 
     return ClickMePrettyPlease(
       child: MouseRegion(
@@ -275,7 +318,9 @@ class _WordTileDeckButtonState extends State<_WordTileDeckButton> {
         onExit: (event) => _mouseEnter(false),
         // Since the geometry of these buttons is a bit complex, the mouse hover effect is produced using a [ColorFilter] instead of our usual [Color.darken]
         child: ColorFiltered(
-          colorFilter: _isHovering ? const ColorFilter.matrix(darkenHoverMatrix) : const ColorFilter.matrix(identityMatrix),
+          colorFilter: _isHovering
+              ? const ColorFilter.matrix(darkenHoverMatrix)
+              : const ColorFilter.matrix(identityMatrix),
           child: GestureDetector(
             onTap: () {
               if (_enabled) {
@@ -294,20 +339,36 @@ class _WordTileDeckButtonState extends State<_WordTileDeckButton> {
               decoration: BoxDecoration(
                 color: _enabled ? backgroundColor : LightTheme.lightAccent,
                 border: Border(
-                  left: BorderSide(color: _enabled ? borderColor : LightTheme.baseAccent),
-                  top: (widget.position == _Position.top) ? BorderSide(color: _enabled ? borderColor : LightTheme.baseAccent) : BorderSide.none,
-                  right: BorderSide(color: _enabled ? borderColor : LightTheme.baseAccent),
-                  bottom: (widget.position == _Position.bottom) ? BorderSide(color: _enabled ? borderColor : LightTheme.baseAccent) : BorderSide.none,
+                  left: BorderSide(
+                    color: _enabled ? borderColor : LightTheme.baseAccent,
+                  ),
+                  top: (widget.position == _Position.top)
+                      ? BorderSide(
+                          color: _enabled ? borderColor : LightTheme.baseAccent,
+                        )
+                      : BorderSide.none,
+                  right: BorderSide(
+                    color: _enabled ? borderColor : LightTheme.baseAccent,
+                  ),
+                  bottom: (widget.position == _Position.bottom)
+                      ? BorderSide(
+                          color: _enabled ? borderColor : LightTheme.baseAccent,
+                        )
+                      : BorderSide.none,
                 ),
                 borderRadius: BorderRadius.only(
-                  topRight: (widget.position == _Position.top) ? const Radius.circular(_WORD_TILE_BORDER_RADIUS) : Radius.zero,
-                  bottomRight: (widget.position == _Position.bottom) ? const Radius.circular(_WORD_TILE_BORDER_RADIUS) : Radius.zero,
+                  topRight: (widget.position == _Position.top)
+                      ? const Radius.circular(_WORD_TILE_BORDER_RADIUS)
+                      : Radius.zero,
+                  bottomRight: (widget.position == _Position.bottom)
+                      ? const Radius.circular(_WORD_TILE_BORDER_RADIUS)
+                      : Radius.zero,
                 ),
               ),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 2.0),
                 child: Text(
-                  widget.deck.display,
+                  widget.deck.display.tr(context),
                   style: TextStyle(
                     color: _enabled ? textColor : LightTheme.textColorDimmer,
                     fontWeight: FontWeight.normal,

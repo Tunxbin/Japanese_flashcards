@@ -2,6 +2,7 @@ import 'package:chiclet/chiclet.dart';
 import 'package:flutter/material.dart';
 import 'package:hifumi/abstractions/abstractions_barrel.dart';
 import 'package:hifumi/services/responsive_breakpoints.dart';
+import 'package:hifumi/services/app_localizations.dart';
 
 /// And the one shown in the main menu.
 class HomeComboButton extends StatelessWidget {
@@ -20,8 +21,8 @@ class HomeComboButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String textLeft = "Quiz";
-    const String textRight = "Review";
+    final String textLeft = "Quiz".tr(context);
+    final String textRight = "Review".tr(context);
 
     return _Scaffold(
       leftButton: ChicletSegmentedButton(
@@ -33,7 +34,7 @@ class HomeComboButton extends StatelessWidget {
           Expanded(
             child: ChicletButtonSegment(
               onPressed: () => this.onPrimaryLeft.call(),
-              child: const Text(
+              child: Text(
                 textLeft,
                 style: TextStyle(
                   fontSize: FontSizes.huge,
@@ -62,7 +63,7 @@ class HomeComboButton extends StatelessWidget {
           Expanded(
             child: ChicletButtonSegment(
               onPressed: () => this.onPrimaryRight.call(),
-              child: const Text(
+              child: Text(
                 textRight,
                 style: TextStyle(
                   fontSize: FontSizes.huge,

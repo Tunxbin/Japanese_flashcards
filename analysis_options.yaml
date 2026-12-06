@@ -13,6 +13,10 @@ analyzer:
     use_super_parameters: ignore
     unnecessary_this: ignore
     file_names: ignore
+  exclude:
+    - build/**
+    - android/**
+    - web/**
 include: package:flutter_lints/flutter.yaml
 
 linter:

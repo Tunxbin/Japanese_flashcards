@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:hifumi/abstractions/dataset/@lesson_number.dart";
 import "package:hifumi/services/services_barrel.dart";
 import "package:hifumi/pages/home/lesson_grid/lesson_tile.dart";
+import "package:hifumi/pages/home/lesson_grid/grammar_tile.dart";
 
 const double _LESSON_TILE_HEIGHT = 99.0;
 const double _LESSON_TILE_GRID_SPACING_HORIZONTAL = 10.0;
@@ -42,14 +43,19 @@ class LessonGrid extends StatelessWidget {
 
   /// Build the [keyMap].
   Map<LessonNumber, GlobalKey<LessonTileState>> _buildKeyMap() {
-    return {for (LessonNumber number in this.lessonNumbers) number: GlobalKey<LessonTileState>(debugLabel: "LessonTile #$number")};
+    return {
+      for (LessonNumber number in this.lessonNumbers)
+        number: GlobalKey<LessonTileState>(debugLabel: "LessonTile #$number"),
+    };
   }
 
   /// Select all lessons. Is achieved by calling [LessonTileState.onTap] on all currently unselected tiles.
   void selectAll() {
     for (LessonNumber number in this.lessonNumbers) {
       // If it somehow fails and we get `null`, just ignore it (hence default to `true` = selected)
-      !(this.keyMap[number]?.currentState?.isSelected ?? true) ? this.keyMap[number]!.currentState!.onTap() : null;
+      !(this.keyMap[number]?.currentState?.isSelected ?? true)
+          ? this.keyMap[number]!.currentState!.onTap()
+          : null;
     }
   }
 
@@ -57,7 +63,9 @@ class LessonGrid extends StatelessWidget {
   void unselectAll() {
     for (LessonNumber number in this.lessonNumbers) {
       // If it somehow fails and we get `null`, just ignore it (hence default to `false` = unselected)
-      (this.keyMap[number]?.currentState?.isSelected ?? false) ? this.keyMap[number]!.currentState!.onTap() : null;
+      (this.keyMap[number]?.currentState?.isSelected ?? false)
+          ? this.keyMap[number]!.currentState!.onTap()
+          : null;
     }
   }
 
@@ -86,10 +94,14 @@ class LessonGrid extends StatelessWidget {
         childAspectRatio: aspectRatio.abs(),
       ),
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: this.lessonNumbers.length,
+      itemCount: this.lessonNumbers.length + 1,
       shrinkWrap: true,
       itemBuilder: (BuildContext context, int index) {
-        final LessonNumber currentNumber = index + 1;
+        if (index == 0) {
+          return GrammarTile(ds: ds);
+        }
+
+        final LessonNumber currentNumber = index;
         return LessonTile(
           key: this.keyMap[currentNumber],
           ds: ds,

@@ -1,4 +1,4 @@
-/// Keys for the YAML word dataset, should increase code readability in [ds_interface.dart].
+/// Keys for the word dataset, should increase code readability in [ds_interface.dart].
 class DSKeyring {
   const DSKeyring._();
 
@@ -11,6 +11,7 @@ class DSKeyring {
   static const String   WORD_KANJI      = "kanji";
   static const String   WORD_KANA       = "kana";
   static const String   WORD_ROMAJI     = "romaji";
+  static const String   WORD_HAN_VIET   = "hanViet";
   static const String   WORD_MEANING    = "meaning";
   static const String   LESSON_NUMBER   = "id";
   static const String   LESSON_KEY      = "key";

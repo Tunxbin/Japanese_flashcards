@@ -35,7 +35,8 @@ class _WelcomeState extends State<Welcome> {
 
   @override
   Widget build(BuildContext context) {
-    final bool landscape = getOrientation(context) == ScreenOrientation.landscape;
+    final bool landscape =
+        getOrientation(context) == ScreenOrientation.landscape;
 
     return Scaffold(
       backgroundColor: LightTheme.base,
@@ -48,7 +49,9 @@ class _WelcomeState extends State<Welcome> {
                 return FittedBox(
                   fit: BoxFit.scaleDown,
                   child: SizedBox(
-                    height: getPickersShrink(context) ? 500.0 : constraints.maxHeight,
+                    height: getPickersShrink(context)
+                        ? 500.0
+                        : constraints.maxHeight,
                     width: constraints.maxWidth,
                     child: Stack(
                       children: <Widget>[
@@ -64,7 +67,10 @@ class _WelcomeState extends State<Welcome> {
                                 width: constraints.maxWidth,
                                 height: 150.0,
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10.0,
+                                    vertical: 10.0,
+                                  ),
                                   child: Align(
                                     alignment: Alignment.center,
                                     child: AnimatedDialogSwitcher(
@@ -73,7 +79,9 @@ class _WelcomeState extends State<Welcome> {
                                       // to a second widget that's the same type as the first
                                       child: KeyedSubtree(
                                         key: ValueKey<int>(_index),
-                                        child: _DIALOG_ELEMENTS.elementAt(_index),
+                                        child: _DIALOG_ELEMENTS.elementAt(
+                                          _index,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -92,19 +100,26 @@ class _WelcomeState extends State<Welcome> {
                                       borderColor: LightTheme.baseAccent,
                                       smartExpand: true,
                                       onTap: () async {
-                                        if (await canLaunchUrl(AppInfo.ghReleasesUrl)) {
-                                          await launchUrl(AppInfo.ghReleasesUrl);
+                                        if (await canLaunchUrl(
+                                          AppInfo.ghReleasesUrl,
+                                        )) {
+                                          await launchUrl(
+                                            AppInfo.ghReleasesUrl,
+                                          );
                                         }
                                       },
                                       child: Center(
                                         child: Padding(
-                                          padding: EdgeInsets.symmetric(vertical: 5.0),
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 5.0,
+                                          ),
                                           child: Text(
-                                            "I use Android, btw",
+                                            "I use Android, btw".tr(context),
                                             style: TextStyle(
                                               fontSize: FontSizes.huge,
                                               fontWeight: FontWeight.bold,
-                                              color: LightTheme.textColorDim.withAlpha(200),
+                                              color: LightTheme.textColorDim
+                                                  .withAlpha(200),
                                             ),
                                           ),
                                         ),
@@ -128,7 +143,7 @@ class _WelcomeState extends State<Welcome> {
                                 child: Padding(
                                   padding: EdgeInsets.symmetric(vertical: 5.0),
                                   child: Text(
-                                    _BUTTON_TEXT.elementAt(_index),
+                                    _BUTTON_TEXT.elementAt(_index).tr(context),
                                     style: TextStyle(
                                       fontSize: FontSizes.huge,
                                       fontWeight: FontWeight.bold,
@@ -163,7 +178,7 @@ class DialogElement extends StatelessWidget {
 
   final double fontSize;
 
-  final Color textColor;
+  final Color? textColor;
 
   const DialogElement({
     Key? key,
@@ -172,23 +187,28 @@ class DialogElement extends StatelessWidget {
     this.titleFontFamily = "Roboto",
     this.textFontFamily = "Varela Round",
     this.fontSize = 19.5,
-    this.textColor = LightTheme.textColor,
+    this.textColor,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final Color textColor = this.textColor ?? LightTheme.textColor;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Spacer(flex: 2),
         Text(
           title,
-          style: TextStyle(fontSize: FontSizes.nitpick, color: textColor.withValues(alpha: .5), fontFamily: titleFontFamily),
+          style: TextStyle(
+            fontSize: FontSizes.nitpick,
+            color: textColor.withValues(alpha: .5),
+            fontFamily: titleFontFamily,
+          ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 4.0),
         Text(
-          text,
+          text.tr(context),
           style: TextStyle(
             fontSize: fontSize,
             color: textColor.withValues(alpha: .8),
@@ -243,15 +263,18 @@ const List<Widget> _DIALOG_ELEMENTS = <Widget>[
   ),
   DialogElement(
     title: "(・・ ) ?",
-    text: "So, I see you're using the Minna no Nihongo Shokyū I & II textbooks ?",
+    text:
+        "So, I see you're using the Minna no Nihongo Shokyū I & II textbooks ?",
   ),
   DialogElement(
     title: "(´･ᴗ･ ` )",
-    text: "Ah, and you could use some help to memorise all of that spooky vocabulary.",
+    text:
+        "Ah, and you could use some help to memorise all of that spooky vocabulary.",
   ),
   DialogElement(
     title: "ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧",
-    text: "Hehe, I just so happen to have a set of flashcards waiting for you !",
+    text:
+        "Hehe, I just so happen to have a set of flashcards waiting for you !",
   ),
   DialogElement(
     title: "(*ᵕᴗᵕㅅ)",

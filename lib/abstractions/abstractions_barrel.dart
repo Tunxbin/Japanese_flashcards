@@ -10,10 +10,12 @@ export 'package:hifumi/abstractions/dataset/@edition.dart';
 export 'package:hifumi/abstractions/dataset/@word_id.dart';
 export 'package:hifumi/abstractions/features/@deck.dart';
 export 'package:hifumi/abstractions/dataset/@word.dart';
+export 'package:hifumi/abstractions/dataset/@grammar_entry.dart';
 
 export 'package:hifumi/abstractions/ui/themes.dart';
 export 'package:hifumi/abstractions/ui/font_sizes.dart';
 export 'package:hifumi/abstractions/dataset/ds_keyring.dart';
 export 'package:hifumi/abstractions/app_info.dart';
+export 'package:hifumi/abstractions/app_language.dart';
 export 'package:hifumi/abstractions/defaults.dart';
 export 'package:hifumi/abstractions/sp_keyring.dart';

@@ -54,7 +54,7 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
         child: Column(
           children: <Widget>[
             Text(
-              "Auto-remove",
+              "Auto-remove".tr(context),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: FontSizes.big,
@@ -72,7 +72,7 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
               height: 10.0,
             ),
             Text(
-              "Enable for endless reviews",
+              "Enable for endless reviews".tr(context),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: FontSizes.base,
@@ -98,8 +98,8 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
-              "Endless mode",
+            Text(
+              "Endless mode".tr(context),
               style: TextStyle(
                 color: LightTheme.textColor,
                 fontSize: FontSizes.medium,
@@ -109,31 +109,31 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
             const SizedBox(
               height: 10.0,
             ),
-            const Text.rich(
+            Text.rich(
               TextSpan(
-                text: "Keeps the review going so long as each word from the deck hasn't been answered correctly. Incorrect answers ",
+                text: "Keeps the review going so long as each word from the deck hasn't been answered correctly. Incorrect answers ".tr(context),
                 style: TextStyle(color: LightTheme.textColor),
                 children: <InlineSpan>[
                   TextSpan(
-                    text: "do not",
+                    text: "do not".tr(context),
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  TextSpan(text: " decrease words' scores.\n"),
+                  TextSpan(text: " decrease words' scores.\n".tr(context)),
                   TextSpan(
-                    text: "Auto-remove",
+                    text: "Auto-remove".tr(context),
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       // color: LightTheme.blue,
                     ),
                   ),
                   TextSpan(
-                    text: ": remove (",
+                    text: ": remove (".tr(context),
                   ),
                   WidgetSpan(
                     child: Icon(Icons.layers_clear_rounded, color: LightTheme.textColorDim, size: FontSizes.medium),
                   ),
                   TextSpan(
-                    text: ") words from the deck when answered correctly. Incorrect answers leave the deck unchanged (",
+                    text: ") words from the deck when answered correctly. Incorrect answers leave the deck unchanged (".tr(context),
                   ),
                   WidgetSpan(
                     child: Padding(
@@ -142,7 +142,7 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
                     ),
                   ),
                   TextSpan(
-                    text: ").",
+                    text: ").".tr(context),
                   ),
                 ],
               ),
@@ -163,7 +163,7 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
                     child: Column(
                       children: <Widget>[
                         Text(
-                          "Endless mode",
+                          "Endless mode".tr(context),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: FontSizes.big,
@@ -175,7 +175,7 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
                           height: 10.0,
                         ),
                         Text(
-                          "Reviews will be endless",
+                          "Reviews will be endless".tr(context),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: FontSizes.base,
@@ -206,12 +206,12 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
             const SizedBox(
               height: 20.0,
             ),
-            const Text.rich(
+            Text.rich(
               TextSpan(
                 style: TextStyle(color: LightTheme.textColor),
                 children: <InlineSpan>[
                   TextSpan(
-                    text: "Hint —",
+                    text: "Hint —".tr(context),
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: LightTheme.blue,
@@ -219,7 +219,7 @@ class _EndlessModeSectionState extends State<EndlessModeSection> {
                   ),
                   TextSpan(
                     text:
-                        " This is intended to help you quickly memorise exactly what you need and without having to worry about making mistakes. Once you reach the end of the quiz, you're all set !",
+                        " This is intended to help you quickly memorise exactly what you need and without having to worry about making mistakes. Once you reach the end of the quiz, you're all set !".tr(context),
                     style: TextStyle(
                       color: LightTheme.textColorDim,
                     ),

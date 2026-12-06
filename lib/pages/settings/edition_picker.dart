@@ -7,7 +7,9 @@ import "package:hifumi/pages/quiz/card_pile/card_element.dart";
 import "package:url_launcher/url_launcher.dart";
 
 const double _BOOK_TILE_VERTICAL_PADDING = 5.0;
-final Uri _editionsReadme = Uri.parse("https://github.com/vitto4/MinnaNoDS/blob/4e43824b719fb9747570b93c6d0f13257bee2510/README.md#-bibliography");
+final Uri _editionsReadme = Uri.parse(
+  "https://github.com/vitto4/MinnaNoDS/blob/4e43824b719fb9747570b93c6d0f13257bee2510/README.md#-bibliography",
+);
 
 /// The [EditionPicker] is made of :
 ///   * [_TitleAndDescription]
@@ -40,7 +42,8 @@ class _EditionPickerState extends State<EditionPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final bool landscape = getOrientation(context) == ScreenOrientation.landscape;
+    final bool landscape =
+        getOrientation(context) == ScreenOrientation.landscape;
 
     return Scaffold(
       backgroundColor: LightTheme.base,
@@ -53,7 +56,9 @@ class _EditionPickerState extends State<EditionPicker> {
                 return FittedBox(
                   fit: BoxFit.scaleDown,
                   child: SizedBox(
-                    height: getPickersShrink(context) ? 500.0 : constraints.maxHeight,
+                    height: getPickersShrink(context)
+                        ? 500.0
+                        : constraints.maxHeight,
                     width: constraints.maxWidth,
                     child: Column(
                       children: <Widget>[
@@ -71,7 +76,12 @@ class _EditionPickerState extends State<EditionPicker> {
                             backgroundColor: LightTheme.base,
                             borderColor: LightTheme.baseAccent,
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
+                              padding: const EdgeInsets.fromLTRB(
+                                20.0,
+                                10.0,
+                                20.0,
+                                10.0,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -84,14 +94,22 @@ class _EditionPickerState extends State<EditionPicker> {
                                             book: Book.one,
                                             selectedEdition: _selectedBookOne,
                                             onTap: () => setState(
-                                              () => _selectedBookOne = (_selectedBookOne == Edition.first) ? Edition.second : Edition.first,
+                                              () => _selectedBookOne =
+                                                  (_selectedBookOne ==
+                                                      Edition.first)
+                                                  ? Edition.second
+                                                  : Edition.first,
                                             ),
                                           ),
                                           _BookTile(
                                             book: Book.two,
                                             selectedEdition: _selectedBookTwo,
                                             onTap: () => setState(
-                                              () => _selectedBookTwo = (_selectedBookTwo == Edition.first) ? Edition.second : Edition.first,
+                                              () => _selectedBookTwo =
+                                                  (_selectedBookTwo ==
+                                                      Edition.first)
+                                                  ? Edition.second
+                                                  : Edition.first,
                                             ),
                                           ),
                                         ],
@@ -113,11 +131,11 @@ class _EditionPickerState extends State<EditionPicker> {
                             widget.st.writeEdition(Book.two, _selectedBookTwo);
                             widget.onDone.call();
                           },
-                          child: const Center(
+                          child: Center(
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 5.0),
                               child: Text(
-                                "Done",
+                                "Done".tr(context),
                                 style: TextStyle(
                                   fontSize: FontSizes.huge,
                                   fontWeight: FontWeight.bold,
@@ -157,8 +175,8 @@ class _TitleAndDescription extends StatelessWidget {
           child: Text.rich(
             TextSpan(
               children: <InlineSpan>[
-                const TextSpan(
-                  text: "Edition selection ",
+                TextSpan(
+                  text: "Edition selection ".tr(context),
                 ),
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
@@ -180,7 +198,7 @@ class _TitleAndDescription extends StatelessWidget {
                 ),
               ],
             ),
-            style: const TextStyle(
+            style: TextStyle(
               color: LightTheme.textColorDim,
               fontSize: FontSizes.huge,
               fontWeight: FontWeight.bold,
@@ -188,8 +206,9 @@ class _TitleAndDescription extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 15.0),
-        const Text(
-          "Select your preferred edition for each book. The second edition should be suitable for most users.",
+        Text(
+          "Select your preferred edition for each book. The second edition should be suitable for most users."
+              .tr(context),
           textAlign: TextAlign.center,
           style: TextStyle(
             color: LightTheme.textColor,
@@ -217,8 +236,8 @@ class _Demonstrator extends StatelessWidget {
             child: Center(
               child: Transform.scale(
                 scale: .8,
-                child: const CardElement(
-                  title: "First edition (年)",
+                child: CardElement(
+                  title: "First edition (年)".tr(context),
                   text: "1998",
                   textColor: LightTheme.textColor,
                 ),
@@ -229,8 +248,8 @@ class _Demonstrator extends StatelessWidget {
             child: Center(
               child: Transform.scale(
                 scale: .8,
-                child: const CardElement(
-                  title: "Second edition (年)",
+                child: CardElement(
+                  title: "Second edition (年)".tr(context),
                   text: "2012",
                   textColor: LightTheme.textColor,
                 ),
@@ -260,10 +279,15 @@ class _BookTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String lessonsCovered = this.book == Book.one ? "Lesson 01 to 25" : "Lesson 26 to 50";
+    final String lessonsCovered =
+        (this.book == Book.one ? "Lesson 01 to 25" : "Lesson 26 to 50").tr(
+          context,
+        );
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: _BOOK_TILE_VERTICAL_PADDING),
+      padding: const EdgeInsets.symmetric(
+        vertical: _BOOK_TILE_VERTICAL_PADDING,
+      ),
       child: IslandButton(
         smartExpand: true,
         onTap: this.onTap,
@@ -277,11 +301,13 @@ class _BookTile extends StatelessWidget {
                 height: 50.0,
               ),
               Text(
-                this.selectedEdition.display,
+                this.selectedEdition.display.tr(context),
                 style: TextStyle(
                   fontSize: FontSizes.huge,
                   fontWeight: FontWeight.bold,
-                  color: this.selectedEdition == Edition.first ? LightTheme.brownLight : LightTheme.blue,
+                  color: this.selectedEdition == Edition.first
+                      ? LightTheme.brownLight
+                      : LightTheme.blue,
                 ),
               ),
               const Spacer(),
@@ -290,12 +316,20 @@ class _BookTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
                   Text(
-                    "Book ${this.book.display}",
-                    style: const TextStyle(fontSize: FontSizes.medium, fontWeight: FontWeight.bold, color: LightTheme.textColorDimmer),
+                    "Book ${this.book.display}".tr(context),
+                    style: TextStyle(
+                      fontSize: FontSizes.medium,
+                      fontWeight: FontWeight.bold,
+                      color: LightTheme.textColorDimmer,
+                    ),
                   ),
                   Text(
                     lessonsCovered,
-                    style: TextStyle(fontSize: FontSizes.small, fontWeight: FontWeight.bold, color: LightTheme.textColorDimmer.withAlpha(180)),
+                    style: TextStyle(
+                      fontSize: FontSizes.small,
+                      fontWeight: FontWeight.bold,
+                      color: LightTheme.textColorDimmer.withAlpha(180),
+                    ),
                   ),
                 ],
               ),
