@@ -49,35 +49,29 @@ void main() {
     settings.writeDefaults();
 
     await tester.pumpWidget(
-      ValueListenableBuilder<bool>(
-        valueListenable: appDarkMode,
-        builder: (context, darkMode, child) => MaterialApp(
-          theme: ThemeData(
-            brightness: darkMode ? Brightness.dark : Brightness.light,
-            scaffoldBackgroundColor: LightTheme.base,
-          ),
-          home: Scaffold(
-            body: Column(
-              children: [
-                SizedBox(
-                  height: 100,
-                  child: GrammarTile(
-                    key: const ValueKey("grammar-tile"),
-                    ds: dataset,
-                  ),
+      MaterialApp(
+        theme: ThemeData(scaffoldBackgroundColor: Colors.white),
+        home: Scaffold(
+          body: Column(
+            children: [
+              SizedBox(
+                height: 100,
+                child: GrammarTile(
+                  key: const ValueKey("grammar-tile"),
+                  ds: dataset,
                 ),
-                SizedBox(
-                  height: 100,
-                  child: LessonTile(
-                    key: const ValueKey("lesson-tile"),
-                    st: settings,
-                    ds: dataset,
-                    lesson: 1,
-                    onTap: (_) {},
-                  ),
+              ),
+              SizedBox(
+                height: 100,
+                child: LessonTile(
+                  key: const ValueKey("lesson-tile"),
+                  st: settings,
+                  ds: dataset,
+                  lesson: 1,
+                  onTap: (_) {},
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

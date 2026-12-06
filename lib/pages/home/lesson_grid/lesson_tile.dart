@@ -107,8 +107,15 @@ class LessonTileState extends State<LessonTile> {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: appDarkMode,
+      builder: (context, _, _) => _buildTile(context),
+    );
+  }
+
+  Widget _buildTile(BuildContext context) {
     final bool compact = (getLessonTilesCrossCount(context) < 0);
-    final Color baseColor = Theme.of(context).scaffoldBackgroundColor;
+    final Color baseColor = LightTheme.base;
 
     return IslandButton(
       backgroundColor: (isSelected) ? LightTheme.greenLighter : baseColor,

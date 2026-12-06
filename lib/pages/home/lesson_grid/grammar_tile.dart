@@ -14,9 +14,13 @@ class GrammarTile extends StatelessWidget {
   }) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    final Color baseColor = Theme.of(context).scaffoldBackgroundColor;
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: appDarkMode,
+    builder: (context, _, _) => _buildTile(context),
+  );
 
+  Widget _buildTile(BuildContext context) {
+    final Color baseColor = LightTheme.base;
     void openContents() {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
