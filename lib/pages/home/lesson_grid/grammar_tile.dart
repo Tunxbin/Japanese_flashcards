@@ -15,6 +15,8 @@ class GrammarTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color baseColor = Theme.of(context).scaffoldBackgroundColor;
+
     void openContents() {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -24,7 +26,7 @@ class GrammarTile extends StatelessWidget {
     }
 
     return IslandButton(
-      backgroundColor: LightTheme.base,
+      backgroundColor: baseColor,
       borderColor: LightTheme.baseAccent,
       offset: 4.0,
       onTap: openContents,
@@ -59,7 +61,7 @@ class GrammarTile extends StatelessWidget {
                 "${ds.grammarEntries.length}",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: LightTheme.base,
+                  color: baseColor,
                 ),
               ),
             ),

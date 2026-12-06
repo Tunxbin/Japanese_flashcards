@@ -108,9 +108,10 @@ class LessonTileState extends State<LessonTile> {
   @override
   Widget build(BuildContext context) {
     final bool compact = (getLessonTilesCrossCount(context) < 0);
+    final Color baseColor = Theme.of(context).scaffoldBackgroundColor;
 
     return IslandButton(
-      backgroundColor: (isSelected) ? LightTheme.greenLighter : LightTheme.base,
+      backgroundColor: (isSelected) ? LightTheme.greenLighter : baseColor,
       borderColor: (isSelected) ? LightTheme.green : LightTheme.baseAccent,
       offset: 4.0,
       onTap: onTap,
@@ -179,7 +180,7 @@ class LessonTileState extends State<LessonTile> {
                                 "${_lessonScore[1].floor()}",
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: LightTheme.base,
+                                  color: baseColor,
                                 ),
                               ),
                             ),
@@ -207,7 +208,7 @@ class LessonTileState extends State<LessonTile> {
                                     : "0${_lessonScore[0].floor()}",
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: LightTheme.base,
+                                  color: baseColor,
                                 ),
                               ),
                             ),
@@ -234,7 +235,7 @@ class LessonTileState extends State<LessonTile> {
                                 "${_lessonScore[1].floor()}",
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: LightTheme.base,
+                                  color: baseColor,
                                 ),
                               ),
                             ),
