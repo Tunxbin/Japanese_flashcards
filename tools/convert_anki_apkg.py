@@ -214,7 +214,7 @@ def main():
     parser.add_argument(
         "--input",
         type=Path,
-        default=project_dir / "T_vng_Minna_no_Nihongo_Trn_b_50_bi.apkg",
+        default=project_dir / "tu_vung.apkg",
     )
     parser.add_argument(
         "--output",
