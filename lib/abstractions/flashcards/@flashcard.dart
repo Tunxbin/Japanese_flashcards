@@ -8,13 +8,11 @@ import 'package:hifumi/abstractions/defaults.dart';
 class Flashcard {
   // (meta-)data shenanigans
   final WordID id;
-  final String jishoURL;
   final List<CardElement> frontContent;
   final List<CardElement> backContent;
 
   const Flashcard({
     required this.id,
-    required this.jishoURL,
     required this.frontContent,
     required this.backContent,
   });
@@ -22,7 +20,7 @@ class Flashcard {
   /// Useful when debugging
   @override
   String toString() {
-    return "Flashcard{id: $id, jisho: $jishoURL}";
+    return "Flashcard{id: $id}";
   }
 }
 
@@ -36,8 +34,12 @@ class StyledFlashcard {
   static Offset drawOffset() {
     final random = Random();
     return Offset(
-      (random.nextInt(D.CARD_OFFSET_MAX - D.CARD_OFFSET_MIN) - D.CARD_OFFSET_MAX).toDouble(),
-      (random.nextInt(D.CARD_OFFSET_MAX - D.CARD_OFFSET_MIN) - D.CARD_OFFSET_MAX).toDouble(),
+      (random.nextInt(D.CARD_OFFSET_MAX - D.CARD_OFFSET_MIN) -
+              D.CARD_OFFSET_MAX)
+          .toDouble(),
+      (random.nextInt(D.CARD_OFFSET_MAX - D.CARD_OFFSET_MIN) -
+              D.CARD_OFFSET_MAX)
+          .toDouble(),
     );
   }
 

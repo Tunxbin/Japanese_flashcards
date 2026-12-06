@@ -6,81 +6,43 @@ import "package:chiclet/chiclet.dart";
 
 enum ComboButtonConfig {
   standard,
-  onlyJisho, // i.e. only Jisho
-  standardWithoutDeckSelector, // on the right button (add/remove from deck)
+  standardWithoutDeckSelector,
 }
 
-/// If this breaks, blame the other devs !
-/// (
-///   just kidding, there's only me, and also you reading this.
-///   except I wrote this some time ago, so in fact it's just you.
-///   you're on your own [:
-/// )
-///
-/// A pair of buttons positioned side by side.
-/// See [ComboButtonConfig] for available configurations.
+/// Positions the deck action beneath the flashcard.
 class _Scaffold extends StatelessWidget {
-  final Widget leftButton;
-  final Widget rightButton;
-  final ComboButtonConfig config;
+  final Widget button;
 
   const _Scaffold({
     Key? key,
-    required this.leftButton,
-    required this.rightButton,
-    required this.config,
+    required this.button,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final int buttonsFlex = getComboButtonScaffoldFlex(context) ? 10 : 3;
 
-    return switch (config) {
-      ComboButtonConfig.standard || ComboButtonConfig.standardWithoutDeckSelector => Row(
-        children: <Widget>[
-          Expanded(
-            flex: 1,
-            child: Container(),
-          ),
-          Expanded(
-            flex: buttonsFlex,
-            child: this.leftButton,
-          ),
-          Expanded(
-            flex: getHomeComboButtonCompactMode(context) ? 2 : 1,
-            child: Container(),
-          ),
-          Expanded(
-            flex: buttonsFlex,
-            child: this.rightButton,
-          ),
-          Expanded(
-            flex: 1,
-            child: Container(),
-          ),
-        ],
-      ),
-      ComboButtonConfig.onlyJisho => Row(
-        children: <Widget>[
-          const Spacer(
-            flex: 1,
-          ),
-          Expanded(
-            flex: 3,
-            child: this.leftButton,
-          ),
-          const Spacer(
-            flex: 1,
-          ),
-        ],
-      ),
-    };
+    return Row(
+      children: <Widget>[
+        Expanded(
+          flex: 1,
+          child: Container(),
+        ),
+        Expanded(
+          flex: buttonsFlex,
+          child: this.button,
+        ),
+        Expanded(
+          flex: 1,
+          child: Container(),
+        ),
+      ],
+    );
   }
 }
 
 /// The combo button shown during a quiz (under the card pile).
 class QuizComboButton extends StatelessWidget {
-  final Function onPrimaryLeft;
   final Function onPrimaryRight;
   final Function onSecondaryRight;
   final Deck selectedDeck;
@@ -89,7 +51,6 @@ class QuizComboButton extends StatelessWidget {
 
   const QuizComboButton({
     Key? key,
-    required this.onPrimaryLeft,
     required this.onPrimaryRight,
     required this.onSecondaryRight,
     required this.selectedDeck,
@@ -99,48 +60,26 @@ class QuizComboButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool compact = getComboButtonCompactMode(context);
-
-    final String textLeft = "Jisho".tr(context);
-    final textRight = (compact)
-        ? "Deck".tr(context)
-        : (rightEnabled)
+    final String textRight = rightEnabled
         ? "Add to deck".tr(context)
         : "Remove from deck".tr(context);
 
     return FractionallySizedBox(
       widthFactor: .91,
       child: _Scaffold(
-        config: config,
-        // Row + expanded to have the button span the column's whole width. A little hacky, can't use `Expanded` because of unbounded constraints
-        leftButton: Row(
-          children: <Widget>[
-            Expanded(
-              child: ChicletAnimatedButton(
-                buttonHeight: 4.0,
-                buttonType: ChicletButtonTypes.roundedRectangle,
-                backgroundColor: LightTheme.forestGreenLight,
-                foregroundColor: LightTheme.base,
-                buttonColor: LightTheme.forestGreen,
-                onPressed: () => this.onPrimaryLeft.call(),
-                child: Text(
-                  textLeft,
-                  style: TextStyle(
-                    fontSize: FontSizes.huge,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        rightButton: (config == ComboButtonConfig.standardWithoutDeckSelector)
+        button: (config == ComboButtonConfig.standardWithoutDeckSelector)
             ? ChicletAnimatedButton(
                 buttonHeight: 4.0,
                 buttonType: ChicletButtonTypes.roundedRectangle,
-                backgroundColor: (rightEnabled) ? LightTheme.orange : LightTheme.redLight,
-                foregroundColor: (rightEnabled) ? LightTheme.orangeTextAccent : LightTheme.base,
-                buttonColor: (rightEnabled) ? LightTheme.orangeBorder : LightTheme.red,
+                backgroundColor: (rightEnabled)
+                    ? LightTheme.orange
+                    : LightTheme.redLight,
+                foregroundColor: (rightEnabled)
+                    ? LightTheme.orangeTextAccent
+                    : LightTheme.base,
+                buttonColor: (rightEnabled)
+                    ? LightTheme.orangeBorder
+                    : LightTheme.red,
                 onPressed: () => this.onPrimaryRight.call(),
                 child: Text(
                   textRight,
@@ -152,9 +91,15 @@ class QuizComboButton extends StatelessWidget {
               )
             : ChicletSegmentedButton(
                 buttonHeight: 4.0,
-                backgroundColor: (rightEnabled) ? LightTheme.orange : LightTheme.redLight,
-                foregroundColor: (rightEnabled) ? LightTheme.orangeTextAccent : LightTheme.base,
-                buttonColor: (rightEnabled) ? LightTheme.orangeBorder : LightTheme.red,
+                backgroundColor: (rightEnabled)
+                    ? LightTheme.orange
+                    : LightTheme.redLight,
+                foregroundColor: (rightEnabled)
+                    ? LightTheme.orangeTextAccent
+                    : LightTheme.base,
+                buttonColor: (rightEnabled)
+                    ? LightTheme.orangeBorder
+                    : LightTheme.red,
                 children: [
                   Expanded(
                     child: ChicletButtonSegment(

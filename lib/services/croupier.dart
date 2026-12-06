@@ -167,7 +167,6 @@ List<Flashcard> dealCardsFromLessons(
     output.add(
       Flashcard(
         id: word.id,
-        jishoURL: "https://jisho.org/search/${word.withKanji}",
         frontContent: elements[0],
         backContent: elements[1],
       ),
@@ -210,7 +209,6 @@ List<Flashcard> _dealCardsFromIDs(
     output.add(
       Flashcard(
         id: word.id,
-        jishoURL: "https://jisho.org/search/${word.withKanji}",
         frontContent: elements[0],
         backContent: elements[1],
       ),

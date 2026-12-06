@@ -70,7 +70,9 @@ class _HomeState extends State<Home> {
 
         // Reflect the new state in our local copy ([selection])
         setState(() {
-          (newSelectionValue) ? _selection.add(number) : _selection.remove(number);
+          (newSelectionValue)
+              ? _selection.add(number)
+              : _selection.remove(number);
         });
 
         // Update the lesson selection button accordingly. For a transition to occur, it should transition to or from a [prevSpecialState]
@@ -92,7 +94,8 @@ class _HomeState extends State<Home> {
   }
 
   /// Are all [LessonTile]s currently selected ?
-  bool get _allSelected => (this._selection.length == widget.ds.lessonNumbers.length);
+  bool get _allSelected =>
+      (this._selection.length == widget.ds.lessonNumbers.length);
 
   /// Is the [LessonTile] selection currently empty ?
   bool get _noneSelected => this._selection.isEmpty;
@@ -147,6 +150,28 @@ class _HomeState extends State<Home> {
   }
 
   void _onPrimaryRight() {
+    if (widget.st.readReviewMultipleChoice()) {
+      if (_selection.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackToast.bar(text: "Select a lesson first".tr(context)),
+        );
+        return;
+      }
+
+      Navigator.pushNamed(
+        context,
+        "/multiple-choice",
+        arguments: {
+          "st": widget.st,
+          "ds": widget.ds,
+          "lessons": List<LessonNumber>.of(_selection),
+        },
+      ).then((_) {
+        _lessonTileList.updateScores.call();
+      });
+      return;
+    }
+
     final Deck targetDeck = widget.st.readTargetDeckReview();
 
     if (widget.st.readDeck(targetDeck).isNotEmpty) {
@@ -188,7 +213,8 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     final double delayHeight = getScrollDelayHeight(context);
-    final bool landscape = getOrientation(context) == ScreenOrientation.landscape;
+    final bool landscape =
+        getOrientation(context) == ScreenOrientation.landscape;
 
     Row selectionFeedback = Row(
       children: <Widget>[

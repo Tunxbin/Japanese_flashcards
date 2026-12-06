@@ -269,6 +269,32 @@ class SPInterface {
     this._sp.setString(K.TARGET_DECK_INSERT, deck.key);
   }
 
+  bool readReviewMultipleChoice() {
+    return this._sp.getBool(K.REVIEW_MULTIPLE_CHOICE) ??
+        D.REVIEW_MULTIPLE_CHOICE;
+  }
+
+  void writeReviewMultipleChoice(bool value) {
+    this._sp.setBool(K.REVIEW_MULTIPLE_CHOICE, value);
+  }
+
+  bool readMultipleChoiceEndlessMode() {
+    return this._sp.getBool(K.MULTIPLE_CHOICE_ENDLESS) ??
+        D.MULTIPLE_CHOICE_ENDLESS;
+  }
+
+  void writeMultipleChoiceEndlessMode(bool value) {
+    this._sp.setBool(K.MULTIPLE_CHOICE_ENDLESS, value);
+  }
+
+  int readMultipleChoiceCount() {
+    return this._sp.getInt(K.MULTIPLE_CHOICE_COUNT) ?? D.MULTIPLE_CHOICE_COUNT;
+  }
+
+  void writeMultipleChoiceCount(int value) {
+    this._sp.setInt(K.MULTIPLE_CHOICE_COUNT, value);
+  }
+
   /// Check whether a [WordID] is present in [deck].
   bool isInDeck(WordID id, Deck deck) {
     List<String> currentDeck =

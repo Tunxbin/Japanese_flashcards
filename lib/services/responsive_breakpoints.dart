@@ -9,7 +9,9 @@ import "package:hifumi/abstractions/ui/@screen_orientation.dart";
 /// Get the orientation of the screen based on its dimensions.
 ScreenOrientation getOrientation(BuildContext context) {
   final Size dimensions = getScreenDimensions(context);
-  return (dimensions.height > dimensions.width) ? ScreenOrientation.portrait : ScreenOrientation.landscape;
+  return (dimensions.height > dimensions.width)
+      ? ScreenOrientation.portrait
+      : ScreenOrientation.landscape;
 }
 
 /// Get the screen's dimensions.
@@ -52,18 +54,15 @@ bool getHomeComboButtonCompactMode(BuildContext context) {
   return (getScreenDimensions(context).width <= 600) ? true : false;
 }
 
-/// (??)
+/// Use wider proportions for the quiz action button on compact screens.
 bool getComboButtonScaffoldFlex(BuildContext context) {
   return getScreenDimensions(context).width <= 690; // Removed redundant ternary
 }
 
-/// Should the `"Jisho"` and `"Add to deck"` buttons be compact ?
-bool getComboButtonCompactMode(BuildContext context) {
-  return getScreenDimensions(context).width <= 830; // Removed redundant ternary
-}
-
 double getTrayDialogWidth(BuildContext context) {
-  return (getScreenDimensions(context).width > 900) ? 900.0 : getScreenDimensions(context).width;
+  return (getScreenDimensions(context).width > 900)
+      ? 900.0
+      : getScreenDimensions(context).width;
 }
 
 bool getWordCountSliderCompactMode(BuildContext context) {
@@ -84,7 +83,8 @@ bool getEndlessSelectorCompactMode(BuildContext context) {
 
 double getScrollDelayHeight(BuildContext context) {
   final double height = getScreenDimensions(context).height;
-  final double percentage = getOrientation(context) == ScreenOrientation.landscape ? .165 : .1;
+  final double percentage =
+      getOrientation(context) == ScreenOrientation.landscape ? .165 : .1;
 
   return height * percentage;
 }

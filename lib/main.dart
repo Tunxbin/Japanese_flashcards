@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_localizations/flutter_localizations.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart"
-    show AppInfo, LightTheme, FontSizes, appDarkMode;
+    show AppInfo, LightTheme, FontSizes, LessonNumber, appDarkMode;
 import "package:hifumi/services/services_barrel.dart"
     show SPInterface, DSInterface, appLocale;
 import "package:hifumi/pages/pages_barrel.dart";
@@ -101,6 +101,16 @@ void main() => runApp(
                 st: (settings.arguments as Map)["st"] as SPInterface,
                 ds: (settings.arguments as Map)["ds"] as DSInterface,
                 review: (settings.arguments as Map)["review"] as bool,
+              ),
+            );
+          case '/multiple-choice':
+            return MaterialPageRoute(
+              builder: (context) => MultipleChoiceQuizPage(
+                st: (settings.arguments as Map)["st"] as SPInterface,
+                ds: (settings.arguments as Map)["ds"] as DSInterface,
+                lessons:
+                    (settings.arguments as Map)["lessons"]
+                        as List<LessonNumber>,
               ),
             );
           case '/settings':

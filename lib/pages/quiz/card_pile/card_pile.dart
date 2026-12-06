@@ -2,7 +2,6 @@ import "dart:math";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
-import "package:hifumi/abstractions/ui/@screen_orientation.dart";
 import "package:hifumi/widgets/please_scale_me.dart";
 import "package:hifumi/services/services_barrel.dart";
 import "package:hifumi/pages/quiz/card_pile/almost_flashcard.dart";
@@ -134,23 +133,40 @@ class _CardPileState extends State<CardPile> {
   void initState() {
     super.initState();
     _correctSide = widget.st.readCorrectSide();
-    _renderDepthStart = widget.st.readPerformanceMode() ? D.RENDER_DEPTH_START_PERF : D.RENDER_DEPTH_START;
-    _renderDepthEnd = widget.st.readPerformanceMode() ? D.RENDER_DEPTH_END_PERF : D.RENDER_DEPTH_END;
+    _renderDepthStart = widget.st.readPerformanceMode()
+        ? D.RENDER_DEPTH_START_PERF
+        : D.RENDER_DEPTH_START;
+    _renderDepthEnd = widget.st.readPerformanceMode()
+        ? D.RENDER_DEPTH_END_PERF
+        : D.RENDER_DEPTH_END;
 
     /// Assign [endlessDeck] if this is a review in endless mode. Else make it null.
     /// This is because when endless mode is enabled, we may have to remove cards from said deck.
-    _endlessDeck = (widget.review && widget.st.readReviewEndlessMode()) ? widget.st.readTargetDeckReview() : null;
+    _endlessDeck = (widget.review && widget.st.readReviewEndlessMode())
+        ? widget.st.readTargetDeckReview()
+        : null;
 
-    _colorSet = CooldownSet((widget.st.readHighContrastMode() ? D.CARD_COLORS_HIGH_CONTRAST : D.CARD_COLORS), cooldown: 1);
+    _colorSet = CooldownSet(
+      (widget.st.readHighContrastMode()
+          ? D.CARD_COLORS_HIGH_CONTRAST
+          : D.CARD_COLORS),
+      cooldown: 1,
+    );
     _angleSet = CooldownSet(D.CARD_ANGLES, cooldown: 1);
 
     // If we are in endless mode
     if (_endlessDeck is Deck) {
       // Initialise the card set with appropriate cooldown
-      _cooledCardSet = CooldownSet<Flashcard>(widget.cardList, cooldown: _renderDepthEnd);
+      _cooledCardSet = CooldownSet<Flashcard>(
+        widget.cardList,
+        cooldown: _renderDepthEnd,
+      );
       // Set the fixed length of the buffer, and populate it with the first cards to be displayed
       _cardBuffer = CircularBuffer<StyledFlashcard?>.of(
-        _cooledCardSet.drawMultiple(_renderDepthEnd + 1).map<StyledFlashcard?>((flashcard) => _style(flashcard)).toList(),
+        _cooledCardSet
+            .drawMultiple(_renderDepthEnd + 1)
+            .map<StyledFlashcard?>((flashcard) => _style(flashcard))
+            .toList(),
         _renderDepthStart + _renderDepthEnd + 1,
       );
       // Check if auto-remove mode is enabled
@@ -158,53 +174,94 @@ class _CardPileState extends State<CardPile> {
     } else {
       // Set the fixed length of the buffer, and populate it with the first cards to be displayed
       _cardBuffer = CircularBuffer<StyledFlashcard?>.of(
-        widget.cardList.window(0, _renderDepthStart, _renderDepthEnd).map<StyledFlashcard?>((flashcard) => _style(flashcard)).toList(),
+        widget.cardList
+            .window(0, _renderDepthStart, _renderDepthEnd)
+            .map<StyledFlashcard?>((flashcard) => _style(flashcard))
+            .toList(),
         _renderDepthStart + _renderDepthEnd + 1,
       );
       // Make sure the initial length of [_cardBuffer] is the same as when in endless mode (i.e. active card + elements, either cards or null)
       // Will make the whole thing easier to work with
-      for (int i = 0; i < max(0, _renderDepthEnd + 1 - widget.cardList.window(0, _renderDepthStart, _renderDepthEnd).length); i++) {
+      for (
+        int i = 0;
+        i <
+            max(
+              0,
+              _renderDepthEnd +
+                  1 -
+                  widget.cardList
+                      .window(0, _renderDepthStart, _renderDepthEnd)
+                      .length,
+            );
+        i++
+      ) {
         _cardBuffer.add(null);
       }
     }
 
     // Also generate the [_syncedBuffer], while keeping it of the same length as [_cardBuffer]
-    _syncedBuffer = CircularBuffer<int>.of(List.generate(_cardBuffer.length, (i) => i), _renderDepthStart + _renderDepthEnd + 1);
+    _syncedBuffer = CircularBuffer<int>.of(
+      List.generate(_cardBuffer.length, (i) => i),
+      _renderDepthStart + _renderDepthEnd + 1,
+    );
 
     // Ping the quiz page with the [currentCard] so it knows what's displayed
-    WidgetsBinding.instance.addPostFrameCallback((_) => widget.onChange.call(currentCard, currentProgress));
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => widget.onChange.call(currentCard, currentProgress),
+    );
   }
 
   /// Index of the card displayed on top of the pile.
   /// It is constant, except when the [_cardBuffer] has yet to be filled.
   int get topCardIndex => (_cardBuffer.isFilled)
       ? _renderDepthStart
-      : max(0, _cardBuffer.length - _renderDepthEnd - 1); // It shouldn't be negative anyway if we're in endless mode
+      : max(
+          0,
+          _cardBuffer.length - _renderDepthEnd - 1,
+        ); // It shouldn't be negative anyway if we're in endless mode
 
   /// In normal mode ; the window of [widget.cardList] containing all cards to be rendered at the moment.
-  List<Flashcard> get currentWindow => widget.cardList.window(_masterListCurrentIndex, _renderDepthStart, _renderDepthEnd);
+  List<Flashcard> get currentWindow => widget.cardList.window(
+    _masterListCurrentIndex,
+    _renderDepthStart,
+    _renderDepthEnd,
+  );
 
   /// In normal mode, peak one step to the right of the [currentWindow].
   /// Is used to [_generateNextCard] for the [_cardBuffer].
   /// Will return [null] if the window steps outside of the master list.
-  Flashcard? get windowPeak => (_masterListCurrentIndex < widget.cardList.length - _renderDepthEnd - 1)
-      ? widget.cardList.window(_masterListCurrentIndex, _renderDepthStart, _renderDepthEnd + 1).last
+  Flashcard? get windowPeak =>
+      (_masterListCurrentIndex < widget.cardList.length - _renderDepthEnd - 1)
+      ? widget.cardList
+            .window(
+              _masterListCurrentIndex,
+              _renderDepthStart,
+              _renderDepthEnd + 1,
+            )
+            .last
       : null;
 
   /// [Flashcard] currently displayed on top of the pile.
   Flashcard? get currentCard => _cardBuffer[topCardIndex]?.flashcard;
 
   /// For [widget.onChange] callback, reflects what the progress bar should display.
-  double get currentProgress =>
-      (_endlessDeck is! Deck) ? _masterListCurrentIndex / widget.cardList.length : 1 - _cooledCardSet.length / widget.cardList.length;
+  double get currentProgress => (_endlessDeck is! Deck)
+      ? _masterListCurrentIndex / widget.cardList.length
+      : 1 - _cooledCardSet.length / widget.cardList.length;
 
   /// Clears matching cards from the buffer and regenerates new ones from a given starting index.
   /// Effectively shifts non-matching cards to the beginning and fills the remaining positions with randomly selected cards.
-  void _clearAndReplace(CircularBuffer<StyledFlashcard?> buffer, Flashcard? toBeCleared, int startIndex) {
+  void _clearAndReplace(
+    CircularBuffer<StyledFlashcard?> buffer,
+    Flashcard? toBeCleared,
+    int startIndex,
+  ) {
     int totalLength = buffer.length - startIndex;
 
     // List from [startIndex] to end of buffer
-    List<StyledFlashcard?> result = List<StyledFlashcard?>.from(buffer.sublist(startIndex, buffer.length));
+    List<StyledFlashcard?> result = List<StyledFlashcard?>.from(
+      buffer.sublist(startIndex, buffer.length),
+    );
     int writeIndex = 0;
 
     // Shift matches to the end of the list
@@ -250,7 +307,10 @@ class _CardPileState extends State<CardPile> {
 
     /// Keep the buffer in sync. We'll cheat a little bit and use [masterListCurrentIndex] to make sure we add the right [int].
     /// This works only because we fill the end of [_cardBuffer] over a length [renderDepthEnd] with [null] if necessary.
-    _syncedBuffer.add((_masterListCurrentIndex + _renderDepthEnd + 1) % (_renderDepthStart + _renderDepthEnd + 1));
+    _syncedBuffer.add(
+      (_masterListCurrentIndex + _renderDepthEnd + 1) %
+          (_renderDepthStart + _renderDepthEnd + 1),
+    );
   }
 
   /// I don't think the way I implemented it is standard practice, but the gist is that I use a [ValueKey] unique to each element
@@ -271,7 +331,10 @@ class _CardPileState extends State<CardPile> {
     }
 
     // Also reset the sync buffer
-    _syncedBuffer = CircularBuffer<int>.of(List.generate(currentWindow.length, (i) => i), _renderDepthStart + _renderDepthEnd + 1);
+    _syncedBuffer = CircularBuffer<int>.of(
+      List.generate(currentWindow.length, (i) => i),
+      _renderDepthStart + _renderDepthEnd + 1,
+    );
 
     // Have all of these changes take effect
     setState(() {
@@ -393,7 +456,11 @@ class _CardPileState extends State<CardPile> {
     /// Also, this is required since we want to be able to identify each [Flashcard], or we may fail to rebuild them while preserving their state.
     /// The [_syncedBuffer] makes sure that the key is unique even if a [card] is present twice in the pile.
     /// FIXME Because of that [_syncedBuffer], I believe the inclusion of [styledCard] isn't necessary to identify the card anymore.
-    final GlobalValueKey<SwipeableState> currentKey = GlobalValueKey((_resetCount, styledCard, _syncedBuffer[cardIndex]));
+    final GlobalValueKey<SwipeableState> currentKey = GlobalValueKey((
+      _resetCount,
+      styledCard,
+      _syncedBuffer[cardIndex],
+    ));
 
     return Swipeable(
       key: currentKey,
@@ -513,12 +580,14 @@ class _CardPileState extends State<CardPile> {
         }
       }
     }
-    return output.reversed.toList(); // Reversing to match the direction of the pile
+    return output.reversed
+        .toList(); // Reversing to match the direction of the pile
   }
 
   @override
   Widget build(BuildContext context) {
-    final cardPileAlignment = getOrientation(context) == ScreenOrientation.landscape ? const Alignment(.0, -.15) : const Alignment(.0, -.1);
+    // Keep the card pile close to the deck action placed below it.
+    const cardPileAlignment = Alignment(.0, .9);
 
     return Stack(
       children: [
@@ -526,18 +595,26 @@ class _CardPileState extends State<CardPile> {
           alignment: cardPileAlignment,
           child: PleaseScaleMe(
             child: QuizEndCard(
-              displaySecondButton: !widget.review || (_endlessDeck is Deck && !_autoRemove),
+              displaySecondButton:
+                  !widget.review || (_endlessDeck is Deck && !_autoRemove),
               onSecondButton: (_endlessDeck is Deck)
                   ? () {
                       widget.st.clearDeck(_endlessDeck);
                       Navigator.of(context).pop();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackToast.bar(text: "Deck ${_endlessDeck.display} cleared successfully".tr(context), confused: false),
+                        SnackToast.bar(
+                          text:
+                              "Deck ${_endlessDeck.display} cleared successfully"
+                                  .tr(context),
+                          confused: false,
+                        ),
                       );
                     }
                   : _reset,
               // Clear deck button is available only in endless mode.
-              secondButtonType: (_endlessDeck is Deck) ? SecondButtonType.clearDeck : SecondButtonType.restart,
+              secondButtonType: (_endlessDeck is Deck)
+                  ? SecondButtonType.clearDeck
+                  : SecondButtonType.restart,
             ),
           ),
         ),

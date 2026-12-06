@@ -8,7 +8,6 @@ import "package:hifumi/widgets/seasoning/snack_toast.dart";
 import "package:hifumi/pages/quiz/quiz_header.dart";
 import "package:hifumi/pages/quiz/card_pile/card_pile.dart";
 import "package:hifumi/pages/quiz/quiz_combo_button.dart";
-import "package:url_launcher/url_launcher.dart";
 
 /// Probably the most important page of the app.
 /// This is where you play your (flash)cards.
@@ -64,18 +63,19 @@ class _QuizPageState extends State<QuizPage> {
     super.initState();
     _node = FocusNode(debugLabel: "cardToFlip");
 
-    // If we're in a review, only allow to remove from said deck
-    _targetDeckInsert = switch (widget.review) {
-      true => widget.st.readTargetDeckReview(),
-      false => widget.st.readTargetDeckInsert(),
-    };
+    // Finite reviews act on their source deck; quizzes and endless reviews use the selected target deck.
+    _targetDeckInsert = (widget.review && !widget.st.readReviewEndlessMode())
+        ? widget.st.readTargetDeckReview()
+        : widget.st.readTargetDeckInsert();
 
     // If we're dealing with a regular quiz
     if (!widget.review) {
       _quizSource = "Q";
 
       // Does the user want to be quizzed on all the words `= 0`, or only a finite number `int <number>` of them ?
-      int count = (widget.st.readQuizDrawWholeSelection().asBool) ? 0 : widget.st.readWordCountPerQuiz();
+      int count = (widget.st.readQuizDrawWholeSelection().asBool)
+          ? 0
+          : widget.st.readWordCountPerQuiz();
 
       // List of lessons to pick words from
       List<LessonNumber> lessons = widget.st.readSelectedLessons();
@@ -84,17 +84,31 @@ class _QuizPageState extends State<QuizPage> {
       QuizWordFilter filter = widget.st.readQuizFilter();
 
       if (filter == QuizWordFilter.none) {
-        _flashcards = dealCardsFromLessons(widget.st, widget.ds, lessons, count);
+        _flashcards = dealCardsFromLessons(
+          widget.st,
+          widget.ds,
+          lessons,
+          count,
+        );
       } else {
         // Else we know [filter] == [QuizWordFilter.mastered]
-        _flashcards = dealCardsFromMistakes(widget.st, widget.ds, lessons, count);
+        _flashcards = dealCardsFromMistakes(
+          widget.st,
+          widget.ds,
+          lessons,
+          count,
+        );
         // It may happen that all words from the selection have been mastered
         if (_flashcards.isEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             // In that case we pop back out of the quiz
             Navigator.of(context).pop();
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackToast.bar(text: "You've mastered all the words in your selection. Check the filter you set !".tr(context)),
+              SnackToast.bar(
+                text:
+                    "You've mastered all the words in your selection. Check the filter you set !"
+                        .tr(context),
+              ),
             );
           });
         }
@@ -124,17 +138,6 @@ class _QuizPageState extends State<QuizPage> {
     _deckButtonAddOrRemove = !_isInDeck(_targetDeckInsert);
   }
 
-  /// Jisho FTW c:
-  void _openJisho() async {
-    // Safety check, do not attempt to open Jisho if we reached the end of the quiz
-    if (_currentCard is Flashcard) {
-      final Uri url = Uri.parse(_currentCard!.jishoURL);
-      if (await canLaunchUrl(url)) {
-        await launchUrl(url);
-      }
-    }
-  }
-
   /// Does the card currently on top of the deck represent a word that is in [deck] ?
   /// If yes, we may want to do something (turn the add to deck button red for example)
   bool _isInDeck(Deck deck) {
@@ -145,7 +148,8 @@ class _QuizPageState extends State<QuizPage> {
 
   /// This name is wayy too long, gives me VBA flashbacks ww
   void _updateDeckButtonAddOrRemove(Deck deck) {
-    if (_currentCard is Flashcard && widget.st.isInDeck(_currentCard!.id, deck)) {
+    if (_currentCard is Flashcard &&
+        widget.st.isInDeck(_currentCard!.id, deck)) {
       setState(() {
         _deckButtonAddOrRemove = false;
       });
@@ -183,11 +187,7 @@ class _QuizPageState extends State<QuizPage> {
         if (event is KeyDownEvent && event is! KeyRepeatEvent) {
           switch (event.logicalKey) {
             case LogicalKeyboardKey.arrowUp:
-              // Don't do anything if we're in endless mode
-              (widget.review && widget.st.readReviewEndlessMode()) ? null : _handleDeckButton(_targetDeckInsert);
-              return KeyEventResult.handled;
-            case LogicalKeyboardKey.arrowDown:
-              _openJisho();
+              _handleDeckButton(_targetDeckInsert);
               return KeyEventResult.handled;
             case _:
               return KeyEventResult.ignored;
@@ -197,61 +197,49 @@ class _QuizPageState extends State<QuizPage> {
         }
       },
       child: Scaffold(
-        body: Stack(
-          children: <Widget>[
-            SafeArea(
-              child: Column(
-                children: <Widget>[
-                  QuizHeader(percentage: _quizProgress, source: _quizSource),
-                  Expanded(
-                    child: Container(),
-                  ),
-                  QuizComboButton(
-                    onPrimaryLeft: () => _openJisho(),
-                    onPrimaryRight: () => _handleDeckButton(_targetDeckInsert),
-                    onSecondaryRight: () => tray
-                        .showTrayDialog(
-                          context: context,
-                          backgroundColor: LightTheme.base,
-                          pillColor: LightTheme.darkAccent,
-                          child: DeckInsertSection(st: widget.st),
-                        )
-                        .then((_) {
-                          setState(
-                            () {
-                              _targetDeckInsert = widget.st.readTargetDeckInsert();
-                            },
-                          );
-                          _updateDeckButtonAddOrRemove(_targetDeckInsert);
-                        }),
-                    selectedDeck: _targetDeckInsert,
-                    rightEnabled: _deckButtonAddOrRemove,
-                    config: (widget.review)
-                        ? (widget.st.readReviewEndlessMode())
-                              ? ComboButtonConfig.onlyJisho
-                              : ComboButtonConfig.standardWithoutDeckSelector
-                        : ComboButtonConfig.standard,
-                  ),
-                  const SizedBox(height: 26.0),
-                ],
+        body: SafeArea(
+          child: Column(
+            children: <Widget>[
+              QuizHeader(percentage: _quizProgress, source: _quizSource),
+              Expanded(
+                child: CardPile(
+                  st: widget.st,
+                  cardList: _flashcards,
+                  review: widget.review,
+                  onChange: (card, progress) {
+                    // Setting the state because we want the stateless progress bar to update.
+                    setState(() {
+                      _currentCard = card;
+                      _quizProgress = progress;
+                      _deckButtonAddOrRemove = !_isInDeck(_targetDeckInsert);
+                    });
+                  },
+                ),
               ),
-            ),
-            SafeArea(
-              child: CardPile(
-                st: widget.st,
-                cardList: _flashcards,
-                review: widget.review,
-                onChange: (card, progress) {
-                  // Setting the state because we want the stateless progress bar to update.
-                  setState(() {
-                    _currentCard = card;
-                    _quizProgress = progress;
-                    _deckButtonAddOrRemove = !_isInDeck(_targetDeckInsert);
-                  });
-                },
+              QuizComboButton(
+                onPrimaryRight: () => _handleDeckButton(_targetDeckInsert),
+                onSecondaryRight: () => tray
+                    .showTrayDialog(
+                      context: context,
+                      backgroundColor: LightTheme.base,
+                      pillColor: LightTheme.darkAccent,
+                      child: DeckInsertSection(st: widget.st),
+                    )
+                    .then((_) {
+                      setState(() {
+                        _targetDeckInsert = widget.st.readTargetDeckInsert();
+                      });
+                      _updateDeckButtonAddOrRemove(_targetDeckInsert);
+                    }),
+                selectedDeck: _targetDeckInsert,
+                rightEnabled: _deckButtonAddOrRemove,
+                config: (widget.review && !widget.st.readReviewEndlessMode())
+                    ? ComboButtonConfig.standardWithoutDeckSelector
+                    : ComboButtonConfig.standard,
               ),
-            ),
-          ],
+              const SizedBox(height: 26.0),
+            ],
+          ),
         ),
       ),
     );
