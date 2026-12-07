@@ -20,6 +20,7 @@ class SPKeyring {
   static const String   BOOK_ONE_EDITION            = "bookOneEdition";
   static const String   BOOK_TWO_EDITION            = "bookTwoEdition";
   static const String   SELECTED_LESSONS            = "selectedLessons";
+  static const String   IMPORTED_ANKI_LESSONS       = "importedAnkiLessons";
   static const String   QUIZ_DRAW_WHOLE_SELECTION   = "quizDrawWholeSelection";
   static const String   QUIZ_WORD_COUNT             = "quizWordCount";
   static const String   QUIZ_WORD_FILTER            = "quizWordFilter";

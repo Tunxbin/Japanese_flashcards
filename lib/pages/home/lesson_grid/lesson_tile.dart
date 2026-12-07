@@ -116,6 +116,12 @@ class LessonTileState extends State<LessonTile> {
   Widget _buildTile(BuildContext context) {
     final bool compact = (getLessonTilesCrossCount(context) < 0);
     final Color baseColor = LightTheme.base;
+    final bool imported = widget.ds.isImportedLesson(widget.lesson);
+    final String lessonLabel = imported
+        ? widget.ds.lessonTitle(widget.lesson)
+        : (widget.lesson.toString().length == 2)
+        ? widget.lesson.toString()
+        : "0${widget.lesson}";
 
     return IslandButton(
       backgroundColor: (isSelected) ? LightTheme.greenLighter : baseColor,
@@ -145,11 +151,11 @@ class LessonTileState extends State<LessonTile> {
                 child: Align(
                   alignment: const Alignment(.0, -.15),
                   child: Text(
-                    (widget.lesson.toString().length == 2)
-                        ? widget.lesson.toString()
-                        : "0${widget.lesson}",
+                    lessonLabel,
+                    maxLines: imported ? 2 : 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 30.0,
+                      fontSize: imported ? 16.0 : 30.0,
                       color: LightTheme.textColorDimmer,
                       fontWeight: FontWeight.w500,
                     ),

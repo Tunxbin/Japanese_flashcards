@@ -101,7 +101,7 @@ class LessonGrid extends StatelessWidget {
           return GrammarTile(ds: ds);
         }
 
-        final LessonNumber currentNumber = index;
+        final LessonNumber currentNumber = this.lessonNumbers[index - 1];
         return LessonTile(
           key: this.keyMap[currentNumber],
           ds: ds,

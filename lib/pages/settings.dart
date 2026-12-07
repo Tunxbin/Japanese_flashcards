@@ -1,13 +1,16 @@
 import "dart:async";
+import "dart:typed_data";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart" show PlatformException;
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/services/services_barrel.dart";
-import "package:hifumi/widgets/seasoning/app_logo.dart";
 import "package:hifumi/pages/settings/edition_picker.dart";
 import "package:hifumi/pages/settings/language_picker.dart";
 import "package:hifumi/widgets/seasoning/snack_toast.dart";
 import "package:hifumi/pages/settings/side_picker.dart";
 import "package:flutter_settings_ui/flutter_settings_ui.dart";
+import "package:file_picker/file_picker.dart";
+import "package:sqlite3/common.dart" show SqliteException;
 
 /// The settings page.
 class Settings extends StatefulWidget {
@@ -33,6 +36,108 @@ class _SettingsState extends State<Settings> {
   late bool _performance;
   late bool _contrast;
   late bool _darkMode;
+
+  Future<void> _importAnkiPackage() async {
+    FilePickerResult? result;
+    try {
+      result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const ["apkg"],
+        withData: true,
+      );
+    } on PlatformException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackToast.bar(text: "Could not read the file".tr(context)),
+      );
+      return;
+    }
+    if (!mounted) return;
+    if (result == null || result.files.isEmpty) return;
+
+    final Uint8List? bytes = result.files.single.bytes;
+    if (bytes == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackToast.bar(text: "Could not read the file".tr(context)),
+      );
+      return;
+    }
+
+    try {
+      final imported = await AnkiImporter.importPackageAsync(bytes);
+      if (imported.isEmpty) {
+        throw const FormatException(
+          "No vocabulary cards with Japanese and meaning fields were found.",
+        );
+      }
+
+      final List<Map<String, dynamic>> saved = widget.st
+          .readImportedAnkiLessons();
+      final int firstId = widget.ds.nextImportedLessonId;
+      for (int i = 0; i < imported.length; i++) {
+        final lesson = imported[i];
+        final int id = firstId + i;
+        saved.add({
+          "id": id,
+          "title": lesson.title,
+          "words": [
+            for (
+              int wordIndex = 0;
+              wordIndex < lesson.words.length;
+              wordIndex++
+            )
+              {
+                "id": [id, wordIndex + 1],
+                "edition": [1, 2],
+                "kanji": lesson.words[wordIndex]["kanji"],
+                "kana": lesson.words[wordIndex]["kana"],
+                "meaning": {"vi": lesson.words[wordIndex]["meaning"]},
+                if (lesson.words[wordIndex]["audio"] != null)
+                  "audio": lesson.words[wordIndex]["audio"],
+                if (lesson.words[wordIndex]["audioName"] != null)
+                  "audioName": lesson.words[wordIndex]["audioName"],
+              },
+          ],
+        });
+      }
+
+      final bool stored = await widget.st.writeImportedAnkiLessons(saved);
+      if (!stored) {
+        throw const FormatException(
+          "The imported deck could not be saved in local storage.",
+        );
+      }
+      for (int i = 0; i < imported.length; i++) {
+        widget.st.addSelectedLesson(firstId + i);
+      }
+
+      if (!mounted) return;
+      Navigator.of(context).pushNamedAndRemoveUntil(
+        "/",
+        (Route<dynamic> _) => false,
+      );
+    } on FormatException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackToast.bar(
+          text:
+              "${"Could not import Anki file".tr(context)}: ${error.message.tr(context)}",
+        ),
+      );
+    } on SqliteException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackToast.bar(
+          text: "${"Could not import Anki file".tr(context)}: ${error.message}",
+        ),
+      );
+    } on PlatformException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackToast.bar(text: "Could not import Anki file".tr(context)),
+      );
+    }
+  }
 
   @override
   void initState() {
@@ -407,6 +512,18 @@ class _SettingsState extends State<Settings> {
               ),
             ),
             tiles: <AbstractSettingsTile>[
+              SettingsTile(
+                leading: const Icon(Icons.library_add),
+                title: Text(
+                  "Import Anki deck".tr(context),
+                  style: cmonApplyTheFontPlease,
+                ),
+                value: Text(
+                  "Add Anki decks as vocabulary lessons".tr(context),
+                  style: cmonApplyTheFontPlease,
+                ),
+                onPressed: (_) => _importAnkiPackage(),
+              ),
               SettingsTile(
                 leading: const Icon(Icons.cloud_upload_rounded),
                 title: Text(

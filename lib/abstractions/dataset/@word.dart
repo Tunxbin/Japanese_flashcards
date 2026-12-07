@@ -2,6 +2,7 @@ import "package:hifumi/abstractions/dataset/@ds_language.dart";
 import "package:hifumi/abstractions/dataset/ds_keyring.dart";
 import "package:hifumi/abstractions/dataset/@word_id.dart";
 import "package:hifumi/abstractions/dataset/@edition.dart";
+import "dart:convert";
 
 /// Raw word data from the dataset, before conversion to [Word] class.
 typedef WordYAML = Map<String, dynamic>;
@@ -16,6 +17,8 @@ class Word {
   late final String hanViet;
   late final Map<DSLanguage, String> meaning;
   late final bool hasKanji;
+  late final String? audio;
+  late final String? audioName;
 
   Word({
     required WordYAML wordYAML,
@@ -39,7 +42,11 @@ class Word {
         lang: wordYAML[DSKeyring.WORD_MEANING][lang.name] ?? "placeholder",
     };
     this.hasKanji = wordYAML[DSKeyring.WORD_KANJI] is String;
+    this.audio = wordYAML["audio"] as String?;
+    this.audioName = wordYAML["audioName"] as String?;
   }
+
+  List<int>? get audioBytes => audio == null ? null : base64Decode(audio!);
 
   @override
   String toString() {

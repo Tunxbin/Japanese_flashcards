@@ -4,6 +4,18 @@ import "package:hifumi/services/services_barrel.dart";
 import "package:hifumi/abstractions/@symbols.dart";
 import "package:hifumi/pages/quiz/card_pile/card_element.dart";
 
+String? _audioMimeType(String? audio) {
+  if (audio == null) return null;
+  final String extension = audio.split(".").last.toLowerCase();
+  return switch (extension) {
+    "ogg" || "oga" => "audio/ogg",
+    "wav" => "audio/wav",
+    "m4a" => "audio/mp4",
+    "aac" => "audio/aac",
+    _ => "audio/mpeg",
+  };
+}
+
 /// ! TW : spaghetti code.
 ///
 /// Turns a word and its data into a collection of [CardElement].
@@ -20,6 +32,7 @@ List<List<CardElement>> _cardElementBuilder(
       (ds.getSupportedLanguages.contains(userPreferences.language))
       ? userPreferences.language
       : DSLanguage.vi;
+  final List<int>? audioBytes = word.audioBytes;
 
   /* ------------------------------- CARD FRONT ------------------------------- */
 
@@ -35,6 +48,8 @@ List<List<CardElement>> _cardElementBuilder(
         fontSize: fontSizeHandler(Symbols.japanese, word.withKanji.length),
         symbols: Symbols.japanese,
         fadeText: !displayKanji,
+        audioBytes: audioBytes,
+        audioMimeType: _audioMimeType(word.audioName),
       ),
     );
   }
@@ -45,6 +60,8 @@ List<List<CardElement>> _cardElementBuilder(
         text: word.kana,
         fontSize: fontSizeHandler(Symbols.japanese, word.kana.length),
         symbols: Symbols.japanese,
+        audioBytes: userPreferences.cardFrontKanji ? null : audioBytes,
+        audioMimeType: _audioMimeType(word.audioName),
       ),
     );
   }
@@ -94,6 +111,8 @@ List<List<CardElement>> _cardElementBuilder(
         fontSize: fontSizeHandler(Symbols.japanese, word.withKanji.length),
         symbols: Symbols.japanese,
         fadeText: !displayKanji,
+        audioBytes: audioBytes,
+        audioMimeType: _audioMimeType(word.audioName),
       ),
     );
   }
@@ -104,9 +123,12 @@ List<List<CardElement>> _cardElementBuilder(
         text: word.kana,
         fontSize: fontSizeHandler(Symbols.japanese, word.kana.length),
         symbols: Symbols.japanese,
+        audioBytes: userPreferences.cardBackKanji ? null : audioBytes,
+        audioMimeType: _audioMimeType(word.audioName),
       ),
     );
   }
+
   if (userPreferences.cardBackRomaji && ds.hasRomaji) {
     output[1].add(
       CardElement(

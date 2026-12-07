@@ -71,6 +71,7 @@ class _LoadingState extends State<Loading> {
     final DSInterface ds = DSInterface(
       bookOneEdition: st.readEdition(Book.one),
       bookTwoEdition: st.readEdition(Book.two),
+      importedLessons: st.readImportedAnkiLessons(),
     );
     await ds.init();
 

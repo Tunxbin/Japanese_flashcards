@@ -20,10 +20,13 @@ class DSInterface {
   /// User-selected editions at load time.
   final Edition bookOneEdition;
   final Edition bookTwoEdition;
+  final List<Map<String, dynamic>> importedLessons;
+  final Map<LessonNumber, String> _importedLessonTitles = {};
 
   DSInterface({
     required this.bookOneEdition,
     required this.bookTwoEdition,
+    this.importedLessons = const [],
   });
 
   /// Wake it up gently.
@@ -32,6 +35,17 @@ class DSInterface {
       'assets/anki/minna-no-ds.json',
     );
     this.dataset = json.decode(jsonString) as Map<String, dynamic>;
+    for (final imported in importedLessons) {
+      final int id = imported["id"] as int;
+      final String key = "imported-lesson-$id";
+      final List<dynamic> words = imported["words"] as List<dynamic>;
+      this.dataset[key] = words;
+      (this.dataset[DSKeyring.LESSONS] as List<dynamic>).add({
+        DSKeyring.LESSON_NUMBER: id,
+        DSKeyring.LESSON_KEY: key,
+      });
+      _importedLessonTitles[id] = imported["title"] as String;
+    }
     final grammarJson = await rootBundle.loadString(
       'assets/anki/grammar.json',
     );
@@ -65,10 +79,21 @@ class DSInterface {
     final List<dynamic> lessons = this.dataset[DSKeyring.LESSONS];
     return lessons
         .map<LessonNumber>(
-          (lesson) => lesson[DSKeyring.LESSON_NUMBER] as LessonNumber,
+          (lesson) => int.parse(
+            lesson[DSKeyring.LESSON_NUMBER].toString(),
+          ),
         )
         .toList();
   }
+
+  bool isImportedLesson(LessonNumber number) =>
+      _importedLessonTitles.containsKey(number);
+
+  String lessonTitle(LessonNumber number) =>
+      _importedLessonTitles[number] ?? "Lesson $number";
+
+  int get nextImportedLessonId =>
+      (_allLessonNumbers.isEmpty ? 0 : _allLessonNumbers.reduce(max)) + 1;
 
   /// Returns all available lessons from the dataset as a list of [LessonNumber].
   List<LessonNumber> get lessonNumbers => this._allLessonNumbers;
@@ -137,9 +162,11 @@ class DSInterface {
   List<Word> _pruneToEditions(List<Word> wordList) {
     return wordList
         .where(
-          (word) => (word.id[DSKeyring.ID_INDEX_LESSON] <= 25)
-              ? word.edition.contains(this.bookOneEdition)
-              : word.edition.contains(this.bookTwoEdition),
+          (word) =>
+              isImportedLesson(word.id[DSKeyring.ID_INDEX_LESSON]) ||
+              ((word.id[DSKeyring.ID_INDEX_LESSON] <= 25)
+                  ? word.edition.contains(this.bookOneEdition)
+                  : word.edition.contains(this.bookTwoEdition)),
         )
         .toList();
   }

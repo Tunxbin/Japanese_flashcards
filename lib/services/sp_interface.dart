@@ -1,5 +1,4 @@
 import "dart:convert";
-import "dart:math";
 import "dart:io";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
@@ -412,6 +411,82 @@ class SPInterface {
     return LessonNumberToolkit.fromList(currentLessons);
   }
 
+  List<Map<String, dynamic>> readImportedAnkiLessons() {
+    final String? value = _sp.getString(K.IMPORTED_ANKI_LESSONS);
+    if (value == null) return <Map<String, dynamic>>[];
+    final List<Map<String, dynamic>>? decoded = _parseImportedAnkiLessons(
+      value,
+    );
+    if (decoded == null) {
+      throw const FormatException("Imported Anki lesson data is invalid.");
+    }
+    return decoded;
+  }
+
+  Future<bool> writeImportedAnkiLessons(
+    List<Map<String, dynamic>> lessons,
+  ) => _sp.setString(K.IMPORTED_ANKI_LESSONS, jsonEncode(lessons));
+
+  List<Map<String, dynamic>>? _parseImportedAnkiLessons(String? value) {
+    if (value == null) return <Map<String, dynamic>>[];
+    try {
+      final dynamic decoded = jsonDecode(value);
+      if (decoded is! List) return null;
+
+      final List<Map<String, dynamic>> lessons = [];
+      final Set<int> ids = {};
+      for (final dynamic item in decoded) {
+        if (item is! Map<String, dynamic> ||
+            item["id"] is! int ||
+            item["title"] is! String ||
+            item["words"] is! List) {
+          return null;
+        }
+        final int lessonId = item["id"] as int;
+        final List<dynamic> words = item["words"] as List<dynamic>;
+        if (lessonId < 1 || !ids.add(lessonId) || words.isEmpty) return null;
+
+        for (int i = 0; i < words.length; i++) {
+          final dynamic word = words[i];
+          if (word is! Map<String, dynamic> ||
+              word["id"] is! List ||
+              word["edition"] is! List ||
+              word["kanji"] is! String ||
+              word["kana"] is! String ||
+              word["meaning"] is! Map<String, dynamic>) {
+            return null;
+          }
+          final List<dynamic> wordId = word["id"] as List<dynamic>;
+          final List<dynamic> edition = word["edition"] as List<dynamic>;
+          final Map<String, dynamic> meaning =
+              word["meaning"] as Map<String, dynamic>;
+          if (wordId.length != 2 ||
+              wordId[0] != lessonId ||
+              wordId[1] != i + 1 ||
+              wordId.any((value) => value is! int) ||
+              edition.any((value) => value is! int) ||
+              word["kana"] == "" ||
+              meaning["vi"] is! String ||
+              (word["audio"] != null && word["audio"] is! String) ||
+              (word["audioName"] != null && word["audioName"] is! String)) {
+            return null;
+          }
+          if (word["audio"] case final String audio) {
+            try {
+              base64Decode(audio);
+            } on FormatException {
+              return null;
+            }
+          }
+        }
+        lessons.add(item);
+      }
+      return lessons;
+    } on FormatException {
+      return null;
+    }
+  }
+
   /// Remove all [LessonNumber] from the (stored) list of selected lessons (in the main menu).
   void clearSelectedLessons() {
     this._sp.setStringList(K.SELECTED_LESSONS, <String>[]);
@@ -583,6 +658,23 @@ class SPInterface {
     final Map<String, dynamic> _snapshot = isLocal
         ? this.getSnapshot
         : snapshot;
+    final dynamic storedImportedLessons = _snapshot[K.IMPORTED_ANKI_LESSONS];
+    List<Map<String, dynamic>>? importedLessons =
+        _snapshot.containsKey(K.IMPORTED_ANKI_LESSONS) &&
+            storedImportedLessons is String
+        ? _parseImportedAnkiLessons(storedImportedLessons)
+        : null;
+    if (importedLessons != null &&
+        importedLessons.any(
+          (lesson) =>
+              ds.lessonNumbers.contains(lesson["id"] as int) &&
+              !ds.isImportedLesson(lesson["id"] as int),
+        )) {
+      importedLessons = null;
+    }
+    final Set<LessonNumber> validLessonNumbers =
+        ds.lessonNumbers.where((number) => !ds.isImportedLesson(number)).toSet()
+          ..addAll(importedLessons?.map((lesson) => lesson["id"] as int) ?? []);
     Map<String, dynamic>? output = isLocal ? null : Map.from(_snapshot);
 
     final Function(String) removeFn = isLocal
@@ -736,8 +828,6 @@ class SPInterface {
               if (value is! List)
                 fix.call();
               else {
-                final int minLesson = ds.lessonNumbers.reduce(min);
-                final int maxLesson = ds.lessonNumbers.reduce(max);
                 List<String> perhapsFixed = value
                     .where(
                       (element) {
@@ -746,8 +836,7 @@ class SPInterface {
                           LessonNumber? number = LessonNumber.tryParse(element);
                           output =
                               number is LessonNumber &&
-                              number >= minLesson &&
-                              number <= maxLesson;
+                              validLessonNumbers.contains(number);
                         } else {
                           output = false;
                         }
@@ -971,6 +1060,10 @@ class SPInterface {
                     .toList();
                 if (!(validCodes.contains(value))) fix();
               }
+            }
+          case K.IMPORTED_ANKI_LESSONS:
+            {
+              if (importedLessons == null) removeFn(key);
             }
           default:
             {

@@ -82,6 +82,18 @@ const Map<String, String> _vietnamese = {
   "Data": "Dữ liệu",
   "Import": "Nhập",
   "Import your progress from a file": "Nhập tiến độ học từ tệp",
+  "Import Anki deck": "Nhập bộ thẻ Anki",
+  "Add Anki decks as vocabulary lessons":
+      "Thêm các bộ thẻ Anki thành bài từ vựng",
+  "Could not import Anki file": "Không thể nhập tệp Anki",
+  "No vocabulary cards with Japanese and meaning fields were found.":
+      "Không tìm thấy thẻ có cả từ tiếng Nhật và nghĩa.",
+  "No Anki collection database was found.":
+      "Không tìm thấy cơ sở dữ liệu Anki trong tệp.",
+  "The imported deck could not be saved in local storage.":
+      "Không thể lưu bộ thẻ đã nhập vào bộ nhớ thiết bị.",
+  "Play pronunciation": "Phát âm",
+  "Could not play pronunciation": "Không thể phát âm thanh",
   "Could not read the file": "Không thể đọc tệp",
   "Export": "Xuất",
   "Export your progress to a file": "Xuất tiến độ học ra tệp",
