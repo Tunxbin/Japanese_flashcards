@@ -4,3 +4,4 @@ export "package:hifumi/pages/loading.dart";
 export "package:hifumi/pages/home.dart";
 export "package:hifumi/pages/quiz.dart";
 export "package:hifumi/pages/multiple_choice_quiz.dart";
+export "package:hifumi/pages/writing_review.dart";

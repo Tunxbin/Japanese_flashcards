@@ -150,7 +150,8 @@ class _HomeState extends State<Home> {
   }
 
   void _onPrimaryRight() {
-    if (widget.st.readReviewMultipleChoice()) {
+    if (widget.st.readReviewMultipleChoice() ||
+        widget.st.readReviewWritingMode()) {
       if (_selection.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackToast.bar(text: "Select a lesson first".tr(context)),
@@ -160,7 +161,9 @@ class _HomeState extends State<Home> {
 
       Navigator.pushNamed(
         context,
-        "/multiple-choice",
+        widget.st.readReviewWritingMode()
+            ? "/writing-review"
+            : "/multiple-choice",
         arguments: {
           "st": widget.st,
           "ds": widget.ds,

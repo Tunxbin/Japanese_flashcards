@@ -33,8 +33,10 @@ class Defaults {
   static const Deck             SEL_DECK_REVIEW             = Deck.one;
   static const Deck             SEL_DECK_INSERT             = Deck.one;
   static const bool             REVIEW_MULTIPLE_CHOICE      = false;
+  static const bool             REVIEW_WRITING              = false;
   static const bool             MULTIPLE_CHOICE_ENDLESS     = false;
   static const int              MULTIPLE_CHOICE_COUNT       = 20;
+  static const bool             MULTIPLE_CHOICE_SHOW_KANA   = true;
   static const bool             ENDLESS                     = false;
   static const bool             AUTOREMOVE                  = false;
   static const bool             PERFORMANCE_MODE            = false;

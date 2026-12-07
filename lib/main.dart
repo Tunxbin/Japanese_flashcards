@@ -113,6 +113,16 @@ void main() => runApp(
                         as List<LessonNumber>,
               ),
             );
+          case '/writing-review':
+            return MaterialPageRoute(
+              builder: (context) => WritingReviewPage(
+                st: (settings.arguments as Map)["st"] as SPInterface,
+                ds: (settings.arguments as Map)["ds"] as DSInterface,
+                lessons:
+                    (settings.arguments as Map)["lessons"]
+                        as List<LessonNumber>,
+              ),
+            );
           case '/settings':
             return MaterialPageRoute(
               builder: (context) => Settings(

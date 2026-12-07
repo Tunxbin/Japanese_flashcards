@@ -28,8 +28,10 @@ class SPKeyring {
   static const String   TARGET_DECK_REVIEW          = "targetDeckReview";
   static const String   TARGET_DECK_INSERT          = "targetDeckInsert";
   static const String   REVIEW_MULTIPLE_CHOICE      = "reviewMultipleChoice";
+  static const String   REVIEW_WRITING              = "reviewWriting";
   static const String   MULTIPLE_CHOICE_ENDLESS     = "multipleChoiceEndless";
   static const String   MULTIPLE_CHOICE_COUNT       = "multipleChoiceCount";
+  static const String   MULTIPLE_CHOICE_SHOW_KANA   = "multipleChoiceShowKana";
   static const String   ENDLESS                     = "endlessMode";
   static const String   AUTOREMOVE                  = "endlessAutoremove";
   static const String   PERFORMANCE_MODE            = "performanceMode";

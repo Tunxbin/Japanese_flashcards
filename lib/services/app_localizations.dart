@@ -208,6 +208,16 @@ const Map<String, String> _vietnamese = {
   "Review mode": "Kiểu ôn tập",
   "Deck review": "Ôn tập bộ thẻ",
   "Multiple choice": "Trắc nghiệm",
+  "Writing practice": "Luyện viết",
+  "Practice settings": "Cài đặt luyện tập",
+  "Show kana above kanji": "Hiện kana phía trên kanji",
+  "Display a kana reading above Japanese prompts.":
+      "Hiện cách đọc kana phía trên câu hỏi tiếng Nhật.",
+  "Write the Japanese word": "Nhập từ tiếng Nhật",
+  "Submit answer": "Nộp đáp án",
+  "Enter an answer first.": "Hãy nhập đáp án trước.",
+  "Select at least one lesson with vocabulary.":
+      "Hãy chọn ít nhất một bài có từ vựng.",
   "Multiple-choice settings": "Cài đặt trắc nghiệm",
   "Uses the lessons selected on the home screen.":
       "Dùng các bài học được chọn ở màn hình chính.",

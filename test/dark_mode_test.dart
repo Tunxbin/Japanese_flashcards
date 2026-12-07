@@ -83,6 +83,11 @@ void main() {
     );
 
     expect(
+      tester.getSize(tileButton("grammar-tile")).height,
+      tester.getSize(tileButton("lesson-tile")).height,
+    );
+
+    expect(
       tester.widget<IslandButton>(tileButton("grammar-tile")).backgroundColor,
       Colors.white,
     );

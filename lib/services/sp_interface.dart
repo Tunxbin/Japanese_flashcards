@@ -278,6 +278,14 @@ class SPInterface {
     this._sp.setBool(K.REVIEW_MULTIPLE_CHOICE, value);
   }
 
+  bool readReviewWritingMode() {
+    return this._sp.getBool(K.REVIEW_WRITING) ?? D.REVIEW_WRITING;
+  }
+
+  void writeReviewWritingMode(bool value) {
+    this._sp.setBool(K.REVIEW_WRITING, value);
+  }
+
   bool readMultipleChoiceEndlessMode() {
     return this._sp.getBool(K.MULTIPLE_CHOICE_ENDLESS) ??
         D.MULTIPLE_CHOICE_ENDLESS;
@@ -293,6 +301,15 @@ class SPInterface {
 
   void writeMultipleChoiceCount(int value) {
     this._sp.setInt(K.MULTIPLE_CHOICE_COUNT, value);
+  }
+
+  bool readMultipleChoiceShowKana() {
+    return this._sp.getBool(K.MULTIPLE_CHOICE_SHOW_KANA) ??
+        D.MULTIPLE_CHOICE_SHOW_KANA;
+  }
+
+  void writeMultipleChoiceShowKana(bool value) {
+    this._sp.setBool(K.MULTIPLE_CHOICE_SHOW_KANA, value);
   }
 
   /// Check whether a [WordID] is present in [deck].
@@ -749,7 +766,11 @@ class SPInterface {
 
           /// Must be : [bool]
           /// !>> delete entry
-          case K.QUIZ_DRAW_WHOLE_SELECTION:
+          case K.QUIZ_DRAW_WHOLE_SELECTION ||
+              K.REVIEW_MULTIPLE_CHOICE ||
+              K.REVIEW_WRITING ||
+              K.MULTIPLE_CHOICE_ENDLESS ||
+              K.MULTIPLE_CHOICE_SHOW_KANA:
             {
               fix() {
                 removeFn(key);
@@ -765,7 +786,7 @@ class SPInterface {
           /// With values :
           ///   * [D.WORD_COUNT_MIN] <= _ <= [D.WORD_COUNT_MAX]
           /// !>> delete entry
-          case K.QUIZ_WORD_COUNT:
+          case K.QUIZ_WORD_COUNT || K.MULTIPLE_CHOICE_COUNT:
             {
               fix() {
                 removeFn(key);

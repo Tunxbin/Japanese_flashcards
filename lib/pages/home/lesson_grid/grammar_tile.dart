@@ -35,6 +35,7 @@ class GrammarTile extends StatelessWidget {
       offset: 4.0,
       onTap: openContents,
       onLongPress: openContents,
+      smartExpand: true,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

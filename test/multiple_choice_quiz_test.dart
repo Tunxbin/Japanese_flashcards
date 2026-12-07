@@ -43,6 +43,19 @@ void main() {
       expect(find.byKey(ValueKey("answer-$index")), findsOneWidget);
     }
 
+    final firstAnswer = tester.getRect(
+      find.byKey(const ValueKey("answer-0")),
+    );
+    final secondAnswer = tester.getRect(
+      find.byKey(const ValueKey("answer-1")),
+    );
+    final thirdAnswer = tester.getRect(
+      find.byKey(const ValueKey("answer-2")),
+    );
+    expect(firstAnswer.left, lessThan(secondAnswer.left));
+    expect(firstAnswer.top, closeTo(secondAnswer.top, 0.1));
+    expect(thirdAnswer.top, greaterThan(firstAnswer.top));
+
     await tester.tap(find.byKey(const ValueKey("answer-0")));
     await tester.pumpAndSettle();
 

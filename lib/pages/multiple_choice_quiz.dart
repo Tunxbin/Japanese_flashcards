@@ -27,6 +27,7 @@ class _MultipleChoiceQuizPageState extends State<MultipleChoiceQuizPage> {
   final Random _random = Random();
   late final List<Word> _words;
   late final bool _endless;
+  late final bool _showKana;
   late final int _questionLimit;
   List<Word> _questionQueue = [];
   List<_AnswerOption> _options = [];
@@ -47,6 +48,7 @@ class _MultipleChoiceQuizPageState extends State<MultipleChoiceQuizPage> {
   void initState() {
     super.initState();
     _endless = widget.st.readMultipleChoiceEndlessMode();
+    _showKana = widget.st.readMultipleChoiceShowKana();
     _questionLimit = widget.st.readMultipleChoiceCount();
     _words = widget.ds
         .bakeWordPoolFromLessons(
@@ -165,39 +167,62 @@ class _MultipleChoiceQuizPageState extends State<MultipleChoiceQuizPage> {
 
   Widget _buildAnswerOption(int index) {
     final _AnswerOption option = _options[index];
-    Color backgroundColor = LightTheme.lightAccent;
-    Color borderColor = LightTheme.baseAccent;
-    Color textColor = LightTheme.textColor;
+    final (
+      Color backgroundColor,
+      Color borderColor,
+      Color textColor,
+    ) = switch (index) {
+      0 => (
+        LightTheme.redLighter,
+        LightTheme.red,
+        LightTheme.textColor,
+      ),
+      1 => (
+        LightTheme.blueLighter,
+        LightTheme.blueLight,
+        LightTheme.textColor,
+      ),
+      2 => (
+        LightTheme.orange,
+        LightTheme.orangeBorder,
+        LightTheme.orangeTextAccent,
+      ),
+      _ => (
+        LightTheme.greenLighter,
+        LightTheme.greenBorder,
+        LightTheme.textColor,
+      ),
+    };
+    Color answerBackground = backgroundColor;
+    Color answerBorder = borderColor;
+    Color answerText = textColor;
 
     if (_selectedIndex != null && option.isCorrect) {
-      backgroundColor = LightTheme.greenLighter;
-      borderColor = LightTheme.greenBorder;
-      textColor = LightTheme.forestGreen;
+      answerBackground = LightTheme.greenLighter;
+      answerBorder = LightTheme.greenBorder;
+      answerText = LightTheme.forestGreen;
     } else if (_selectedIndex == index && !option.isCorrect) {
-      backgroundColor = LightTheme.redLighter;
-      borderColor = LightTheme.red;
-      textColor = LightTheme.red;
+      answerBackground = LightTheme.redLighter;
+      answerBorder = LightTheme.red;
+      answerText = LightTheme.red;
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10.0),
-      child: IslandButton(
-        key: ValueKey("answer-$index"),
-        backgroundColor: backgroundColor,
-        borderColor: borderColor,
-        onTap: () => _selectAnswer(index),
-        smartExpand: true,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 13.0),
-          child: Center(
-            child: Text(
-              option.text,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: textColor,
-                fontSize: FontSizes.big,
-                fontFamily: _questionIsJapanese ? null : "NotoSansJP",
-              ),
+    return IslandButton(
+      key: ValueKey("answer-$index"),
+      backgroundColor: answerBackground,
+      borderColor: answerBorder,
+      onTap: () => _selectAnswer(index),
+      smartExpand: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 13.0),
+        child: Center(
+          child: Text(
+            option.text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: answerText,
+              fontSize: FontSizes.big,
+              fontFamily: _questionIsJapanese ? null : "NotoSansJP",
             ),
           ),
         ),
@@ -243,20 +268,24 @@ class _MultipleChoiceQuizPageState extends State<MultipleChoiceQuizPage> {
                 ),
               ),
               const SizedBox(height: 24.0),
-              ChicletAnimatedButton(
-                buttonHeight: 4.0,
-                buttonType: ChicletButtonTypes.roundedRectangle,
-                backgroundColor: LightTheme.blue,
-                foregroundColor: LightTheme.base,
-                buttonColor: LightTheme.blueBorder,
-                onPressed: _restart,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18.0),
-                  child: Text(
-                    "Try again".tr(context),
-                    style: const TextStyle(
-                      fontSize: FontSizes.huge,
-                      fontWeight: FontWeight.bold,
+              SizedBox(
+                width: 240.0,
+                child: ChicletAnimatedButton(
+                  buttonHeight: 4.0,
+                  buttonType: ChicletButtonTypes.roundedRectangle,
+                  backgroundColor: LightTheme.blue,
+                  foregroundColor: LightTheme.base,
+                  buttonColor: LightTheme.blueBorder,
+                  onPressed: _restart,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                    child: Text(
+                      "Try again".tr(context),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: FontSizes.huge,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
@@ -319,19 +348,57 @@ class _MultipleChoiceQuizPageState extends State<MultipleChoiceQuizPage> {
                       borderRadius: BorderRadius.circular(20.0),
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      questionText,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: LightTheme.textColor,
-                        fontSize: FontSizes.colossal,
-                        fontFamily: _questionIsJapanese ? "NotoSansJP" : null,
-                      ),
-                    ),
+                    child: _questionIsJapanese
+                        ? Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_showKana &&
+                                  question.kana != question.withKanji)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 6.0),
+                                  child: Text(
+                                    question.kana,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: LightTheme.textColorDim,
+                                      fontSize: FontSizes.medium,
+                                      fontFamily: "NotoSansJP",
+                                    ),
+                                  ),
+                                ),
+                              Text(
+                                questionText,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: LightTheme.textColor,
+                                  fontSize: FontSizes.colossal,
+                                  fontFamily: "NotoSansJP",
+                                ),
+                              ),
+                            ],
+                          )
+                        : Text(
+                            questionText,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: LightTheme.textColor,
+                              fontSize: FontSizes.colossal,
+                            ),
+                          ),
                   ),
                   const SizedBox(height: 20.0),
-                  for (int index = 0; index < _options.length; index++)
-                    _buildAnswerOption(index),
+                  GridView.count(
+                    crossAxisCount: 2,
+                    mainAxisExtent: 100.0,
+                    crossAxisSpacing: 12.0,
+                    mainAxisSpacing: 12.0,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: List<Widget>.generate(
+                      _options.length,
+                      _buildAnswerOption,
+                    ),
+                  ),
                   if (_selectedIndex != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4.0),
@@ -355,22 +422,26 @@ class _MultipleChoiceQuizPageState extends State<MultipleChoiceQuizPage> {
             if (_selectedIndex != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 18.0),
-                child: ChicletAnimatedButton(
-                  buttonHeight: 4.0,
-                  buttonType: ChicletButtonTypes.roundedRectangle,
-                  backgroundColor: LightTheme.blue,
-                  foregroundColor: LightTheme.base,
-                  buttonColor: LightTheme.blueBorder,
-                  onPressed: _nextQuestion,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18.0),
-                    child: Text(
-                      !_endless && _answeredCount >= _questionLimit
-                          ? "See results".tr(context)
-                          : "Next question".tr(context),
-                      style: const TextStyle(
-                        fontSize: FontSizes.huge,
-                        fontWeight: FontWeight.bold,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ChicletAnimatedButton(
+                    buttonHeight: 4.0,
+                    buttonType: ChicletButtonTypes.roundedRectangle,
+                    backgroundColor: LightTheme.blue,
+                    foregroundColor: LightTheme.base,
+                    buttonColor: LightTheme.blueBorder,
+                    onPressed: _nextQuestion,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                      child: Text(
+                        !_endless && _answeredCount >= _questionLimit
+                            ? "See results".tr(context)
+                            : "Next question".tr(context),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: FontSizes.huge,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
