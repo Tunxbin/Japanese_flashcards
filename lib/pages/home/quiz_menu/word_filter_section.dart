@@ -50,83 +50,29 @@ class _WordFilterSectionState extends State<WordFilterSection> {
             const SizedBox(
               height: 10.0,
             ),
-            Text.rich(
-              TextSpan(
-                style: TextStyle(
-                  color: LightTheme.textColor,
-                  fontSize: FontSizes.base,
-                ),
-                children: <InlineSpan>[
-                  TextSpan(text: "Filter to apply when drawing words.\n".tr(context)),
-                  WidgetSpan(
-                    child: SizedBox(
-                      height: 2 * FontSizes.base,
-                    ),
-                  ),
-                  TextSpan(
-                    text: "Hint —".tr(context),
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: LightTheme.blue,
-                    ),
-                  ),
-                  TextSpan(
-                    text: " Each word is scored from zero to three : ".tr(context),
-                    style: TextStyle(
-                      color: LightTheme.textColorDim,
-                    ),
-                  ),
-                  TextSpan(
-                    text: "+1",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(
-                    text: " for a correct answer, ".tr(context),
-                    style: TextStyle(
-                      color: LightTheme.textColorDim,
-                    ),
-                  ),
-                  TextSpan(
-                    text: "-1",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(
-                    text: " for an incorrect one. Are flagged as ".tr(context),
-                    style: TextStyle(
-                      color: LightTheme.textColorDim,
-                    ),
-                  ),
-                  TextSpan(
-                    text: "mastered".tr(context),
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(
-                    text: " all words with a score of ".tr(context),
-                    style: TextStyle(
-                      color: LightTheme.textColorDim,
-                    ),
-                  ),
-                  TextSpan(
-                    text: "3",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(
-                    text: ".",
-                    style: TextStyle(
-                      color: LightTheme.textColorDim,
-                    ),
-                  ),
-                ],
+            Text(
+              "Filter to apply when drawing words.".tr(context),
+              style: TextStyle(
+                color: LightTheme.textColorDim,
+                fontSize: FontSizes.base,
               ),
             ),
             const SizedBox(
               height: 20.0,
             ),
             IslandSegmentedSelector(
-              leftBackgroundColor: _selectedFilter == QuizWordFilter.none ? LightTheme.blueLighter : LightTheme.base,
-              leftBorderColor: _selectedFilter == QuizWordFilter.none ? LightTheme.blueLight : LightTheme.baseAccent,
-              rightBackgroundColor: _selectedFilter == QuizWordFilter.mastered ? LightTheme.blueLighter : LightTheme.base,
-              rightBorderColor: _selectedFilter == QuizWordFilter.mastered ? LightTheme.blueLight : LightTheme.baseAccent,
+              leftBackgroundColor: _selectedFilter == QuizWordFilter.none
+                  ? LightTheme.blueLighter
+                  : LightTheme.base,
+              leftBorderColor: _selectedFilter == QuizWordFilter.none
+                  ? LightTheme.blueLight
+                  : LightTheme.baseAccent,
+              rightBackgroundColor: _selectedFilter == QuizWordFilter.mastered
+                  ? LightTheme.blueLighter
+                  : LightTheme.base,
+              rightBorderColor: _selectedFilter == QuizWordFilter.mastered
+                  ? LightTheme.blueLight
+                  : LightTheme.baseAccent,
               compact: getQuizSegmentedSelectorCompactMode(context),
               onLeftTapped: () {
                 widget.st.writeQuizFilter(QuizWordFilter.none);
@@ -150,7 +96,9 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                         "None".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: _selectedFilter == QuizWordFilter.none ? LightTheme.blue : LightTheme.textColorDim,
+                          color: _selectedFilter == QuizWordFilter.none
+                              ? LightTheme.blue
+                              : LightTheme.textColorDim,
                           fontSize: FontSizes.big,
                           fontWeight: FontWeight.bold,
                         ),
@@ -162,7 +110,9 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                         "Include all words".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: _selectedFilter == QuizWordFilter.none ? LightTheme.blue : LightTheme.textColorDimmer,
+                          color: _selectedFilter == QuizWordFilter.none
+                              ? LightTheme.blue
+                              : LightTheme.textColorDimmer,
                           fontSize: FontSizes.base,
                         ),
                       ),
@@ -180,7 +130,9 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                         "Mastered".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: _selectedFilter == QuizWordFilter.mastered ? LightTheme.blue : LightTheme.textColorDim,
+                          color: _selectedFilter == QuizWordFilter.mastered
+                              ? LightTheme.blue
+                              : LightTheme.textColorDim,
                           fontSize: FontSizes.big,
                           fontWeight: FontWeight.bold,
                         ),
@@ -192,7 +144,9 @@ class _WordFilterSectionState extends State<WordFilterSection> {
                         "Exclude mastered words".tr(context),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: _selectedFilter == QuizWordFilter.mastered ? LightTheme.blue : LightTheme.textColorDimmer,
+                          color: _selectedFilter == QuizWordFilter.mastered
+                              ? LightTheme.blue
+                              : LightTheme.textColorDimmer,
                           fontSize: FontSizes.base,
                         ),
                       ),

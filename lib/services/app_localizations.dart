@@ -221,6 +221,7 @@ const Map<String, String> _vietnamese = {
   "Correct answer:": "Đáp án đúng:",
   "See results": "Xem kết quả",
   "Next question": "Câu tiếp theo",
+  "Could not open Mazii": "Không thể mở Mazii",
   "Try again": "Làm lại",
   "Question": "Câu",
   "Deck to use for the review. Tap the ": "Bộ thẻ dùng để ôn tập. Nhấn ",

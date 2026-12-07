@@ -8,6 +8,7 @@ import "package:hifumi/widgets/seasoning/snack_toast.dart";
 import "package:hifumi/pages/quiz/quiz_header.dart";
 import "package:hifumi/pages/quiz/card_pile/card_pile.dart";
 import "package:hifumi/pages/quiz/quiz_combo_button.dart";
+import "package:url_launcher/url_launcher.dart";
 
 /// Probably the most important page of the app.
 /// This is where you play your (flash)cards.
@@ -179,6 +180,22 @@ class _QuizPageState extends State<QuizPage> {
     }
   }
 
+  Future<void> _openMazii() async {
+    final Flashcard? card = _currentCard;
+    if (card == null) return;
+
+    final Word word = widget.ds.fetchWordByID(card.id);
+    final Uri url = Uri.parse(
+      "https://mazii.net/search/word/javi/${Uri.encodeComponent(word.withKanji)}?hl=vi-VN",
+    );
+    final bool launched = await launchUrl(url);
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackToast.bar(text: "Could not open Mazii".tr(context)),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Focus(
@@ -188,6 +205,9 @@ class _QuizPageState extends State<QuizPage> {
           switch (event.logicalKey) {
             case LogicalKeyboardKey.arrowUp:
               _handleDeckButton(_targetDeckInsert);
+              return KeyEventResult.handled;
+            case LogicalKeyboardKey.arrowDown:
+              _openMazii();
               return KeyEventResult.handled;
             case _:
               return KeyEventResult.ignored;
@@ -217,6 +237,7 @@ class _QuizPageState extends State<QuizPage> {
                 ),
               ),
               QuizComboButton(
+                onPrimaryLeft: _openMazii,
                 onPrimaryRight: () => _handleDeckButton(_targetDeckInsert),
                 onSecondaryRight: () => tray
                     .showTrayDialog(

@@ -2,6 +2,7 @@ import "dart:math";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
+import "package:hifumi/abstractions/ui/@screen_orientation.dart";
 import "package:hifumi/widgets/please_scale_me.dart";
 import "package:hifumi/services/services_barrel.dart";
 import "package:hifumi/pages/quiz/card_pile/almost_flashcard.dart";
@@ -586,8 +587,10 @@ class _CardPileState extends State<CardPile> {
 
   @override
   Widget build(BuildContext context) {
-    // Keep the card pile close to the deck action placed below it.
-    const cardPileAlignment = Alignment(.0, .9);
+    final cardPileAlignment =
+        getOrientation(context) == ScreenOrientation.landscape
+        ? const Alignment(.0, -.15)
+        : const Alignment(.0, -.1);
 
     return Stack(
       children: [

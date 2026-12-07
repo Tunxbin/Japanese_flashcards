@@ -463,12 +463,10 @@ class SPInterface {
     );
 
     int masteredCount = 0;
-    int scorePoints = 0;
     // Check individual scores of each existing words for this lesson
     for (final Word word in wordPool) {
       // fetch em word scores
       int wordScore = this._sp.getInt(word.id.toKey) ?? D.WORD_SCORE;
-      scorePoints += wordScore;
 
       if (wordScore >= D.WORD_SCORE_MAX) {
         masteredCount += 1;
@@ -478,7 +476,7 @@ class SPInterface {
     return <double>[
       masteredCount.toDouble(),
       wordPool.length.toDouble(),
-      scorePoints / ((D.WORD_SCORE_MAX - D.WORD_SCORE_MIN) * wordPool.length),
+      wordPool.isEmpty ? 0.0 : masteredCount / wordPool.length,
     ];
   }
 

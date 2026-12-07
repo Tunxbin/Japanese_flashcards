@@ -1,6 +1,8 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:hifumi/abstractions/abstractions_barrel.dart";
 import "package:hifumi/services/ds_interface.dart";
+import "package:hifumi/services/sp_interface.dart";
+import "package:shared_preferences/shared_preferences.dart";
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -13,6 +15,10 @@ void main() {
       bookTwoEdition: Edition.second,
     );
     await dataset.init();
+  });
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
   });
 
   test("loads all 50 Vietnamese lessons and 2249 cards", () {
@@ -67,4 +73,19 @@ void main() {
       );
     },
   );
+
+  test("lesson progress matches its mastered-word count", () async {
+    final settings = SPInterface();
+    await settings.init();
+    final words = dataset.getLessonAllWords(1, pruneEditions: true);
+
+    for (var attempt = 0; attempt < D.WORD_SCORE_MAX; attempt++) {
+      settings.writeWordScore(words[0].id, true);
+    }
+    settings.writeWordScore(words[1].id, true);
+
+    final lessonScore = settings.singleLessonScore(dataset, 1);
+    expect(lessonScore[0], 1);
+    expect(lessonScore[2], 1 / lessonScore[1]);
+  });
 }

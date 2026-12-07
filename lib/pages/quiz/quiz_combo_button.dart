@@ -11,11 +11,13 @@ enum ComboButtonConfig {
 
 /// Positions the deck action beneath the flashcard.
 class _Scaffold extends StatelessWidget {
-  final Widget button;
+  final Widget leftButton;
+  final Widget rightButton;
 
   const _Scaffold({
     Key? key,
-    required this.button,
+    required this.leftButton,
+    required this.rightButton,
   }) : super(key: key);
 
   @override
@@ -30,7 +32,15 @@ class _Scaffold extends StatelessWidget {
         ),
         Expanded(
           flex: buttonsFlex,
-          child: this.button,
+          child: this.leftButton,
+        ),
+        Expanded(
+          flex: getHomeComboButtonCompactMode(context) ? 2 : 3,
+          child: Container(),
+        ),
+        Expanded(
+          flex: buttonsFlex,
+          child: this.rightButton,
         ),
         Expanded(
           flex: 1,
@@ -43,6 +53,7 @@ class _Scaffold extends StatelessWidget {
 
 /// The combo button shown during a quiz (under the card pile).
 class QuizComboButton extends StatelessWidget {
+  final Function onPrimaryLeft;
   final Function onPrimaryRight;
   final Function onSecondaryRight;
   final Deck selectedDeck;
@@ -51,6 +62,7 @@ class QuizComboButton extends StatelessWidget {
 
   const QuizComboButton({
     Key? key,
+    required this.onPrimaryLeft,
     required this.onPrimaryRight,
     required this.onSecondaryRight,
     required this.selectedDeck,
@@ -67,7 +79,22 @@ class QuizComboButton extends StatelessWidget {
     return FractionallySizedBox(
       widthFactor: .91,
       child: _Scaffold(
-        button: (config == ComboButtonConfig.standardWithoutDeckSelector)
+        leftButton: ChicletAnimatedButton(
+          buttonHeight: 4.0,
+          buttonType: ChicletButtonTypes.roundedRectangle,
+          backgroundColor: LightTheme.forestGreenLight,
+          foregroundColor: LightTheme.base,
+          buttonColor: LightTheme.forestGreen,
+          onPressed: () => this.onPrimaryLeft.call(),
+          child: Text(
+            "Mazii".tr(context),
+            style: const TextStyle(
+              fontSize: FontSizes.huge,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        rightButton: (config == ComboButtonConfig.standardWithoutDeckSelector)
             ? ChicletAnimatedButton(
                 buttonHeight: 4.0,
                 buttonType: ChicletButtonTypes.roundedRectangle,
